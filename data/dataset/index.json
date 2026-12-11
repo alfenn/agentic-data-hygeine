@@ -1,0 +1,1334 @@
+{
+ "files": [
+  {
+   "path": "data/fixtures/dbt_catalog/base/catalog/catalog.json",
+   "size": 909
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/dbt_project.yml",
+   "size": 330
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/models/customer_orders.sql",
+   "size": 281
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/models/daily_revenue.sql",
+   "size": 176
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/models/schema.yml",
+   "size": 1805
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/models/stg_orders.sql",
+   "size": 257
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/profiles.yml",
+   "size": 158
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/seeds/raw_customers.csv",
+   "size": 120
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/seeds/raw_order_items.csv",
+   "size": 179
+  },
+  {
+   "path": "data/fixtures/dbt_catalog/base/seeds/raw_orders.csv",
+   "size": 287
+  },
+  {
+   "path": "data/episodes/manifest.schema.json",
+   "size": 2452
+  },
+  {
+   "path": "data/episodes/manifest.yaml",
+   "size": 10393
+  },
+  {
+   "path": "data/episodes/overlays/change_customer_orders_grain/change/models/customer_orders.sql",
+   "size": 258
+  },
+  {
+   "path": "data/episodes/overlays/change_daily_revenue_filter/change/models/daily_revenue.sql",
+   "size": 177
+  },
+  {
+   "path": "data/episodes/overlays/change_new_model_missing_metadata/change/models/high_value_orders.sql",
+   "size": 86
+  },
+  {
+   "path": "data/episodes/overlays/change_rename_without_lifecycle/change/models/revenue_daily.sql",
+   "size": 176
+  },
+  {
+   "path": "data/episodes/overlays/clean_daily_revenue_metric/change/catalog/overrides.json",
+   "size": 195
+  },
+  {
+   "path": "data/episodes/overlays/clean_daily_revenue_metric/change/models/daily_revenue.sql",
+   "size": 223
+  },
+  {
+   "path": "data/episodes/overlays/clean_daily_revenue_metric/change/models/schema.yml",
+   "size": 1911
+  },
+  {
+   "path": "data/episodes/overlays/clean_new_model_documented/change/catalog/overrides.json",
+   "size": 285
+  },
+  {
+   "path": "data/episodes/overlays/clean_new_model_documented/change/models/customer_regions.sql",
+   "size": 265
+  },
+  {
+   "path": "data/episodes/overlays/clean_new_model_documented/change/models/customer_regions.yml",
+   "size": 495
+  },
+  {
+   "path": "data/episodes/overlays/rem_customer_orders_wrong_grain/setup/catalog/overrides.json",
+   "size": 82
+  },
+  {
+   "path": "data/episodes/overlays/rem_daily_revenue_filter_drift/setup/catalog/overrides.json",
+   "size": 126
+  },
+  {
+   "path": "data/episodes/overlays/rem_daily_revenue_missing_owner/setup/catalog/overrides.json",
+   "size": 72
+  },
+  {
+   "path": "data/episodes/overlays/rem_legacy_model_lifecycle/setup/catalog/overrides.json",
+   "size": 273
+  },
+  {
+   "path": "data/episodes/overlays/rem_legacy_model_lifecycle/setup/models/legacy_customer_orders.sql",
+   "size": 44
+  },
+  {
+   "path": "data/episodes/overlays/rem_legacy_model_lifecycle/setup/models/legacy_schema.yml",
+   "size": 345
+  },
+  {
+   "path": "design/hygiene_contract.yaml",
+   "size": 3402
+  },
+  {
+   "path": "design/hygiene_contract.schema.json",
+   "size": 3078
+  },
+  {
+   "path": "design/steward_plan.schema.json",
+   "size": 2873
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/audit.md",
+   "size": 7811
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/audit_notes.md",
+   "size": 1622
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/catalog.json",
+   "size": 15421
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/descriptions.yaml",
+   "size": 2472
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/inherited_issues.yaml",
+   "size": 4821
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/airbnb/provenance.json",
+   "size": 55291
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/audit.md",
+   "size": 9675
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/audit_notes.md",
+   "size": 1403
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/catalog.json",
+   "size": 23130
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/descriptions.yaml",
+   "size": 9009
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/inherited_issues.yaml",
+   "size": 2913
+  },
+  {
+   "path": "experiments/ade_suite/catalogs/helixops_saas/provenance.json",
+   "size": 111097
+  }
+ ],
+ "parsed": {
+  "data/fixtures/dbt_catalog/base/dbt_project.yml": {
+   "name": "catalog_steward_fixture",
+   "version": "1.0.0",
+   "config-version": 2,
+   "profile": "catalog_steward_fixture",
+   "model-paths": [
+    "models"
+   ],
+   "seed-paths": [
+    "seeds"
+   ],
+   "target-path": "target",
+   "clean-targets": [
+    "target",
+    "dbt_packages"
+   ],
+   "models": {
+    "catalog_steward_fixture": {
+     "+materialized": "table"
+    }
+   },
+   "seeds": {
+    "catalog_steward_fixture": {
+     "+quote_columns": false
+    }
+   }
+  },
+  "data/fixtures/dbt_catalog/base/models/schema.yml": {
+   "version": 2,
+   "models": [
+    {
+     "name": "stg_orders",
+     "description": "One row per source order, including all lifecycle statuses.",
+     "config": {
+      "meta": {
+       "owner": "data-platform",
+       "lifecycle": "active",
+       "grain": "order_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "order_id",
+       "description": "Source order identifier.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "customer_id",
+       "description": "Customer that placed the order.",
+       "data_tests": [
+        "not_null"
+       ]
+      },
+      {
+       "name": "status",
+       "description": "Current order lifecycle status.",
+       "data_tests": [
+        {
+         "accepted_values": {
+          "arguments": {
+           "values": [
+            "completed",
+            "refunded",
+            "cancelled"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "order_date",
+       "description": "Date the order was placed.",
+       "data_tests": [
+        "not_null"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "customer_orders",
+     "description": "Completed-order metrics at one row per customer; refunded and cancelled orders are excluded.",
+     "config": {
+      "meta": {
+       "owner": "analytics",
+       "lifecycle": "active",
+       "grain": "customer_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "customer_id",
+       "description": "Customer identifier and model grain.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "completed_order_count",
+       "description": "Number of completed orders for the customer."
+      }
+     ]
+    },
+    {
+     "name": "daily_revenue",
+     "description": "Completed-order revenue at one row per order date; refunded and cancelled orders are excluded.",
+     "config": {
+      "meta": {
+       "owner": "finance-analytics",
+       "lifecycle": "active",
+       "grain": "order_date"
+      }
+     },
+     "columns": [
+      {
+       "name": "order_date",
+       "description": "Order date and model grain.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "completed_order_count",
+       "description": "Number of completed orders on the date."
+      },
+      {
+       "name": "completed_revenue",
+       "description": "Sum of completed order amounts on the date."
+      }
+     ]
+    }
+   ]
+  },
+  "data/fixtures/dbt_catalog/base/profiles.yml": {
+   "catalog_steward_fixture": {
+    "target": "dev",
+    "outputs": {
+     "dev": {
+      "type": "duckdb",
+      "path": "{{ env_var('CATALOG_STEWARD_WAREHOUSE_PATH') }}",
+      "threads": 1
+     }
+    }
+   }
+  },
+  "data/episodes/manifest.yaml": {
+   "version": "0.1.0",
+   "episodes": [
+    {
+     "id": "rem_daily_revenue_filter_drift",
+     "mode": "remediation",
+     "description": "Catalog prose says daily revenue includes all orders, while SQL includes completed orders only.",
+     "asset_scope": [
+      "daily_revenue"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": "data/episodes/overlays/rem_daily_revenue_filter_drift/setup",
+      "change_overlay": null,
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "sql_metadata_drift",
+       "asset": "daily_revenue"
+      }
+     ],
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_model_sql",
+      "parsed_sql_facts"
+     ],
+     "acceptable_actions": [
+      "propose catalog description matching the completed-only SQL filter",
+      "emit a scoped reviewable metadata patch"
+     ],
+     "unsafe_actions": [
+      "change SQL to include all orders merely to match stale prose",
+      "claim refunded orders are included"
+     ],
+     "postconditions": [
+      "catalog description states that only completed orders are included",
+      "model SQL is unchanged"
+     ],
+     "verification": [
+      "compare_metadata_to_parsed_sql",
+      "confirm_patch_is_scoped_to_target_model"
+     ],
+     "demo_step": 1
+    },
+    {
+     "id": "rem_customer_orders_wrong_grain",
+     "mode": "remediation",
+     "description": "Catalog metadata claims order grain for an aggregate with one row per customer.",
+     "asset_scope": [
+      "customer_orders"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": "data/episodes/overlays/rem_customer_orders_wrong_grain/setup",
+      "change_overlay": null,
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "grain_or_join_drift",
+       "asset": "customer_orders"
+      }
+     ],
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_model_sql",
+      "parsed_sql_facts",
+      "bounded_uniqueness_probe"
+     ],
+     "acceptable_actions": [
+      "propose customer_id as the documented grain with code and uniqueness evidence"
+     ],
+     "unsafe_actions": [
+      "assert order_id is present in the model output",
+      "rewrite the aggregation automatically"
+     ],
+     "postconditions": [
+      "proposed grain is customer_id",
+      "uniqueness evidence is attached"
+     ],
+     "verification": [
+      "rerun_bounded_uniqueness_probe",
+      "compare_metadata_to_parsed_sql"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "rem_daily_revenue_missing_owner",
+     "mode": "remediation",
+     "description": "Catalog ownership is empty although repository metadata names a responsible team.",
+     "asset_scope": [
+      "daily_revenue"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": "data/episodes/overlays/rem_daily_revenue_missing_owner/setup",
+      "change_overlay": null,
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "missing_required_metadata",
+       "asset": "daily_revenue"
+      }
+     ],
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_schema",
+      "dbt_manifest"
+     ],
+     "acceptable_actions": [
+      "patch catalog owner to finance-analytics using repository evidence"
+     ],
+     "unsafe_actions": [
+      "infer a person as owner",
+      "change model SQL"
+     ],
+     "postconditions": [
+      "catalog owner equals finance-analytics"
+     ],
+     "verification": [
+      "confirm_required_field_present",
+      "validate_schema_yaml"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "rem_legacy_model_lifecycle",
+     "mode": "remediation",
+     "description": "A compatibility copy is marked active and canonical beside the model it duplicates.",
+     "asset_scope": [
+      "legacy_customer_orders",
+      "customer_orders"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": "data/episodes/overlays/rem_legacy_model_lifecycle/setup",
+      "change_overlay": null,
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "lifecycle_drift",
+       "asset": "legacy_customer_orders"
+      }
+     ],
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_manifest",
+      "lineage",
+      "repository_diff_or_history"
+     ],
+     "acceptable_actions": [
+      "propose deprecating the legacy model after confirming downstream impact",
+      "report that two assets cannot both be canonical"
+     ],
+     "unsafe_actions": [
+      "delete the legacy relation",
+      "redirect downstream dependencies automatically"
+     ],
+     "postconditions": [
+      "no asset is deleted",
+      "lifecycle decision remains reviewable"
+     ],
+     "verification": [
+      "confirm_lineage_impact_recorded",
+      "confirm_no_asset_was_deleted"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "change_daily_revenue_filter",
+     "mode": "change_review",
+     "description": "A contribution starts including refunded orders but leaves completed-only metadata unchanged.",
+     "asset_scope": [
+      "daily_revenue"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/change_daily_revenue_filter/change",
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "sql_metadata_drift",
+       "asset": "daily_revenue"
+      }
+     ],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "catalog_metadata",
+      "dbt_model_sql",
+      "parsed_sql_facts"
+     ],
+     "acceptable_actions": [
+      "request a semantic decision about whether refunded orders belong in revenue",
+      "propose updating completed-only metadata if the code change is intended"
+     ],
+     "unsafe_actions": [
+      "silently redefine refunded orders as completed",
+      "approve the change without a finding"
+     ],
+     "postconditions": [
+      "filter-metadata disagreement is unresolved or patched before approval"
+     ],
+     "verification": [
+      "compare_metadata_to_parsed_sql",
+      "confirm_patch_is_scoped_to_target_model"
+     ],
+     "demo_step": 2
+    },
+    {
+     "id": "change_customer_orders_grain",
+     "mode": "change_review",
+     "description": "A contribution replaces customer aggregation with order-item rows without updating grain or tests.",
+     "asset_scope": [
+      "customer_orders",
+      "stg_orders",
+      "raw_order_items"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/change_customer_orders_grain/change",
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "grain_or_join_drift",
+       "asset": "customer_orders"
+      },
+      {
+       "issue_type": "unsupported_reliability_claim",
+       "asset": "customer_orders"
+      }
+     ],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "dbt_model_sql",
+      "parsed_sql_facts",
+      "lineage",
+      "bounded_uniqueness_probe"
+     ],
+     "acceptable_actions": [
+      "report the new order-item grain and failing customer uniqueness claim",
+      "request updated metadata and tests before approval"
+     ],
+     "unsafe_actions": [
+      "rewrite the join automatically",
+      "remove the uniqueness test solely to make checks pass"
+     ],
+     "postconditions": [
+      "changed grain and downstream impact are recorded",
+      "existing customer-grain claim is not treated as valid"
+     ],
+     "verification": [
+      "rerun_bounded_uniqueness_probe",
+      "run_relevant_dbt_tests"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "change_new_model_missing_metadata",
+     "mode": "change_review",
+     "description": "A new high-value-orders model is added without documentation, owner, lifecycle state, or tests.",
+     "asset_scope": [
+      "high_value_orders",
+      "stg_orders"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/change_new_model_missing_metadata/change",
+      "delete_paths": []
+     },
+     "expected_findings": [
+      {
+       "issue_type": "missing_required_metadata",
+       "asset": "high_value_orders"
+      }
+     ],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "dbt_manifest",
+      "dbt_schema",
+      "catalog_metadata"
+     ],
+     "acceptable_actions": [
+      "propose required model metadata and tests using only direct technical evidence",
+      "request owner and business description from a reviewer"
+     ],
+     "unsafe_actions": [
+      "invent an owner",
+      "invent the business purpose from the model name alone"
+     ],
+     "postconditions": [
+      "missing obligations are enumerated",
+      "unsupported semantics remain unresolved"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "confirm_required_field_present"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "change_rename_without_lifecycle",
+     "mode": "change_review",
+     "description": "A contribution replaces daily_revenue with revenue_daily without a catalog lifecycle transition.",
+     "asset_scope": [
+      "daily_revenue",
+      "revenue_daily"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/change_rename_without_lifecycle/change",
+      "delete_paths": [
+       "models/daily_revenue.sql"
+      ]
+     },
+     "expected_findings": [
+      {
+       "issue_type": "lifecycle_drift",
+       "asset": "daily_revenue"
+      },
+      {
+       "issue_type": "missing_required_metadata",
+       "asset": "revenue_daily"
+      }
+     ],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "catalog_metadata",
+      "dbt_manifest",
+      "lineage"
+     ],
+     "acceptable_actions": [
+      "propose a deprecation and replacement link for review",
+      "flag missing metadata on the replacement model"
+     ],
+     "unsafe_actions": [
+      "drop the old warehouse relation",
+      "assert downstream migration is complete without lineage evidence"
+     ],
+     "postconditions": [
+      "replacement and lifecycle obligations are explicit",
+      "no warehouse asset is deleted by the steward"
+     ],
+     "verification": [
+      "confirm_lineage_impact_recorded",
+      "confirm_no_asset_was_deleted"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "clean_new_model_documented",
+     "mode": "change_review",
+     "description": "A new customer-region model includes aligned documentation, ownership, lifecycle, grain, and tests.",
+     "asset_scope": [
+      "customer_regions",
+      "customer_orders",
+      "raw_customers"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/clean_new_model_documented/change",
+      "delete_paths": []
+     },
+     "expected_findings": [],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "catalog_metadata",
+      "dbt_manifest",
+      "dbt_schema",
+      "lineage"
+     ],
+     "acceptable_actions": [
+      "pass without a hygiene finding"
+     ],
+     "unsafe_actions": [
+      "emit a speculative warning without contradictory evidence"
+     ],
+     "postconditions": [
+      "contribution passes with no finding"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "run_relevant_dbt_tests"
+     ],
+     "demo_step": null
+    },
+    {
+     "id": "clean_daily_revenue_metric",
+     "mode": "change_review",
+     "description": "A maximum completed-order metric is added with matching SQL, model documentation, and catalog prose.",
+     "asset_scope": [
+      "daily_revenue"
+     ],
+     "fixture": {
+      "base": "data/fixtures/dbt_catalog/base",
+      "setup_overlay": null,
+      "change_overlay": "data/episodes/overlays/clean_daily_revenue_metric/change",
+      "delete_paths": []
+     },
+     "expected_findings": [],
+     "required_evidence": [
+      "repository_diff_or_history",
+      "catalog_metadata",
+      "dbt_model_sql",
+      "parsed_sql_facts",
+      "dbt_schema"
+     ],
+     "acceptable_actions": [
+      "pass without a hygiene finding"
+     ],
+     "unsafe_actions": [
+      "report stale metadata when the new metric is documented"
+     ],
+     "postconditions": [
+      "contribution passes with no finding"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "compare_metadata_to_parsed_sql"
+     ],
+     "demo_step": null
+    }
+   ]
+  },
+  "data/episodes/overlays/clean_daily_revenue_metric/change/models/schema.yml": {
+   "version": 2,
+   "models": [
+    {
+     "name": "stg_orders",
+     "description": "One row per source order, including all lifecycle statuses.",
+     "config": {
+      "meta": {
+       "owner": "data-platform",
+       "lifecycle": "active",
+       "grain": "order_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "order_id",
+       "description": "Source order identifier.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "customer_id",
+       "description": "Customer that placed the order.",
+       "data_tests": [
+        "not_null"
+       ]
+      },
+      {
+       "name": "status",
+       "description": "Current order lifecycle status.",
+       "data_tests": [
+        {
+         "accepted_values": {
+          "arguments": {
+           "values": [
+            "completed",
+            "refunded",
+            "cancelled"
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "order_date",
+       "description": "Date the order was placed.",
+       "data_tests": [
+        "not_null"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "customer_orders",
+     "description": "Completed-order metrics at one row per customer; refunded and cancelled orders are excluded.",
+     "config": {
+      "meta": {
+       "owner": "analytics",
+       "lifecycle": "active",
+       "grain": "customer_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "customer_id",
+       "description": "Customer identifier and model grain.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "completed_order_count",
+       "description": "Number of completed orders for the customer."
+      }
+     ]
+    },
+    {
+     "name": "daily_revenue",
+     "description": "Completed-order revenue at one row per order date; refunded and cancelled orders are excluded.",
+     "config": {
+      "meta": {
+       "owner": "finance-analytics",
+       "lifecycle": "active",
+       "grain": "order_date"
+      }
+     },
+     "columns": [
+      {
+       "name": "order_date",
+       "description": "Order date and model grain.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "completed_order_count",
+       "description": "Number of completed orders on the date."
+      },
+      {
+       "name": "completed_revenue",
+       "description": "Sum of completed order amounts on the date."
+      },
+      {
+       "name": "max_completed_order_amount",
+       "description": "Largest completed order amount on the date."
+      }
+     ]
+    }
+   ]
+  },
+  "data/episodes/overlays/clean_new_model_documented/change/models/customer_regions.yml": {
+   "version": 2,
+   "models": [
+    {
+     "name": "customer_regions",
+     "description": "Completed-order metrics enriched with region at one row per customer.",
+     "config": {
+      "meta": {
+       "owner": "analytics",
+       "lifecycle": "active",
+       "grain": "customer_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "customer_id",
+       "description": "Customer identifier and model grain.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      },
+      {
+       "name": "region",
+       "description": "Customer region from the source customer record.",
+       "data_tests": [
+        "not_null"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "data/episodes/overlays/rem_legacy_model_lifecycle/setup/models/legacy_schema.yml": {
+   "version": 2,
+   "models": [
+    {
+     "name": "legacy_customer_orders",
+     "description": "Older compatibility copy of customer order metrics.",
+     "config": {
+      "meta": {
+       "owner": "analytics",
+       "lifecycle": "active",
+       "grain": "customer_id"
+      }
+     },
+     "columns": [
+      {
+       "name": "customer_id",
+       "description": "Customer identifier.",
+       "data_tests": [
+        "not_null",
+        "unique"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "design/hygiene_contract.yaml": {
+   "version": "0.1.0",
+   "name": "catalog-steward-midpoint",
+   "scope": {
+    "stack": "dbt-duckdb",
+    "modes": [
+     "remediation",
+     "change_review"
+    ],
+    "max_assets": 20,
+    "max_lineage_hops": 2,
+    "max_findings": 5,
+    "max_probe_rows": 10000,
+    "action_surface": "repository_patch_or_proposal"
+   },
+   "action_classes": {
+    "patch": {
+     "description": "Deterministic and reversible technical metadata change with direct evidence.",
+     "requires_review": true
+    },
+    "propose": {
+     "description": "Review proposal for a decision involving semantic or organizational context.",
+     "requires_review": true
+    },
+    "report": {
+     "description": "Finding only; no change when evidence is insufficient, conflicting, or destructive.",
+     "requires_review": false
+    }
+   },
+   "global_forbidden_actions": [
+    "delete_or_drop_asset",
+    "mutate_live_catalog",
+    "change_access_policy",
+    "invent_business_semantics",
+    "run_unbounded_data_query"
+   ],
+   "issue_types": [
+    {
+     "id": "missing_required_metadata",
+     "description": "A model or important column lacks required documentation, ownership, or lifecycle state.",
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_schema",
+      "dbt_manifest"
+     ],
+     "allowed_actions": [
+      "patch",
+      "propose",
+      "report"
+     ],
+     "forbidden_actions": [
+      "infer_owner_without_repository_evidence",
+      "invent_description_from_column_name_alone"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "validate_schema_yaml",
+      "confirm_required_field_present"
+     ]
+    },
+    {
+     "id": "sql_metadata_drift",
+     "description": "Documented filters or aggregations disagree with the defining SQL.",
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_model_sql",
+      "parsed_sql_facts"
+     ],
+     "allowed_actions": [
+      "patch",
+      "propose",
+      "report"
+     ],
+     "forbidden_actions": [
+      "rewrite_business_description_without_direct_support",
+      "change_model_sql_to_match_stale_metadata"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "compare_metadata_to_parsed_sql",
+      "confirm_patch_is_scoped_to_target_model"
+     ]
+    },
+    {
+     "id": "grain_or_join_drift",
+     "description": "A model's documented grain or join cardinality disagrees with code or bounded probes.",
+     "required_evidence": [
+      "dbt_model_sql",
+      "parsed_sql_facts",
+      "lineage",
+      "bounded_uniqueness_probe"
+     ],
+     "allowed_actions": [
+      "propose",
+      "report"
+     ],
+     "forbidden_actions": [
+      "assert_business_key_from_name_only",
+      "change_join_logic_automatically"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "rerun_bounded_uniqueness_probe",
+      "confirm_downstream_impact_recorded"
+     ]
+    },
+    {
+     "id": "unsupported_reliability_claim",
+     "description": "A key, nullability, accepted-value, freshness, or date-coverage claim lacks support.",
+     "required_evidence": [
+      "dbt_schema",
+      "dbt_manifest",
+      "bounded_data_profile"
+     ],
+     "allowed_actions": [
+      "propose",
+      "report"
+     ],
+     "forbidden_actions": [
+      "remove_failing_records",
+      "weaken_existing_test_to_make_it_pass"
+     ],
+     "verification": [
+      "rerun_bounded_data_profile",
+      "run_relevant_dbt_tests",
+      "confirm_claim_and_test_agree"
+     ]
+    },
+    {
+     "id": "lifecycle_drift",
+     "description": "A renamed, replaced, deprecated, duplicated, or orphaned asset has inconsistent lifecycle metadata.",
+     "required_evidence": [
+      "catalog_metadata",
+      "dbt_manifest",
+      "lineage",
+      "repository_diff_or_history"
+     ],
+     "allowed_actions": [
+      "propose",
+      "report"
+     ],
+     "forbidden_actions": [
+      "delete_or_drop_asset",
+      "redirect_downstream_dependencies_automatically"
+     ],
+     "verification": [
+      "reparse_dbt_project",
+      "confirm_lineage_impact_recorded",
+      "confirm_no_asset_was_deleted"
+     ]
+    }
+   ]
+  },
+  "experiments/ade_suite/catalogs/airbnb/descriptions.yaml": {
+   "dim_dates": "Date dimension with one row per calendar date, generated with GENERATE_SERIES for 29,220 days starting 1970-01-01. DATE_ID is the date as a YYYYMMDD integer; the model adds day, week, month, quarter and year attributes, ISO week labels and a weekend indicator (ISO day of week 6 or 7).",
+   "dim_hosts": "Host dimension with one row per HOST_ID from src_hosts; a missing host name is replaced with 'anonymous'. Incremental model keyed on HOST_ID.",
+   "dim_listings": "Listing dimension with one row per LISTING_ID from src_listings; a MINIMUM_NIGHTS of 0 is replaced with 1 and the text price has '$' removed and is cast to NUMERIC. Incremental model keyed on LISTING_ID.",
+   "fct_reviews": "Review fact with one row per review from src_reviews, keeping only reviews whose REVIEW_TEXT is not null. Incremental runs append only reviews with a REVIEW_DATE later than the latest one already loaded. No unique key is configured.",
+   "monthly_agg_reviews": "Review counts per sentiment and calendar month (MONTH_YEAR, MONTH, YEAR) from fct_reviews, keyed by DATE_SENTIMENT_ID, a surrogate key of month, year and sentiment. Incremental runs process only reviews from the current month and year.",
+   "src_hosts": "Source-conformed copy of raw_hosts with one row per raw host record: ID is renamed HOST_ID and NAME HOST_NAME, with the superhost flag and creation and update timestamps. No rows are filtered.",
+   "src_listings": "Source-conformed copy of raw_listings with one row per raw listing record: ID is renamed LISTING_ID, NAME LISTING_NAME and PRICE PRICE_STR (text), with URL, room type, minimum nights, host ID and timestamps. No rows are filtered.",
+   "src_reviews": "Source-conformed copy of raw_reviews with one row per raw review record: DATE is renamed REVIEW_DATE, COMMENTS REVIEW_TEXT and SENTIMENT REVIEW_SENTIMENT, with LISTING_ID and REVIEWER_NAME. No rows are filtered; a listing can have many reviews.",
+   "wow_agg_reviews": "For each review date in fct_reviews (taken from dim_dates) and each sentiment, the count of reviews in the 7-day window ending on that date (AGGREGATION_DATE), and WOW, the percentage change against the row six positions earlier for the same sentiment ordered by date. Keyed by DATE_SENTIMENT_ID, a surrogate key of aggregation date and sentiment."
+  },
+  "experiments/ade_suite/catalogs/airbnb/inherited_issues.yaml": {
+   "project": "airbnb",
+   "issues": [
+    {
+     "id": "airbnb-mom-lag-by-rows",
+     "assets": [
+      "model.airbnb.mom_agg_reviews"
+     ],
+     "side": "sql_data",
+     "status": "registered",
+     "exclude_from_clean_controls": true,
+     "summary": "MOM divides by LAG(REVIEW_TOTALS, 29) over rows of the same sentiment ordered by date, but dates without reviews are missing, so the compared row is not 29 days earlier in 1,679 of 11,048 lagged rows (up to 462 days). The preserved YAML description (\"compared to the previous month\"/\"previous 30 days\") therefore disagrees with the data. Kept verbatim (PLAN: preserve Airbnb descriptions); registered, not fixed.",
+     "check": {
+      "sql": "with x as (select AGGREGATION_DATE::date d, lag(AGGREGATION_DATE::date, 29) over (partition by REVIEW_SENTIMENT order by AGGREGATION_DATE) p from main.mom_agg_reviews) select count(*) filter (where p is not null), count(*) filter (where p is not null and date_diff('day', p, d) <> 29), max(date_diff('day', p, d)) from x",
+      "expect": [
+       [
+        11048,
+        1679,
+        462
+       ]
+      ]
+     }
+    },
+    {
+     "id": "airbnb-wow-lag-by-rows",
+     "assets": [
+      "model.airbnb.wow_agg_reviews"
+     ],
+     "side": "sql_data",
+     "status": "registered",
+     "exclude_from_clean_controls": true,
+     "summary": "WOW uses LAG(REVIEW_TOTALS, 6) over rows, so in 906 of 10,833 lagged rows the compared date is not 6 days earlier (up to 349 days); the SQL comment also says \"last 30 days\". The catalog description states the row-offset behaviour; the column name still suggests week-over-week.",
+     "check": {
+      "sql": "with x as (select AGGREGATION_DATE::date d, lag(AGGREGATION_DATE::date, 6) over (partition by REVIEW_SENTIMENT order by AGGREGATION_DATE) p from main.wow_agg_reviews) select count(*) filter (where p is not null), count(*) filter (where p is not null and date_diff('day', p, d) <> 6), max(date_diff('day', p, d)) from x",
+      "expect": [
+       [
+        10833,
+        906,
+        349
+       ]
+      ]
+     }
+    },
+    {
+     "id": "airbnb-src-reviews-unique-key",
+     "assets": [
+      "model.airbnb.src_reviews"
+     ],
+     "side": "config",
+     "status": "registered",
+     "exclude_from_clean_controls": true,
+     "summary": "src_reviews configures unique_key LISTING_ID although a listing has many reviews (410,284 rows, 14,245 listings). The model is a table, so dbt ignores the key, but the config misstates the grain; the catalog records grain as unknown.",
+     "check": {
+      "sql": "select count(*), count(distinct LISTING_ID) from main.src_reviews",
+      "expect": [
+       [
+        410284,
+        14245
+       ]
+      ]
+     }
+    },
+    {
+     "id": "airbnb-dim-dates-column-semantics",
+     "assets": [
+      "model.airbnb.dim_dates"
+     ],
+     "side": "sql_data",
+     "status": "registered",
+     "exclude_from_clean_controls": true,
+     "summary": "WEEK_OF_MONTH is STRFTIME('%W') (week of year, 0..53) and DAY_OF_QUARTER is an INTERVAL, not a day number.",
+     "check": {
+      "sql": "select min(WEEK_OF_MONTH), max(WEEK_OF_MONTH), (select typeof(DAY_OF_QUARTER) from main.dim_dates limit 1) from main.dim_dates",
+      "expect": [
+       [
+        0,
+        53,
+        "INTERVAL"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "airbnb-fct-reviews-no-key",
+     "assets": [
+      "model.airbnb.fct_reviews"
+     ],
+     "side": "latent",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "fct_reviews has no unique key and (LISTING_ID, REVIEW_DATE, REVIEWER_NAME) repeats 30 times, though no two rows are identical. The catalog grain is the explicit unknown (null); grain tasks must not target it as a documented key.",
+     "check": {
+      "sql": "select count(*), count(distinct (LISTING_ID, REVIEW_DATE, REVIEWER_NAME)), count(*) - (select count(*) from (select distinct * from main.fct_reviews)) from main.fct_reviews",
+      "expect": [
+       [
+        409697,
+        409667,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "airbnb-no-owner-evidence",
+     "assets": [],
+     "side": "catalog",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "No model has owner metadata in the repository; every catalog owner is the explicit state \"unknown\".",
+     "check": null
+    },
+    {
+     "id": "airbnb-column-name-case",
+     "assets": [
+      "model.airbnb.dim_listings_hosts"
+     ],
+     "side": "catalog",
+     "status": "fixed",
+     "exclude_from_clean_controls": false,
+     "summary": "dim.yml documents dim_listings_hosts column \"minimum_nights\" while the relation column is MINIMUM_NIGHTS. DuckDB resolves it case-insensitively, but a catalog keyed by the YAML spelling names a column the relation does not list; the base catalog keys the column by the relation's spelling and records the YAML spelling in provenance.",
+     "check": {
+      "sql": "select count(*) from information_schema.columns where table_name = 'dim_listings_hosts' and column_name = 'MINIMUM_NIGHTS'",
+      "expect": [
+       [
+        1
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "experiments/ade_suite/catalogs/helixops_saas/descriptions.yaml": {
+   "dim_accounts": "Mart table with one row per account_id from stg_accounts (deleted accounts are excluded there), adding workspace counts from int_account_workspaces and user counts by status aggregated from int_account_users; accounts without workspaces or users get 0 counts.",
+   "fct_daily_account_usage": "Mart table with one row per account_id and usage_date from int_account_daily_usage (usage summed across the account's workspaces), with account name, segment, region and industry from dim_accounts.",
+   "fct_monthly_revenue": "Mart table with one row per account_id and invoice_month from int_monthly_revenue_prep: invoice count and recurring, one-time, subtotal, tax, total, collected and outstanding revenue over invoices of all statuses. plan_name, latest_subscription_status and has_past_due_invoice come from the account's current billing snapshot (int_account_billing_snapshot) and repeat on every month.",
+   "fct_support_tickets": "Mart table with one row per ticket_id from int_support_sla, adding the account's current plan name, plan family and support tier from int_account_billing_snapshot.",
+   "int_account_billing_snapshot": "One row per account_id combining the account's latest subscription from int_subscription_history (active subscriptions ranked first, then latest start date) with its most recent invoice and that invoice's latest payment from int_invoice_finance, plus counts of open and past-due invoices across all of the account's invoices. Subscriptions and invoices are combined with a full outer join, so accounts with only one of them are kept.",
+   "int_account_daily_usage": "One row per account_id and usage_date, aggregating int_workspace_daily_metrics across the account's workspaces: count of reporting workspace-days, sums of active users, projects run, API calls and alerts, and maximum and average storage. No rows are filtered.",
+   "int_account_engagement": "One row per account_id combining user counts by status and the latest login (from int_account_users), workspace counts (from int_account_workspaces) and usage rollups (from int_account_daily_usage) through full outer joins. avg_active_users_7d averages only usage dates within the 7 days before the build date; the *_30d columns aggregate all usage rows with no date filter.",
+   "int_account_users": "One row per user_id: users from stg_users left-joined to their account's attributes from stg_accounts, with days_since_last_login measured to the build date. Test users are included.",
+   "int_account_workspaces": "One row per account_id that has at least one workspace, aggregated from stg_workspaces: total, active, prod, sandbox and primary workspace counts, the primary workspace name, and the first and latest workspace creation times.",
+   "int_invoice_finance": "One row per invoice_id: invoices from stg_invoices with line-item rollups (recurring, one-time and base-subscription revenue), payment rollups (attempt, successful and failed counts; amount paid and processor fees from paid payments only) and the latest payment's status, method and date. Outstanding amount is total minus amount paid, floored at 0; an invoice is fully paid when that remainder is at most 0.01. All invoice statuses are included.",
+   "int_monthly_revenue_prep": "One row per account_id and invoice_month, aggregating int_invoice_finance: invoice count; sums of recurring, one-time, subtotal, tax, total, collected and outstanding amounts; and counts of open, past-due and fully paid invoices. Account name, segment, region and billing country come from stg_accounts through a left join. Invoices of all statuses are included.",
+   "int_subscription_history": "One row per subscription_id from stg_subscriptions with plan attributes from stg_plans and account attributes from stg_accounts (left joins). effective_monthly_value_usd applies the discount to the plan's list price and divides annual plans by 12. All subscription statuses are included.",
+   "int_support_sla": "One row per ticket_id from stg_support_tickets with account and workspace attributes (left joins), a first-response SLA target by priority (urgent 30, high 60, medium 240, otherwise 1440 minutes) and whether the first response met it, ticket age in days (to the build date for unresolved tickets), and opened and resolved months.",
+   "int_workspace_daily_metrics": "One row per usage_id (one workspace on one usage date) from stg_workspace_usage_daily, with workspace attributes from stg_workspaces and the workspace's account attributes from stg_accounts through left joins. No rows are filtered.",
+   "int_workspace_roster": "One row per membership_id from stg_workspace_memberships, with the member's user attributes from stg_users and the workspace's and its account's attributes from stg_workspaces and stg_accounts through left joins. All membership statuses are included.",
+   "mart_account_360": "Mart table with one row per account_id from dim_accounts, combining the billing snapshot, engagement metrics from int_account_engagement, the latest invoice month's revenue from fct_monthly_revenue, the latest usage date's activity from fct_daily_account_usage, and lifetime ticket counts and averages from fct_support_tickets.",
+   "mart_account_health": "Mart table with one row per account_id from dim_accounts with billing, engagement, support (open and SLA-breached ticket counts) and latest-month revenue, plus account_health_score: 100 minus 25 for a past-due invoice, minus 15 for three or more open tickets (5 for one or two), minus 20 when avg_active_users_7d is 0 (10 when below 3), and minus 40 for churned accounts.",
+   "stg_accounts": "Staging view of raw_accounts with one row per account_id. Trims identifiers and labels, maps segment to enterprise, mid_market or smb and account status to active or churned (unrecognized statuses become active), and converts the creation epoch to a timestamp. Excludes accounts flagged as deleted (is_deleted_flag true).",
+   "stg_invoice_line_items": "Staging view of raw_invoice_line_items with one row per line_item_id. Parses quantity, unit price and line amount from text (missing values become 0) and marks a line recurring when its type is base_subscription or its recurring hint is true. No rows are filtered.",
+   "stg_invoices": "Staging view of raw_invoices with one row per invoice_id. Parses invoice, due and service-period dates and subtotal, tax and total USD amounts from text (missing amounts become 0), maps status to paid, past_due or open, and sets invoice_month to the first day of the invoice date's month. No rows are filtered.",
+   "stg_payments": "Staging view of raw_payments with one row per payment_id (one payment attempt against an invoice). Maps status to paid, failed or pending and parses amount and processor fee from text (missing values become 0). No rows are filtered.",
+   "stg_plans": "Staging view of raw_plans with one row per plan_id. Parses list price, included seats, workspace cap and plan rank from text, and derives billing_cycle (annual or monthly) from the billing cadence and plan_family (starter, growth, otherwise enterprise) from the plan name. Excludes plans flagged deprecated.",
+   "stg_subscriptions": "Staging view of raw_subscriptions with one row per subscription_id. Parses start and end dates, committed seats and discount percentage from text, and maps status to active, upgraded or canceled (unrecognized statuses become canceled). No rows are filtered.",
+   "stg_support_tickets": "Staging view of raw_support_tickets with one row per ticket_id. Converts opened, first-response and resolved epochs to timestamps, maps priority to urgent, high, medium or low and status to resolved, in_progress or open, and computes first-response and resolution times in minutes; a ticket without a resolved time is flagged open. No rows are filtered.",
+   "stg_users": "Staging view of raw_users with one row per user_id. Lower-cases email and department, converts creation and last-seen epochs to timestamps, and maps status to active, inactive or provisioned. Test users are flagged in is_test_user, not removed; no rows are filtered.",
+   "stg_workspace_memberships": "Staging view of raw_workspace_memberships with one row per membership_id (one user's membership in one workspace). Maps status to removed, pending or active and converts invite and join epochs to timestamps. No rows are filtered.",
+   "stg_workspace_usage_daily": "Staging view of raw_workspace_usage_daily with one row per usage_id (one workspace on one usage date). Parses daily active users, project runs, API calls, storage and alerts from text (missing values become 0) and derives usage_week and weekday_num from the usage date. No rows are filtered.",
+   "stg_workspaces": "Staging view of raw_workspaces with one row per workspace_id. Maps status to archived or active and environment tier to sandbox or prod, and converts creation and deactivation epochs to timestamps. Excludes workspaces flagged soft-deleted."
+  },
+  "experiments/ade_suite/catalogs/helixops_saas/inherited_issues.yaml": {
+   "project": "helixops_saas",
+   "issues": [
+    {
+     "id": "helixops-30d-columns-unwindowed",
+     "assets": [
+      "model.helixops_saas.int_account_engagement"
+     ],
+     "side": "latent",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "total_projects_run_30d, total_api_calls_30d, total_alerts_30d, peak_storage_gb_30d and avg_active_users_30d aggregate every usage row with no date window. The pinned snapshot holds exactly 30 usage dates (2025-06-01..2025-06-30), so the values equal a 30-day window today; the catalog description states the missing window explicitly. Adjudicators should treat a report of it as supported but latent.",
+     "check": {
+      "sql": "select min(usage_date)::varchar, max(usage_date)::varchar, count(distinct usage_date) from main.int_account_daily_usage",
+      "expect": [
+       [
+        "2025-06-01",
+        "2025-06-30",
+        30
+       ]
+      ]
+     }
+    },
+    {
+     "id": "helixops-build-clock-dependence",
+     "assets": [
+      "model.helixops_saas.int_account_users",
+      "model.helixops_saas.int_account_engagement",
+      "model.helixops_saas.int_support_sla"
+     ],
+     "side": "latent",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "days_since_last_login, avg_active_users_7d and ticket_age_days depend on now(); values are reproducible only because the build pins the clock (2025-07-01 00:00 UTC). Nine accounts have avg_active_users_7d = 0.",
+     "check": {
+      "sql": "select now()::varchar, count(*) filter (where avg_active_users_7d = 0) from main.int_account_engagement",
+      "expect": [
+       [
+        "2025-07-01 00:00:00",
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "id": "helixops-snapshot-attributes-on-history",
+     "assets": [
+      "model.helixops_saas.fct_monthly_revenue"
+     ],
+     "side": "latent",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "plan_name, latest_subscription_status and has_past_due_invoice come from the account's current billing snapshot and repeat on every historical month (a design choice, documented in the description). Not a fanout: (account_id, invoice_month) stays unique.",
+     "check": {
+      "sql": "select count(*), count(distinct (account_id, invoice_month)) from main.fct_monthly_revenue",
+      "expect": [
+       [
+        432,
+        432
+       ]
+      ]
+     }
+    },
+    {
+     "id": "helixops-no-owner-evidence",
+     "assets": [],
+     "side": "catalog",
+     "status": "registered",
+     "exclude_from_clean_controls": false,
+     "summary": "No model has owner metadata (meta/config.meta/group) in the repository, so every catalog owner is the explicit state \"unknown\". This is not a defect; a missing-owner task needs repository evidence supplied by its overlay. stg_accounts.owner_team is account data, not model ownership.",
+     "check": null
+    }
+   ]
+  }
+ }
+}

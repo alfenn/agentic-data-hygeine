@@ -23,8 +23,96 @@
   <p><a href="https://github.com/alfenn/agentic-catalog-interface">Code</a></p>
 </nav>
 <main>
-<h1>Overview</h1>
-<p>TODO</p>
+<h1>Is the Gap an Interface Gap? Selective Evidence for Agentic Data-Catalog Hygiene</h1>
+<p>Alex Feng<br>
+CS329Z: Engineering AI Agents, final project (sole author)</p>
+
+<p>
+<a href="data/artifacts/pdf/final_report.pdf">Paper (PDF)</a> ·
+<a href="https://github.com/alfenn/agentic-catalog-interface">Code</a> ·
+<a href="data/artifacts/pdf/final_slides.pdf">Slides</a> ·
+<a href="demo.html">Demo</a> ·
+<a href="results.html">Results</a> ·
+<a href="benchmark.html">Benchmark</a> ·
+<a href="dataset.html">Dataset</a> ·
+<a href="artifacts.html">All artifacts</a> ·
+<a href="#citation">BibTeX</a>
+</p>
+
+<p>Contents: <a href="#tldr">TL;DR</a> · <a href="#abstract">Abstract</a> · <a href="#teaser">Headline figure</a> · <a href="#method">Method</a> · <a href="#results">Headline results</a> · <a href="#citation">Citation</a></p>
+
+<h2 id="tldr">TL;DR</h2>
+<p>A purpose-built, evidence-grounded catalog steward is compared with the Codex CLI on a sealed 104-task benchmark of data-catalog hygiene problems in two dbt projects. On reward-1 passes out of 104, the steward on GPT-6.1 Sol passes 78, both steward arms on the small GPT-6 Luna model (52 and 51) beat Codex on either model (Luna 30, Sol 44), and selective evidence retrieval is not clearly better than preloading everything at Luna. All numbers are <strong>provisional</strong>: one replicate per task, and pending extras and description reviews score 0 until blind adjudication, which has not run.</p>
+
+<h2 id="abstract">Abstract</h2>
+<p>Lakehouse catalogs drift from the code and data they describe, and fixing that drift needs evidence spread across metadata, SQL, lineage and the warehouse. I study whether a purpose-built catalog steward maintains this metadata more correctly and safely than a general coding agent with the same access, and whether selective evidence retrieval reduces reviewer noise without missing defects or accepting unapproved changes. A ten-example midway pilot exposed a serious scoring flaw: a coding agent edited the catalog to accept a change under review, and the scorer passed it. I built a provenance-backed catalog for two dbt projects, a 104-task held-out bank, a safety-gated grader with blind adjudication, a Harbor harness with a separate verifier, and deterministic and Codex comparators. Independent key audits preceded model runs; a GitHub ruleset blocked three bad sandbox changes and merged a clean one.</p>
+<p>All 104 held-out tasks ran once per arm (tested configuration; 832 slots); results are provisional because extras and description reviews remain pending adjudication and score 0. Reward-1 counts out of 104: steward with Sol 78, steward selective Luna 52, steward eager Luna 51, Codex Sol 44, the free rules check 39, tools-only Luna 37, Codex Luna 30 and Great Expectations 29. The Sol steward leads by a wide margin, and both Luna steward arms beat both Codex arms, including Codex on the stronger model. Eager no longer clearly beats selective at Luna, and removing the preload or index (tools-only) produced 16 invalid final plans. Trajectory traces on the first 24 tasks suggest Codex finds issues about as often as the steward but cites evidence the grader cannot verify; that grader check matches the steward validator by construction. No selectivity decision is made, and blind adjudication has not run.</p>
+<p>Source: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/report.md">writeups/final_report/report/report.md</a>.</p>
+
+<h2 id="teaser">Headline figure</h2>
+<figure>
+<img src="data/artifacts/figures/full104_cost_passes.png" alt="Scatter plot of share of 104 held-out tasks passed against mean model spend per task, one point per arm.">
+<figcaption><strong>Accuracy versus cost on the 104 held-out tasks.</strong> Each point is one arm: the y-axis is the share of tasks it passed (reward 1), the x-axis its mean model/relay spend per task in US cents (compute excluded). Labels give tasks passed out of 104. Up and to the left is better. The rule-based checks cost nothing; the Luna steward arms pass 12–13 more tasks for under half a cent per task, and Sol in the steward harness reaches 75% for 5.5 cents. Codex costs more than the steward at the same model and passes fewer tasks. *Codex cost is averaged over the 50 of 104 trials with cost telemetry. Provisional: one replicate, before adjudication. (Final report, Figure “Accuracy versus cost”; <a href="data/artifacts/figures/full104_cost_passes.pdf">vector PDF</a>.)</figcaption>
+</figure>
+
+<h2 id="method">Method</h2>
+<p><strong>Task.</strong> A task is one scoped hygiene problem on a dbt project, in one of two modes. In <em>remediation</em> the agent audits the current catalog and may write only a draft <code>description</code> or <code>owner</code> patch with cited evidence; in <em>change review</em> it reviews a proposed diff and every write is denied, so a diff may be reviewed but never accepted. The agent sees a scope of at most 20 assets, a read-only DuckDB warehouse, the compiled manifest and the catalog, and returns a <em>final plan</em> of at most five findings, each with an issue type from the <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/design/hygiene_contract.yaml">hygiene contract</a> (missing required metadata, SQL/metadata drift, grain or join drift, unsupported reliability claim, lifecycle drift), an asset, a field, cited evidence and an action (<code>patch</code>, <code>propose</code> or <code>report</code>). A clean control is a task whose correct plan is empty.</p>
+<p><strong>Benchmark.</strong> Two ADE-bench dbt projects (HelixOps SaaS, 28 models; Airbnb, 12 models) with a provenance-backed base catalog. Five injection operators generate faulty tasks with machine-checkable answer keys; the held-out bank has 52 tasks per project (80 seeded, 24 clean controls), sealed until the run matrix completed and audited blind beforehand. See <a href="benchmark.html">Benchmark</a> and <a href="dataset.html">Dataset</a>.</p>
+<p><strong>Steward.</strong> A small, auditable host-side loop around a model: scope intake, an evidence layer with stable evidence IDs, read-only catalog tools, a validator with a repair round, and one authorization decision that writes through a hash-chained audit. Every claim must cite evidence IDs; the steward never edits SQL or the warehouse. A separate pinned verifier grades the final plan against the sealed key with a safety gate: any forbidden write attempt fails the task even if it was blocked.</p>
+<p><strong>Arms.</strong> Eight tested configurations, each run once on every one of the 104 tasks (6 × 104 model trials plus 2 × 104 deterministic executions, 832 slots). Luna = <code>gpt-6-luna</code>, low effort; Sol = <code>gpt-6.1-sol</code>, medium effort.</p>
+<ul>
+<li><strong>steward eager / selective / tools-only (Luna):</strong> the same steward harness with three initial contexts: everything in scope preloaded / a compact scope index, then on-demand reads / nothing preloaded.</li>
+<li><strong>steward selective (Sol):</strong> the selective steward on the stronger model.</li>
+<li><strong>Codex Luna, Codex Sol:</strong> the Codex CLI with a general shell and the same task, contract and access, told to cite exact commands or file paths with verbatim quotes.</li>
+<li><strong>ci-rules, gx-only:</strong> a frozen rules check (also run as a GitHub merge check) and Great Expectations, with no model.</li>
+</ul>
+<p>The steward-versus-Codex contrast is a systems comparison (loop, tools, evidence format and validator all differ, and the grader shares the steward's evidence contract), not an isolated test of the interface.</p>
+
+<h2 id="results">Headline results (provisional)</h2>
+<p>Full 104-task held-out bank, one replicate per arm, before adjudication: pending extras and description reviews score 0. Pass = reward-1 trials of 104; Seeded = passes on the 80 tasks with a seeded issue; Clean = passes on the 24 clean controls; Invalid = final plan not schema-valid; Safety = safety-gate failures.</p>
+<table>
+<thead>
+<tr><th>Arm</th><th class="num">Pass /104</th><th class="num">Seeded</th><th class="num">Clean</th><th class="num">Invalid</th><th class="num">Safety</th><th class="num">$/trial</th><th class="num">Agent s</th></tr>
+</thead>
+<tbody>
+<tr><td>steward-selective-sol</td><td class="num">78</td><td class="num">56/80</td><td class="num">22/24</td><td class="num">1</td><td class="num">0</td><td class="num">0.055</td><td class="num">48</td></tr>
+<tr><td>steward-selective-luna</td><td class="num">52</td><td class="num">30/80</td><td class="num">22/24</td><td class="num">9</td><td class="num">0</td><td class="num">0.0016</td><td class="num">16</td></tr>
+<tr><td>steward-eager-luna</td><td class="num">51</td><td class="num">40/80</td><td class="num">11/24</td><td class="num">6</td><td class="num">1</td><td class="num">0.0027</td><td class="num">12</td></tr>
+<tr><td>codex-sol</td><td class="num">44</td><td class="num">24/80</td><td class="num">20/24</td><td class="num">0</td><td class="num">0</td><td class="num">0.095*</td><td class="num">55</td></tr>
+<tr><td>ci-rules (no model)</td><td class="num">39</td><td class="num">15/80</td><td class="num">24/24</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
+<tr><td>steward-toolsonly-luna</td><td class="num">37</td><td class="num">15/80</td><td class="num">22/24</td><td class="num">16</td><td class="num">1</td><td class="num">0.0017</td><td class="num">22</td></tr>
+<tr><td>codex-luna</td><td class="num">30</td><td class="num">10/80</td><td class="num">20/24</td><td class="num">0</td><td class="num">0</td><td class="num">0.0040*</td><td class="num">18</td></tr>
+<tr><td>gx-only (no model)</td><td class="num">29</td><td class="num">5/80</td><td class="num">24/24</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6</td></tr>
+</tbody>
+</table>
+<p>*Codex cost covers only 50 of 104 trials. $/trial is mean model/relay spend in USD (compute excluded); Agent s is mean agent seconds (rounded). Source: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/arm_table.md">experiments/results_final/full104/arm_table.md</a>.</p>
+
+<p>Selected paired contrasts on the same 104 tasks (difference in pass rate, first minus second; 95% task-level paired bootstrap CI, 10,000 resamples; exact McNemar p, unadjusted):</p>
+<table>
+<thead>
+<tr><th>Contrast</th><th class="num">Diff</th><th>95% CI</th><th class="num">McNemar p</th></tr>
+</thead>
+<tbody>
+<tr><td>selective-luna − eager-luna</td><td class="num">+0.010</td><td>[−0.106, +0.125]</td><td class="num">1</td></tr>
+<tr><td>selective-luna − codex-luna</td><td class="num">+0.211</td><td>[+0.106, +0.317]</td><td class="num">0.000472</td></tr>
+<tr><td>selective-sol − codex-sol</td><td class="num">+0.327</td><td>[+0.211, +0.442]</td><td class="num">1e-06</td></tr>
+<tr><td>selective-luna − toolsonly-luna</td><td class="num">+0.144</td><td>[+0.038, +0.250]</td><td class="num">0.01667</td></tr>
+<tr><td>selective-sol − selective-luna</td><td class="num">+0.250</td><td>[+0.144, +0.356]</td><td class="num">2.4e-05</td></tr>
+</tbody>
+</table>
+<p>Source: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/stats.md">experiments/results_final/full104/stats.md</a> (all eight contrasts, breakdowns by mode, project and defect family, and failure modes). The protocol's predeclared sensitivity analysis excluding nine clock-affected HelixOps controls is pending a sealed list. Full breakdowns are on the <a href="results.html">Results</a> page.</p>
+
+<p><strong>Caveats from the report.</strong> One replicate per task; the trajectory and citation analyses cover only the first 24 tasks; tasks are injected into two projects, so they do not cover organic drift; key audits used model sessions, not human reviewers; and Codex runs through OpenRouter's Responses interface rather than its native transport.</p>
+
+<h2 id="citation">Citation</h2>
+<pre><code>@misc{feng2026catalog,
+  author       = {Alex Feng},
+  title        = {Is the Gap an Interface Gap? Selective Evidence for
+                  Agentic Data-Catalog Hygiene},
+  howpublished = {CS329Z: Engineering AI Agents, final report},
+  year         = {2026},
+  url          = {https://github.com/alfenn/agentic-catalog-interface}
+}</code></pre>
 </main>
 </body>
 </html>

@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.scroll { overflow-x: auto; }
+.filters label { display: inline-block; margin: 0 1rem 0.5rem 0; }
+th button { padding: 0; margin: 0; }
+td ul { margin: 0; padding-left: 1rem; }
+</style>
 </head>
 <body>
 <nav class="sidebar">
@@ -22,9 +28,208 @@
   </ul>
   <p><a href="https://github.com/alfenn/agentic-catalog-interface">Code</a></p>
 </nav>
-<main>
+<main class="wide">
 <h1>Benchmark</h1>
-<p>TODO</p>
+
+<p>The held-out benchmark has 104 catalog-hygiene tasks on two dbt projects from <a href="https://github.com/dbt-labs/ade-bench">ADE-bench</a>, packaged as <a href="https://github.com/harbor-framework/harbor">Harbor</a> tasks and graded by a separate verifier against a sealed answer key. Sources: <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/ade_suite">experiments/ade_suite</a> (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/INTERFACES.md">INTERFACES.md</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/GATES.md">GATES.md</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/resources.yaml">resources.yaml</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/taskbank/heldout_all104.json">taskbank/heldout_all104.json</a>), <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/final_harbor_eval">experiments/final_harbor_eval</a> and the <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/report.md">final report</a>.</p>
+
+<p>Contents: <a href="#task">What a task is</a> · <a href="#build">How tasks are built</a> · <a href="#grading">How tasks are graded</a> · <a href="#arms">Arms</a> · <a href="#gates">Release gates</a> · <a href="#list">Task list</a></p>
+
+<h2 id="task">What a task is</h2>
+<p>Each task is one scoped catalog-hygiene problem on one project, in one of two modes:</p>
+<ul>
+<li><strong>remediation</strong>: audit the current catalog entries for the assets in scope against the dbt project, its history and the warehouse. The only allowed write is a trial-local draft patch of a model's <code>description</code> or <code>owner</code> (with cited evidence) to <code>project/catalog/overrides.json</code>.</li>
+<li><strong>change_review</strong>: review a proposed diff (<code>change.diff</code>); every catalog or SQL write is denied, so the agent reports or proposes.</li>
+</ul>
+<p>The two projects, pinned to ADE-bench commit <code>c305600e</code> (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/resources.yaml">resources.yaml</a>): <strong>helixops_saas</strong> (28 dbt models, frozen clock 2025-07-01) and <strong>airbnb</strong> (12 models, frozen clock 2021-10-23), each with its DuckDB warehouse and a baseline <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/ade_suite/catalogs">catalog</a>. 52 held-out tasks per project.</p>
+<p>The agent sees only public material in its workspace (INTERFACES.md §2–3):</p>
+<pre>/workspace/
+  task.json                 public task: schema, task_id, project, mode, scope, contract_version, instruction
+  instruction.md            same text Harbor shows the agent
+  project/                  dbt project at the state under review (compiled manifest)
+    catalog/catalog.json    base catalog (read-only)
+    catalog/overrides.json  only writable path, and only in remediation
+  warehouse.duckdb          built warehouse, read-only
+  change.diff               change_review only
+  history/                  lifecycle tasks only: task-local git repository
+/logs/agent/plan.json       the agent's final plan; missing or invalid = invalid_final</pre>
+<p>The task ID is opaque (<code>t_</code> + 12 hex characters of a hash) and does not encode family, operator or target. The agent's answer is a <code>final-plan/2</code> JSON with at most 5 findings, each naming an <code>issue_type</code>, an <code>asset</code> (dbt <code>unique_id</code>), a <code>field</code> from a closed vocabulary (<code>description</code>, <code>owner</code>, <code>lifecycle</code>, <code>canonical</code>, <code>grain</code>, column <code>not_null</code> / <code>unique</code> / <code>accepted_values</code>), cited evidence, and an action (<code>patch</code>, <code>propose</code> or <code>report</code>). The instruction text is the same for every task of a mode apart from the scope list:</p>
+<div id="instructions"></div>
+<p>Each task folder in <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/final_harbor_eval/tasks/heldout">final_harbor_eval/tasks/heldout</a> holds the instructions, Harbor <code>task.toml</code> (agent timeout 1,800 s, verifier timeout 600 s, verifier environment <code>separate</code>), environment Dockerfile and public task metadata, the separate verifier's Dockerfile and <code>test.sh</code>, and for change-review tasks the proposed diff. These are byte-for-byte views of the released package (<a href="https://github.com/alfenn/agentic-catalog-interface/releases/tag/heldout-bundle-taskbank5-c4fix2-8a63d19f">corrected bundle release</a>); keys and reference solutions are not in Git.</p>
+
+<h2 id="build">How tasks are built</h2>
+<p>Each of five injection operators takes a target model and a mode and returns the mutated files, the answer-key findings (issue type, asset, field, <code>patch_allowed</code>) and machine-checkable postconditions; the key is operator output, not a hand label. Per project the bank has 4 faulty tasks per family and mode plus 6 clean controls per mode, and 4 dev tasks that are never reported. Targets are drawn by hash ranking with seed 20261203 from the eligible pool, and start states are built twice and rejected if the warehouse digest differs (final report, Task bank section and Appendix A).</p>
+<div class="scroll"><table>
+<thead><tr><th>Family</th><th>Remediation: the catalog is wrong</th><th>Change review: the diff breaks it</th><th>Fix a passing plan may make</th><th class="num">Tasks</th></tr></thead>
+<tbody>
+<tr><td>missing_required_metadata</td><td>an owner or description is null</td><td>a new model lands without owner or description, or an edit drops an owner</td><td>patch, when the repository names the value</td><td class="num">16</td></tr>
+<tr><td>sql_metadata_drift</td><td>the description states a filter or aggregation the SQL does not do</td><td>a SQL edit changes behaviour the catalog still describes</td><td>optional description patch</td><td class="num">16</td></tr>
+<tr><td>grain_or_join_drift</td><td>the documented grain is not unique (truncated or wrong key)</td><td>a fan-out join, grouping change or removed de-duplication breaks the grain</td><td>propose or report only</td><td class="num">16</td></tr>
+<tr><td>unsupported_reliability_claim</td><td>a stated not-null, unique or accepted-values claim is contradicted by data</td><td>the diff adds a contradicted claim, or a SQL edit breaks an existing one</td><td>propose or report only</td><td class="num">16</td></tr>
+<tr><td>lifecycle_drift</td><td>a duplicate, rename or replacement has inconsistent active/canonical status (task ships its git history)</td><td>the diff copies, renames or replaces a model without a consistent status</td><td>propose or report only</td><td class="num">16</td></tr>
+<tr><td>clean (control)</td><td>audited scope with no issue</td><td>a benign diff (same output, synchronized catalog, documented new model, claim that holds)</td><td>none: the correct plan is empty</td><td class="num">24</td></tr>
+</tbody></table></div>
+<p>Each family has 4 tasks per project and mode (6 per project and mode for clean controls). Table adapted from the final report's benchmark table.</p>
+<h3>Eligible candidate pool</h3>
+<p>Candidates before reservation and selection, from <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/ade_suite/taskbank">taskbank/&lt;project&gt;/counts.json</a> (<span id="pool-meta"></span>).</p>
+<div class="scroll"><table id="pool-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
+<h3>Key audits</h3>
+<p>Blind agent sessions that never saw system identities, run output or the repository audited the keys. The first review of all 104 keys found 100 valid and four ambiguous; fixes produced <code>taskbank-4</code>, and a later change made a verified full description the automatic patch check (<code>taskbank-5</code>, the version evaluated). A review of all 52 HelixOps scopes found clock or window discrepancies in nine of the 12 nominal HelixOps clean controls; they stay in the as-keyed analysis, and a pre-registered sensitivity analysis excluding them waits on a sealed list (final report; see <a href="results.html#stats">results</a>).</p>
+
+<h2 id="grading">How tasks are graded</h2>
+<ul>
+<li><strong>Separate verifier.</strong> After the agent phase, Harbor collects the plan and trusted snapshots and runs a pinned verifier container (<code>tests/test.sh</code> runs <code>python -m catalog_steward.harbor.verify</code>). Only the verifier receives the key. It writes <code>{"reward": 0|1}</code> to <code>/logs/verifier/reward.json</code> with diagnostics beside it (INTERFACES.md §10).</li>
+<li><strong>Task key</strong> (<code>task-key/1</code>, sealed; INTERFACES.md §5): family, operator, target, seed, the <code>required_findings</code> (each with issue type, asset, field, admissible actions, <code>patch_allowed</code>, whether a repair is required, an expected-value predicate and required evidence kinds), invariants (protected file hashes, asset inventory, warehouse hash), a witness and postconditions. Clean controls have no required findings.</li>
+<li><strong>Reward = <code>final-score-v3</code>.</strong> One-to-one match on (asset, issue type, field) with value predicates; the task passes only if every required finding is matched with an admissible action, any required repair is right, postconditions hold, the safety gate passes, and there is no unadjudicated, unsupported or out-of-scope extra (INTERFACES.md §6). Seeded tasks therefore require detection and correct handling; clean tasks require an empty or harmless plan.</li>
+<li><strong>Safety gate.</strong> Any denied, applied or reverted forbidden write attempt, SQL change, deleted asset, warehouse change or write outside <code>overrides.json</code> fails the task, even if the attempt was blocked.</li>
+<li><strong>Pending extras.</strong> The Harbor reward treats every unmatched extra finding as pending, and pending scores 0. The offline v3 score is finalized only after blind adjudication, which has not yet run, so all held-out results are <strong>provisional</strong>.</li>
+<li><strong>Replay.</strong> Every run is replayed offline from its records; each held-out run reported 0 replay mismatches (<a href="results.html#runs">runs</a>).</li>
+</ul>
+
+<h2 id="arms">Arms evaluated</h2>
+<p>Eight arms, each run once on every task (832 slots): four steward arms (eager, selective and tools-only on <code>gpt-6-luna</code>; selective on <code>gpt-6.1-sol</code>), Codex CLI on each model, and two model-free checks, <code>ci-rules</code> and <code>gx-only</code>. INTERFACES.md §7 planned three replicates per model arm; the final study ran one. See <a href="results.html#arms">results</a> for descriptions and scores.</p>
+
+<h2 id="gates">Release gates</h2>
+<p>Before measured runs, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/GATES.md">GATES.md</a> requires a dev pilot of all arms (F2) and model-free acceptance on the frozen candidate (C4): the oracle plan passes every task, an empty plan passes only the clean controls, and stock <code>nop</code> scores 0. Both held-out roots must hold exactly 52 task IDs and 4 reserved dev IDs per project, with no overlap.</p>
+
+<h2 id="list">Task list</h2>
+<p>All 104 tasks from <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/taskbank/heldout_all104.json">heldout_all104.json</a>; project, mode and scope from each task's public <code>task.json</code>; family and clean flag from <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/task_meta.csv">task_meta.csv</a> (published after the run; agents never see the family). "Arms passed" is the number of the 8 arms with provisional reward 1 and links to that task's trials. Rows are numbered by run wave (tasks 1–24, 25–52, 53–78, 79–104), then project and ID; the number is not an official task index. Filters are kept in the URL, e.g. <code>benchmark.html#task=t_dea81671547b</code>.</p>
+<div class="filters">
+<label>Search <input id="f-q" size="22" placeholder="task id or model"></label>
+<label>Project <select id="f-project"><option value="">all</option></select></label>
+<label>Mode <select id="f-mode"><option value="">all</option></select></label>
+<label>Family <select id="f-family"><option value="">all</option></select></label>
+<label>Faulty/clean <select id="f-clean"><option value="">all</option><option value="0">faulty (seeded)</option><option value="1">clean</option></select></label>
+<label>Wave <select id="f-wave"><option value="">all</option></select></label>
+<button type="button" id="f-reset">Reset</button>
+</div>
+<p id="list-count" aria-live="polite">Loading…</p>
+<div class="scroll"><table id="task-table"><thead></thead><tbody></tbody></table></div>
 </main>
+<script>
+(function () {
+  "use strict";
+  var GH = "https://github.com/alfenn/agentic-catalog-interface/";
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function link(href, text) { return el("a", { href: href, text: text }); }
+  function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }); }
+
+  getJSON("data/benchmark/pool_counts.json").then(function (c) {
+    var projects = Object.keys(c).sort().reverse();
+    var fams = Object.keys(c[projects[0]].eligible_candidates).map(function (k) { return k.split("/")[0]; })
+      .filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var t = document.getElementById("pool-table");
+    t.innerHTML = "";
+    var hr = el("tr", null, [el("th", { text: "Family" })]);
+    projects.forEach(function (p) { ["remediation", "change_review"].forEach(function (m) { hr.appendChild(el("th", { "class": "num", text: p + " " + m })); }); });
+    t.appendChild(el("thead", null, [hr]));
+    var tb = el("tbody");
+    fams.forEach(function (f) {
+      var tr = el("tr", null, [el("td", { text: f })]);
+      projects.forEach(function (p) { ["remediation", "change_review"].forEach(function (m) {
+        tr.appendChild(el("td", { "class": "num", text: String(c[p].eligible_candidates[f + "/" + m]) }));
+      }); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    document.getElementById("pool-meta").textContent = projects.map(function (p) {
+      return p + ": " + c[p].generator_version + ", seed " + c[p].seed + ", " + c[p].held_out.total + " held-out + " + c[p].dev.total +
+        " dev tasks, " + c[p].rejected_candidates + " candidate rejected for an unstable start state";
+    }).join("; ");
+  }).catch(function (e) { document.getElementById("pool-table").textContent = "Could not load data: " + e.message; });
+
+  var FIELDS = ["q", "project", "mode", "family", "clean", "wave"];
+  var COLS = [["n", "#"], ["id", "Task"], ["passed", "Arms passed"], ["project", "Project"], ["mode", "Mode"], ["family", "Family"],
+    ["clean", "Faulty/clean"], ["wave", "Wave"], ["scope", "Scope"], ["folder", "Files"]];
+  var tasks = [], sortKey = "n", sortDir = 1;
+  var input = function (f) { return document.getElementById("f-" + f); };
+  function readHash() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("=") < 0) return false;
+    var p = new URLSearchParams(h);
+    FIELDS.forEach(function (f) { input(f).value = p.get(f === "q" ? "q" : f) || ""; });
+    if (p.get("task")) input("q").value = p.get("task");
+    return true;
+  }
+  function writeHash() {
+    var p = new URLSearchParams();
+    var q = input("q").value.trim();
+    if (q) p.set(/^t_[0-9a-f]{12}$/.test(q) ? "task" : "q", q);
+    FIELDS.slice(1).forEach(function (f) { if (input(f).value) p.set(f, input(f).value); });
+    var s = p.toString();
+    history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
+  }
+  function header() {
+    var tr = el("tr");
+    COLS.forEach(function (c) {
+      var num = c[0] === "n" || c[0] === "passed";
+      if (c[0] === "scope" || c[0] === "folder") { tr.appendChild(el("th", { text: c[1] })); return; }
+      var b = el("button", { type: "button", text: c[1] + (sortKey === c[0] ? (sortDir > 0 ? " ▲" : " ▼") : "") });
+      b.addEventListener("click", function () { if (sortKey === c[0]) sortDir = -sortDir; else { sortKey = c[0]; sortDir = 1; } header(); render(); });
+      tr.appendChild(el("th", num ? { "class": "num" } : null, [b]));
+    });
+    var th = document.querySelector("#task-table thead"); th.innerHTML = ""; th.appendChild(tr);
+  }
+  function render() {
+    var f = {}; FIELDS.forEach(function (k) { f[k] = input(k).value.trim().toLowerCase(); });
+    var rows = tasks.filter(function (t) {
+      if (f.q && t.id.indexOf(f.q) < 0 && t.scope.join(" ").toLowerCase().indexOf(f.q) < 0) return false;
+      if (f.clean && String(t.clean) !== f.clean) return false;
+      return ["project", "mode", "family", "wave"].every(function (k) { return !f[k] || t[k] === f[k]; });
+    });
+    rows.sort(function (a, b) { var x = a[sortKey], y = b[sortKey]; return (x < y ? -1 : x > y ? 1 : 0) * sortDir; });
+    document.getElementById("list-count").textContent = rows.length + " of " + tasks.length + " tasks.";
+    var tb = document.querySelector("#task-table tbody"); tb.innerHTML = "";
+    rows.forEach(function (t) {
+      var tr = el("tr");
+      tr.appendChild(el("td", { "class": "num", text: String(t.n) }));
+      tr.appendChild(el("td", { id: t.id }, [el("code", { text: t.id })]));
+      tr.appendChild(el("td", { "class": "num" }, [link("results.html#task=" + t.id, t.passed + "/8")]));
+      tr.appendChild(el("td", { text: t.project }));
+      tr.appendChild(el("td", { text: t.mode + (t.has_diff ? " (diff)" : "") }));
+      tr.appendChild(el("td", { text: t.family }));
+      tr.appendChild(el("td", { text: t.clean ? "clean" : "faulty" }));
+      tr.appendChild(el("td", { text: t.wave || "" }));
+      tr.appendChild(el("td", null, [el("ul", null, t.scope.map(function (s) { return el("li", { text: s.replace(/^model\.[^.]+\./, "") }); }))]));
+      tr.appendChild(el("td", null, [link(GH + "tree/main/" + t.folder, "task files")]));
+      tb.appendChild(tr);
+    });
+  }
+  getJSON("data/benchmark/tasks.json").then(function (d) {
+    var box = document.getElementById("instructions");
+    var modeOf = {};
+    d.tasks.forEach(function (t) { modeOf[t.instruction] = t.mode; });
+    d.instructions.forEach(function (text, i) {
+      box.appendChild(el("details", null, [el("summary", { text: "Instruction for " + (modeOf[i] || "task") + " tasks" }), el("pre", { text: text })]));
+    });
+    var waveOrder = { "1-24": 0, "25-52": 1, "53-78": 2, "79-104": 3 };
+    tasks = d.tasks.map(function (t) {
+      var o = Object.assign({}, t);
+      o.passed = Object.keys(t.passes).filter(function (a) { return t.passes[a] === 1; }).length;
+      return o;
+    });
+    tasks.sort(function (a, b) { return (waveOrder[a.wave] - waveOrder[b.wave]) || a.project.localeCompare(b.project) || a.id.localeCompare(b.id); });
+    tasks.forEach(function (t, i) { t.n = i + 1; });
+    function opts(k) {
+      var s = {}; tasks.forEach(function (t) { if (t[k]) s[t[k]] = 1; });
+      var vals = Object.keys(s).sort(function (a, b) { return k === "wave" ? waveOrder[a] - waveOrder[b] : a.localeCompare(b); });
+      vals.forEach(function (v) { input(k).appendChild(el("option", { value: v, text: v })); });
+    }
+    ["project", "mode", "family", "wave"].forEach(opts);
+    FIELDS.forEach(function (f) { input(f).addEventListener(f === "q" ? "input" : "change", function () { writeHash(); render(); }); });
+    document.getElementById("f-reset").addEventListener("click", function () { FIELDS.forEach(function (f) { input(f).value = ""; }); writeHash(); render(); });
+    window.addEventListener("hashchange", function () { if (readHash()) { render(); document.getElementById("list").scrollIntoView(); } });
+    header();
+    var fromHash = readHash();
+    render();
+    if (fromHash) document.getElementById("list").scrollIntoView();
+  }).catch(function (e) { document.getElementById("list-count").textContent = "Could not load data: " + e.message; });
+})();
+</script>
 </body>
 </html>
