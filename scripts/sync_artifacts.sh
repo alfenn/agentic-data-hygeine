@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Copy final-report PDFs and figures from agentic-catalog-interface into data/artifacts/.
+# Copy final-report PDFs and figures from agentic-catalog-interface into public/data/artifacts/.
 # Usage (from the agentic-data-hygeine root): scripts/sync_artifacts.sh [path-to-agentic-catalog-interface]
 # PDF figures are rasterized to PNG with ImageMagick, pdftoppm or sips (macOS), whichever is available.
 set -euo pipefail
 
 SRC="${1:-../agentic-catalog-interface}"
-DEST="data/artifacts"
+DEST="public/data/artifacts"
 MAX_BYTES=$((10 * 1024 * 1024))
 
 if [ ! -f "$SRC/writeups/final_report/report/report.md" ]; then

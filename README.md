@@ -2,9 +2,15 @@
 
 Static showcase site for [agentic-catalog-interface](https://github.com/alfenn/agentic-catalog-interface): overview, artifacts, interactive trajectory demo, experiment results, benchmark, and dataset.
 
-Plain HTML and vanilla JS, no build step. Preview locally with `python3 -m http.server`.
+Next.js App Router with MDX pages in `app/`, shadcn/ui components, and Solarized light and dark themes.
 
-Regenerate data from a sibling `agentic-catalog-interface` checkout:
+```sh
+bun install --frozen-lockfile
+bun run dev
+bun run build
+```
+
+Regenerate the artifacts in `public/data/` from a sibling `agentic-catalog-interface` checkout:
 
 ```sh
 bash scripts/sync_artifacts.sh

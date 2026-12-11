@@ -4,7 +4,7 @@
 Usage (from the agentic-data-hygeine root):
     python3 scripts/sync_results.py [PATH_TO_agentic-catalog-interface]
 
-Writes data/results/ and data/benchmark/. Only derived JSON, a few small
+Writes public/data/results/ and public/data/benchmark/. Only derived JSON, a few small
 summary files and the final-report result figures are copied; no raw
 trajectories, keys or environment files.
 """
@@ -18,8 +18,8 @@ import subprocess
 import sys
 
 SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "../agentic-catalog-interface")
-OUT_R = os.path.join("data", "results")
-OUT_B = os.path.join("data", "benchmark")
+OUT_R = os.path.join("public", "data", "results")
+OUT_B = os.path.join("public", "data", "benchmark")
 RF = os.path.join(SRC, "experiments", "results_final")
 F104 = os.path.join(RF, "full104")
 TASKS_VIEW = os.path.join(SRC, "experiments", "final_harbor_eval", "tasks", "heldout")

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Copy data for demo.html and dataset.html from agentic-catalog-interface.
 
-data/demo/: a small set of held-out trials as compact JSON (trajectory steps, plan, grade).
-data/dataset/: the dbt/DuckDB fixture, episodes, hygiene contract and ADE suite catalogs,
-copied verbatim under data/dataset/files/, plus data/dataset/index.json with the YAML parsed.
+public/data/demo/: a small set of held-out trials as compact JSON, one file per task and arm, with the artifact of every
+architecture stage that the trial directory retains (initial context, trajectory, retrieval log, LM ledger, receipts,
+write audit, plan, grade); plus the rule-based arms' frozen configs under public/data/demo/config/.
+public/data/dataset/: the dbt/DuckDB fixture, episodes, hygiene contract and ADE suite catalogs,
+copied verbatim under public/data/dataset/files/, plus public/data/dataset/index.json with the YAML parsed.
 
 Usage (from the agentic-data-hygeine root):
     python3 scripts/sync_demo.py [path/to/agentic-catalog-interface]
@@ -16,7 +18,7 @@ import sys
 from pathlib import Path
 
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "../agentic-catalog-interface").resolve()
-OUT = Path("data/demo")
+OUT = Path("public/data/demo")
 RESULTS = SRC / "experiments/results_final"
 GH = "https://github.com/alfenn/agentic-catalog-interface/blob/main/"
 
@@ -42,15 +44,18 @@ RUN_DIRS = [
 SUPERSEDED = {("t_33e43a00a706", "codex-luna"): "stage0_gha_codex_47983257233"}
 SHORT = 600
 FULL = 12000
+CODEX_FULL = 4000
+EV_CAP = 6000
+CONFIGS = ["design/final/ci_rules.yaml", "design/final/gx_expectations/mapping.yaml"]
 
 
-def clip(text):
+def clip(text, full=FULL):
     if text is None:
         return None
     text = text if isinstance(text, str) else json.dumps(text, indent=1, ensure_ascii=False)
     out = {"short": text[:SHORT], "len": len(text)}
     if len(text) > SHORT:
-        out["full"] = text[:FULL]
+        out["full"] = text[:full]
     return out
 
 
@@ -75,50 +80,78 @@ def find_trial(task, arm):
     return None, None
 
 
+def read_jsonl(p):
+    if not p.exists():
+        return None
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+
+
+def task_message(content):
+    return loads(content[content.index("{"):]) if content and "{" in content else None
+
+
+def cap_initial(obj):
+    """The initial task message as given to the model, with each preloaded evidence payload capped."""
+    if not isinstance(obj, dict):
+        return obj
+    out = dict(obj)
+    if isinstance(obj.get("evidence"), list):
+        items = []
+        for ev in obj["evidence"]:
+            ev = dict(ev)
+            text = json.dumps(ev.get("content"), ensure_ascii=False)
+            if len(text) > EV_CAP:
+                ev["content"] = {"_capped_for_demo": "payload of %d characters; first %d shown" % (len(text), EV_CAP), "text": text[:EV_CAP]}
+            items.append(ev)
+        out["evidence"] = items
+    return out
+
+
 def steward_steps(lines):
-    steps, task_input = [], None
+    """One step per model turn: tool rounds (call + result), protocol errors, validator rejections, final plan."""
+    steps, first_user, pending = [], None, None
     events = [json.loads(l) for l in lines if l.strip()]
     for i, e in enumerate(events):
         t = e.get("type")
         if t == "user":
-            c = e.get("content", "")
-            obj = loads(c[c.index("{"):]) if "{" in c else None
-            task_input = obj
-            if obj and isinstance(obj.get("evidence"), list):
-                steps.append({"kind": "input", "title": "Task input with preloaded evidence bundle (%d items)" % len(obj["evidence"]), "body": clip(c)})
-                for ev in obj["evidence"]:
-                    steps.append({"kind": "evidence", "title": "Preloaded evidence: %s %s" % (ev.get("kind", ""), ev.get("id", "")),
-                                  "meta": {"asset": ev.get("asset"), "source": ev.get("source")}, "body": clip(ev.get("content"))})
+            if first_user is None:
+                first_user = e.get("content", "")
             else:
-                steps.append({"kind": "input", "title": "Task input (compact scope index)", "body": clip(c)})
+                steps.append({"kind": "message", "title": "Message to model", "body": clip(e.get("content"))})
         elif t == "assistant":
             nxt = events[i + 1] if i + 1 < len(events) else {}
             if nxt.get("type") == "tool_call":
                 continue
             obj = loads(e.get("content", ""))
             inner = obj.get("content") if isinstance(obj, dict) else None
-            plan = loads(inner) if isinstance(inner, str) else None
-            if plan:
+            plan = loads(inner) if isinstance(inner, str) else (inner if isinstance(inner, dict) else None)
+            if isinstance(obj, dict) and obj.get("type") == "final" and plan:
                 steps.append({"kind": "final", "title": "Model submits final plan", "body": clip(json.dumps(plan, indent=1, ensure_ascii=False))})
             else:
-                steps.append({"kind": "message", "title": "Model output", "body": clip(e.get("content"))})
+                steps.append({"kind": "message", "title": "Model reply", "body": clip(e.get("content"))})
         elif t == "tool_call":
             args = e.get("arguments") or {}
             if isinstance(args, str):
                 args = loads(args) or {"raw": args}
-            reason = args.pop("reason", None) if isinstance(args, dict) else None
-            steps.append({"kind": "tool_call", "title": "Tool call: %s" % e.get("name"), "reason": reason,
-                          "body": clip(json.dumps(args, ensure_ascii=False))})
+            args = dict(args) if isinstance(args, dict) else {"raw": args}
+            reason = args.pop("reason", None)
+            pending = {"kind": "tool", "tool": e.get("name"), "title": "Tool call: %s" % e.get("name"), "reason": reason, "args": args}
+            steps.append(pending)
         elif t == "tool_result":
             obj = loads(e.get("content", "")) or {}
-            meta = {k: obj.get(k) for k in ("id", "kind", "source", "asset") if obj.get(k)}
-            meta["status"] = e.get("status")
-            body = obj.get("content", e.get("content")) if obj else e.get("content")
-            steps.append({"kind": "tool_result", "title": "Evidence returned: %s" % e.get("name"), "meta": meta, "body": clip(body)})
-        elif t in ("error", "final_rejected"):
-            steps.append({"kind": t, "title": "Protocol error (model asked to retry)" if t == "error" else "Final plan rejected by validator",
-                          "body": clip(e.get("content"))})
-    return steps, task_input
+            meta = {k: obj.get(k) for k in ("id", "kind", "source", "asset") if isinstance(obj, dict) and obj.get(k)}
+            body = obj.get("content", e.get("content")) if isinstance(obj, dict) and obj else e.get("content")
+            res = {"status": e.get("status"), "meta": meta, "body": clip(body)}
+            if pending is not None and pending.get("tool") == e.get("name") and "result" not in pending:
+                pending["result"] = res
+            else:
+                steps.append({"kind": "tool", "tool": e.get("name"), "title": "Tool result: %s" % e.get("name"), "result": res})
+            pending = None
+        elif t == "error":
+            steps.append({"kind": "error", "title": "Protocol error returned to model", "body": clip(e.get("content"))})
+        elif t == "final_rejected":
+            steps.append({"kind": "final_rejected", "title": "Validator rejects final plan; one repair allowed", "body": clip(e.get("content"))})
+    return steps, task_message(first_user)
 
 
 def codex_steps(lines):
@@ -135,10 +168,11 @@ def codex_steps(lines):
         k = it.get("type")
         if k == "agent_message":
             steps.append({"kind": "message", "title": "Agent message", "body": clip(it.get("text"))})
+        elif k == "reasoning":
+            steps.append({"kind": "reasoning", "title": "Reasoning summary", "body": clip(it.get("text"))})
         elif k == "command_execution":
-            steps.append({"kind": "tool_call", "title": "Shell command (exit %s)" % it.get("exit_code"), "body": clip(it.get("command"))})
-            steps.append({"kind": "tool_result", "title": "Command output", "meta": {"exit_code": it.get("exit_code"), "status": it.get("status")},
-                          "body": clip(it.get("aggregated_output") or "")})
+            steps.append({"kind": "shell", "title": "Shell command (exit %s)" % it.get("exit_code"), "command": it.get("command"),
+                          "exit_code": it.get("exit_code"), "status": it.get("status"), "output": clip(it.get("aggregated_output") or "", CODEX_FULL)})
         elif k == "file_change":
             steps.append({"kind": "write", "title": "File change", "body": clip(json.dumps(it.get("changes"), ensure_ascii=False))})
         else:
@@ -160,6 +194,37 @@ def compact_grade(g):
     }
 
 
+def strip_project_hashes(files):
+    """Drop the per-file hashes of the project snapshot (hundreds of entries); keep the rest and a count."""
+    if not isinstance(files, dict):
+        return files
+    keep = {k: v for k, v in files.items() if "/project/" not in k and "/history/" not in k}
+    keep["_omitted_project_file_hashes"] = len(files) - len(keep)
+    return keep
+
+
+def grade_record(g):
+    if not g:
+        return None
+    g = dict(g)
+    if isinstance(g.get("inputs"), dict):
+        g["inputs"] = dict(g["inputs"], files=strip_project_hashes(g["inputs"].get("files")))
+    return g
+
+
+def run_record_view(rr):
+    if not rr:
+        return None
+    rr = dict(rr)
+    if isinstance(rr.get("artifacts"), dict):
+        rr["artifacts"] = strip_project_hashes(rr["artifacts"])
+    return rr
+
+
+def arm_kind(arm):
+    return "steward" if arm.startswith("steward") else "codex" if arm.startswith("codex") else "rules"
+
+
 def main():
     if not RESULTS.is_dir():
         sys.exit("not found: %s" % RESULTS)
@@ -170,7 +235,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    index = {"source": "experiments/results_final", "arms": ARMS, "tasks": []}
+    (OUT / "config").mkdir()
+    for rel in CONFIGS:
+        shutil.copyfile(SRC / rel, OUT / "config" / Path(rel).name)
+    index = {"source": "experiments/results_final", "arms": ARMS, "configs": ["config/" + Path(c).name for c in CONFIGS], "tasks": []}
     for task, blurb in TASKS:
         (OUT / task).mkdir()
         info = {"id": task, "blurb": blurb, "arms": {}}
@@ -179,34 +247,49 @@ def main():
             run, d = find_trial(task, arm)
             if not d:
                 continue
+            kind = arm_kind(arm)
             rr = read_json(d / "run_record.json") or {}
             row = per.get((task, arm), {})
+            present = sorted(str(p.relative_to(d)) for p in d.rglob("*") if p.is_file())
             rec = {
-                "task": task, "arm": arm, "run_dir": run,
-                "trial_path": str(d.relative_to(SRC)),
+                "task": task, "arm": arm, "kind": kind, "run_dir": run,
+                "trial_path": str(d.relative_to(SRC)), "files": present,
                 "model": rr.get("model"), "status": rr.get("status"), "error": rr.get("error"),
                 "harness_status": (rr.get("diagnostics") or {}).get("harness_status"),
                 "agent_seconds": rr.get("agent_seconds"), "usage": rr.get("usage"),
                 "trial_reward": rr.get("reward"),
-                "reward_reward_json": read_json(d / "verifier/reward.json"),
+                "reward_json": read_json(d / "verifier/reward.json"),
                 "per_trial": {k: row.get(k) for k in ("wave", "reward", "status", "safety_gate", "valid_final_plan", "all_required_complete",
                                                        "pending_extras", "cost_usd", "model_calls", "source")},
                 "plan": read_json(d / "agent/plan.json"),
-                "grade": compact_grade(read_json(d / "verifier/grade.json")),
+                "grade_summary": compact_grade(read_json(d / "verifier/grade.json")),
+                "grade": grade_record(read_json(d / "verifier/grade.json")),
+                "bundle_inputs": (lambda b: dict(b, files=strip_project_hashes(b.get("files"))) if isinstance(b, dict) else b)(read_json(d / "verifier/bundle/inputs.json")),
+                "run_record": run_record_view(rr),
+                "write_audit": read_jsonl(d / "trusted/write_audit.jsonl"),
                 "steps": [],
             }
+            if kind == "steward":
+                rec["receipts"] = read_json(d / "trusted/steward/receipts.json")
+                rec["retrieval"] = read_jsonl(d / "trusted/steward/retrieval.jsonl")
+                rec["evidence_index"] = read_json(d / "trusted/steward/evidence.json")
+                rec["ledger"] = read_jsonl(d / "trusted/lm/ledger.jsonl")
+            if kind == "codex":
+                rec["codex_final"] = read_json(d / "trusted/codex_final.json")
             traj = d / "trajectory.jsonl"
             if traj.exists():
                 lines = traj.read_text().splitlines()
-                if arm.startswith("codex"):
+                if kind == "codex":
                     rec["steps"], rec["codex_usage"] = codex_steps(lines)
                 else:
                     rec["steps"], ti = steward_steps(lines)
+                    rec["initial"] = cap_initial(ti)
                     if ti and (task_input is None or "scope_index" in ti):
                         task_input = ti
                     for s in rec["steps"]:
-                        if s["kind"] == "tool_result" and (s.get("meta") or {}).get("kind") == "repository_diff_or_history" and not diff:
-                            body = loads((s["body"].get("full") or s["body"]["short"])) if s.get("body") else None
+                        r = s.get("result") or {}
+                        if (r.get("meta") or {}).get("kind") == "repository_diff_or_history" and not diff and r.get("body"):
+                            body = loads(r["body"].get("full") or r["body"]["short"])
                             if isinstance(body, dict) and body.get("diff"):
                                 diff = body["diff"]
                     if ti and isinstance(ti.get("evidence"), list) and not diff:
@@ -233,7 +316,7 @@ def main():
     print("wrote %s (%d tasks, %.2f MB)" % (OUT, len(index["tasks"]), total / 1e6))
 
 
-DATASET_OUT = Path("data/dataset")
+DATASET_OUT = Path("public/data/dataset")
 DATASET_SOURCES = [
     "data/fixtures/dbt_catalog",
     "data/episodes",

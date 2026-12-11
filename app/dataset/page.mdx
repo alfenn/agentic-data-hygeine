@@ -1,0 +1,45 @@
+import { HygieneRules, PracticeProject, PracticeTasks, BenchmarkProjects, AllFiles } from "./sections"
+
+export const metadata = { title: "Dataset" }
+
+# Dataset
+
+Browse the data behind the project: the rules for what counts as a catalog issue, a small practice dbt project with ten scripted tasks, and the two larger projects the benchmark is built on. Every file can be opened here, downloaded, or viewed on [GitHub](https://github.com/alfenn/agentic-catalog-interface). For how the data was built, see the [final report](/data/artifacts/pdf/final_report.pdf).
+
+<div id="contract" />
+
+## Hygiene rules
+
+The issue types an agent looks for, and the kinds of action it may take.
+
+<HygieneRules />
+
+<div id="fixture" />
+
+## Practice project
+
+A small dbt project on DuckDB used for the early tasks.
+
+<PracticeProject />
+
+<div id="episodes" />
+
+## Practice tasks
+
+Ten scripted tasks. Some plant a defect to fix; others ask the agent to review a proposed change. Clean tasks contain no issue.
+
+<PracticeTasks />
+
+<div id="ade" />
+
+## Benchmark projects
+
+Two dbt projects from ADE-bench, Airbnb and HelixOps SaaS, with their catalogs and the issues already present in them. The tasks built on them are on the [Benchmark](/benchmark) page.
+
+<BenchmarkProjects />
+
+<div id="files" />
+
+## All files
+
+<AllFiles />

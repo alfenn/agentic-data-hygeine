@@ -1,0 +1,38 @@
+{
+  "name": "data-hygeine-steward-site",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "latest",
+    "@mdx-js/react": "latest",
+    "@next/mdx": "16.5.1",
+    "@types/mdx": "latest",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "cn": "^0.5.2",
+    "lucide-react": "latest",
+    "next": "16.5.1",
+    "next-themes": "latest",
+    "radix-ui": "^1.8.4",
+    "react": "latest",
+    "react-dom": "latest",
+    "rehype-slug": "latest",
+    "remark-gfm": "latest",
+    "tailwind-merge": "latest",
+    "tw-animate-css": "latest"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4"
+  }
+}

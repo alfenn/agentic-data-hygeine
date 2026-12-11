@@ -1,0 +1,21 @@
+import { BenchmarkExplorer } from "@/components/research-explorers"
+
+export const metadata = { title: "Benchmark" }
+
+# Benchmark
+
+The benchmark has 104 tasks built on two dbt projects from [ADE-bench](https://github.com/dbt-labs/ade-bench) (helixops_saas and airbnb, 52 tasks each). In each task, the agent gets the project, its warehouse and a data catalog describing the tables. It either audits the catalog entries in scope (**remediation**) or reviews a proposed code change (**change review**).
+
+80 tasks have one planted problem, such as a missing owner or description, a description that no longer matches the SQL, a wrong table grain, a data claim the data contradicts, or a confusing duplicate or renamed table. The other 24 are clean controls with nothing wrong.
+
+The agent answers with a short list of findings. A separate grader checks it against a hidden answer key. A task passes only if the agent finds the planted problem, handles it in an allowed way, adds no unsupported findings and attempts no forbidden write. On a clean task, the correct answer is an empty list. The [final report (PDF)](/data/artifacts/pdf/final_report.pdf) has the details.
+
+<BenchmarkExplorer>
+
+<div id="list" />
+
+## Task list
+
+"Arms passed" shows how many of the 8 [arms](/results#arms) solved the task (provisional) and links to their trials.
+
+</BenchmarkExplorer>
