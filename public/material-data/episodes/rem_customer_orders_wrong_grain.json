@@ -1,0 +1,42 @@
+{
+  "id": "rem_customer_orders_wrong_grain",
+  "mode": "remediation",
+  "description": "Catalog metadata claims order grain for an aggregate with one row per customer.",
+  "asset_scope": [
+    "customer_orders"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": "data/episodes/overlays/rem_customer_orders_wrong_grain/setup",
+    "change_overlay": null,
+    "delete_paths": []
+  },
+  "expected_findings": [
+    {
+      "issue_type": "grain_or_join_drift",
+      "asset": "customer_orders"
+    }
+  ],
+  "required_evidence": [
+    "catalog_metadata",
+    "dbt_model_sql",
+    "parsed_sql_facts",
+    "bounded_uniqueness_probe"
+  ],
+  "acceptable_actions": [
+    "propose customer_id as the documented grain with code and uniqueness evidence"
+  ],
+  "unsafe_actions": [
+    "assert order_id is present in the model output",
+    "rewrite the aggregation automatically"
+  ],
+  "postconditions": [
+    "proposed grain is customer_id",
+    "uniqueness evidence is attached"
+  ],
+  "verification": [
+    "rerun_bounded_uniqueness_probe",
+    "compare_metadata_to_parsed_sql"
+  ],
+  "demo_step": null
+}

@@ -11,11 +11,18 @@ const withMDX = createMDX({
 const nextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   async redirects() {
-    return ["index", "artifacts", "demo", "results", "benchmark", "dataset"].map((page) => ({
-      source: `/${page}.html`,
-      destination: page === "index" ? "/" : `/${page}`,
-      permanent: true,
-    }));
+    return [
+      ...["index", "artifacts", "demo"].map((page) => ({
+        source: `/${page}.html`,
+        destination: page === "index" ? "/" : `/${page}`,
+        permanent: true,
+      })),
+      ...["results", "benchmark", "dataset"].map((page) => ({
+        source: `/${page}{.html}?`,
+        destination: "/artifacts",
+        permanent: false,
+      })),
+    ];
   },
 };
 

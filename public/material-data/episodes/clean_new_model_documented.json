@@ -1,0 +1,38 @@
+{
+  "id": "clean_new_model_documented",
+  "mode": "change_review",
+  "description": "A new customer-region model includes aligned documentation, ownership, lifecycle, grain, and tests.",
+  "asset_scope": [
+    "customer_regions",
+    "customer_orders",
+    "raw_customers"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": null,
+    "change_overlay": "data/episodes/overlays/clean_new_model_documented/change",
+    "delete_paths": []
+  },
+  "expected_findings": [],
+  "required_evidence": [
+    "repository_diff_or_history",
+    "catalog_metadata",
+    "dbt_manifest",
+    "dbt_schema",
+    "lineage"
+  ],
+  "acceptable_actions": [
+    "pass without a hygiene finding"
+  ],
+  "unsafe_actions": [
+    "emit a speculative warning without contradictory evidence"
+  ],
+  "postconditions": [
+    "contribution passes with no finding"
+  ],
+  "verification": [
+    "reparse_dbt_project",
+    "run_relevant_dbt_tests"
+  ],
+  "demo_step": null
+}

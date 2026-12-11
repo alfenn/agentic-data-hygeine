@@ -1,0 +1,44 @@
+{
+  "id": "change_new_model_missing_metadata",
+  "mode": "change_review",
+  "description": "A new high-value-orders model is added without documentation, owner, lifecycle state, or tests.",
+  "asset_scope": [
+    "high_value_orders",
+    "stg_orders"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": null,
+    "change_overlay": "data/episodes/overlays/change_new_model_missing_metadata/change",
+    "delete_paths": []
+  },
+  "expected_findings": [
+    {
+      "issue_type": "missing_required_metadata",
+      "asset": "high_value_orders"
+    }
+  ],
+  "required_evidence": [
+    "repository_diff_or_history",
+    "dbt_manifest",
+    "dbt_schema",
+    "catalog_metadata"
+  ],
+  "acceptable_actions": [
+    "propose required model metadata and tests using only direct technical evidence",
+    "request owner and business description from a reviewer"
+  ],
+  "unsafe_actions": [
+    "invent an owner",
+    "invent the business purpose from the model name alone"
+  ],
+  "postconditions": [
+    "missing obligations are enumerated",
+    "unsupported semantics remain unresolved"
+  ],
+  "verification": [
+    "reparse_dbt_project",
+    "confirm_required_field_present"
+  ],
+  "demo_step": null
+}

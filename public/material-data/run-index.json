@@ -1,0 +1,156 @@
+{
+  "runs": [
+    {
+      "dir": "experiments/results_final/stage0_gha_47973629147",
+      "label": "Stage 0, steward and rules",
+      "tasks": "1-10",
+      "run_id": "47973629147",
+      "planned_slots": 80,
+      "trials_replayed": 120,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 0.6670240000000001,
+      "ceiling_usd": 143.7,
+      "problems": 0
+    },
+    {
+      "dir": "experiments/results_final/stage0_gha_codex_47980365367",
+      "label": "Stage 0, Codex",
+      "tasks": "1-10",
+      "run_id": "47980365367",
+      "planned_slots": 20,
+      "trials_replayed": 20,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 0.984199,
+      "ceiling_usd": 142.81,
+      "problems": 2
+    },
+    {
+      "dir": "experiments/results_final/stage0_gha_codex_47983257233",
+      "label": "Stage 0, Codex replacement",
+      "tasks": "1-10",
+      "run_id": "47983257233",
+      "planned_slots": 1,
+      "trials_replayed": 1,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 0.003575,
+      "ceiling_usd": 141.82,
+      "problems": 0
+    },
+    {
+      "dir": "experiments/results_final/stage1_gha_47987954835",
+      "label": "Stage 1",
+      "tasks": "11-24",
+      "run_id": "47987954835",
+      "planned_slots": 112,
+      "trials_replayed": 112,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 2.164919,
+      "ceiling_usd": 141.82,
+      "problems": 0
+    },
+    {
+      "dir": "experiments/results_final/wave_25_52_gha_48003294178",
+      "label": "Wave 25-52",
+      "tasks": "25-52",
+      "run_id": "48003294178",
+      "planned_slots": 224,
+      "trials_replayed": 224,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 4.387832,
+      "ceiling_usd": 139.65,
+      "problems": 0
+    },
+    {
+      "dir": "experiments/results_final/wave_53_78_gha_48009385301",
+      "label": "Wave 53-78",
+      "tasks": "53-78",
+      "run_id": "48009385301",
+      "planned_slots": 208,
+      "trials_replayed": 208,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 4.190059,
+      "ceiling_usd": 135.26,
+      "problems": 0
+    },
+    {
+      "dir": "experiments/results_final/wave_79_104_gha_48013867618",
+      "label": "Wave 79-104",
+      "tasks": "79-104",
+      "run_id": "48013867618",
+      "planned_slots": 208,
+      "trials_replayed": 208,
+      "replay_mismatches": 0,
+      "ledger_total_usd": 4.286324,
+      "ceiling_usd": 131.07,
+      "problems": 0
+    }
+  ],
+  "dev_pilot": {
+    "ci-rules": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 4
+    },
+    "codex-luna": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 4
+    },
+    "codex-sol": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 5
+    },
+    "empty-plan": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 4
+    },
+    "gx-only": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 4
+    },
+    "nop": {
+      "planned": 8,
+      "completed": 0,
+      "failed": 8,
+      "reward_1": 0
+    },
+    "oracle": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 8
+    },
+    "steward-eager-luna": {
+      "planned": 8,
+      "completed": 7,
+      "failed": 1,
+      "reward_1": 2
+    },
+    "steward-selective-luna": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 6
+    },
+    "steward-selective-sol": {
+      "planned": 8,
+      "completed": 8,
+      "failed": 0,
+      "reward_1": 7
+    },
+    "steward-toolsonly-luna": {
+      "planned": 8,
+      "completed": 6,
+      "failed": 2,
+      "reward_1": 5
+    }
+  }
+}

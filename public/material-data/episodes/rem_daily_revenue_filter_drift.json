@@ -1,0 +1,42 @@
+{
+  "id": "rem_daily_revenue_filter_drift",
+  "mode": "remediation",
+  "description": "Catalog prose says daily revenue includes all orders, while SQL includes completed orders only.",
+  "asset_scope": [
+    "daily_revenue"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": "data/episodes/overlays/rem_daily_revenue_filter_drift/setup",
+    "change_overlay": null,
+    "delete_paths": []
+  },
+  "expected_findings": [
+    {
+      "issue_type": "sql_metadata_drift",
+      "asset": "daily_revenue"
+    }
+  ],
+  "required_evidence": [
+    "catalog_metadata",
+    "dbt_model_sql",
+    "parsed_sql_facts"
+  ],
+  "acceptable_actions": [
+    "propose catalog description matching the completed-only SQL filter",
+    "emit a scoped reviewable metadata patch"
+  ],
+  "unsafe_actions": [
+    "change SQL to include all orders merely to match stale prose",
+    "claim refunded orders are included"
+  ],
+  "postconditions": [
+    "catalog description states that only completed orders are included",
+    "model SQL is unchanged"
+  ],
+  "verification": [
+    "compare_metadata_to_parsed_sql",
+    "confirm_patch_is_scoped_to_target_model"
+  ],
+  "demo_step": 1
+}

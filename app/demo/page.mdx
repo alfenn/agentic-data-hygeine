@@ -1,16 +1,9 @@
-import { ArchitectureDemo } from "@/components/architecture-demo";
-import { Badge } from "@/components/ui/badge";
+import TrialDemo from "@/material/trial-demo"
 
-export const metadata = { title: "Interactive demo" };
+export const metadata = { title: "Interactive demo" }
 
 # Interactive demo
 
-Pick a recorded trial, then select a component in the diagram to inspect its artifacts. Open the model loop to follow the agent one step at a time. See the [final report](/data/artifacts/pdf/final_report.pdf) for the full method.
+Replay the same recorded benchmark task with each model. Step through a run to see which part of the architecture was active and what it received or produced.
 
-<Badge variant="outline">Provisional</Badge> Rewards are provisional, pending blind adjudication of extra findings.
-
-<div data-wide-page />
-
-## Trial
-
-<ArchitectureDemo />
+<TrialDemo />

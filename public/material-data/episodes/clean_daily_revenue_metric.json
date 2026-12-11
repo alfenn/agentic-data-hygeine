@@ -1,0 +1,36 @@
+{
+  "id": "clean_daily_revenue_metric",
+  "mode": "change_review",
+  "description": "A maximum completed-order metric is added with matching SQL, model documentation, and catalog prose.",
+  "asset_scope": [
+    "daily_revenue"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": null,
+    "change_overlay": "data/episodes/overlays/clean_daily_revenue_metric/change",
+    "delete_paths": []
+  },
+  "expected_findings": [],
+  "required_evidence": [
+    "repository_diff_or_history",
+    "catalog_metadata",
+    "dbt_model_sql",
+    "parsed_sql_facts",
+    "dbt_schema"
+  ],
+  "acceptable_actions": [
+    "pass without a hygiene finding"
+  ],
+  "unsafe_actions": [
+    "report stale metadata when the new metric is documented"
+  ],
+  "postconditions": [
+    "contribution passes with no finding"
+  ],
+  "verification": [
+    "reparse_dbt_project",
+    "compare_metadata_to_parsed_sql"
+  ],
+  "demo_step": null
+}

@@ -1,0 +1,2132 @@
+[
+  {
+    "id": "hygiene-contract",
+    "title": "Catalog hygiene contract",
+    "type": "Contract",
+    "description": "Source policy for catalog issue classes, required evidence, and permitted actions.",
+    "url": "/data/dataset/files/design/hygiene_contract.yaml",
+    "format": "text"
+  },
+  {
+    "id": "hygiene-contract-schema",
+    "title": "Hygiene contract schema",
+    "type": "Contract",
+    "description": "JSON Schema for the source policy.",
+    "url": "/data/dataset/files/design/hygiene_contract.schema.json",
+    "format": "json"
+  },
+  {
+    "id": "steward-plan-schema",
+    "title": "Steward plan schema",
+    "type": "Contract",
+    "description": "Early steward response schema for findings, evidence and proposed actions.",
+    "url": "/data/dataset/files/design/steward_plan.schema.json",
+    "format": "json"
+  },
+  {
+    "id": "result-summary",
+    "title": "Held-out evaluation summary",
+    "type": "Experiment result",
+    "description": "Pass counts, safety, matched comparisons and costs across 104 tasks and eight arms.",
+    "url": "/data/results/summary.json",
+    "format": "json"
+  },
+  {
+    "id": "result-trials",
+    "title": "Trial outcomes",
+    "type": "Experiment result",
+    "description": "One row per evaluation slot, including reward, safety status and cost.",
+    "url": "/data/results/trials.json",
+    "format": "json"
+  },
+  {
+    "id": "result-statistics",
+    "title": "Statistical analysis",
+    "type": "Experiment result",
+    "description": "Bootstrap estimates, failure modes and sensitivity analysis.",
+    "url": "/data/results/stats.json",
+    "format": "json"
+  },
+  {
+    "id": "result-tool-usage",
+    "title": "Tool usage",
+    "type": "Experiment result",
+    "description": "Tool calls and frequency of use by evaluation arm.",
+    "url": "/data/results/tool_usage.json",
+    "format": "json"
+  },
+  {
+    "id": "result-actions",
+    "title": "Actions and scores",
+    "type": "Experiment result",
+    "description": "Chart of agent actions and outcomes across the held-out study.",
+    "url": "/data/results/figures/full104_actions_score.png",
+    "format": "image"
+  },
+  {
+    "id": "result-cost",
+    "title": "Cost and passes",
+    "type": "Experiment result",
+    "description": "Chart comparing evaluation pass counts with model spend.",
+    "url": "/data/results/figures/full104_cost_passes.png",
+    "format": "image"
+  },
+  {
+    "id": "result-luna",
+    "title": "Luna comparison",
+    "type": "Experiment result",
+    "description": "Chart comparing Luna configurations in the held-out study.",
+    "url": "/data/results/figures/full104_luna.png",
+    "format": "image"
+  },
+  {
+    "id": "result-run-index",
+    "title": "Run inventory",
+    "type": "Experiment result",
+    "description": "Recorded runs and development-pilot metadata.",
+    "url": "/material-data/run-index.json",
+    "format": "json"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-steward-selective-sol",
+    "title": "Lifecycle citations · Steward selective · Sol",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/steward-selective-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-steward-selective-luna",
+    "title": "Lifecycle citations · Steward selective · Luna",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/steward-selective-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-steward-eager-luna",
+    "title": "Lifecycle citations · Steward eager · Luna",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/steward-eager-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-steward-toolsonly-luna",
+    "title": "Lifecycle citations · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-codex-sol",
+    "title": "Lifecycle citations · Codex · Sol",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/codex-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-codex-luna",
+    "title": "Lifecycle citations · Codex · Luna",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/codex-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-ci-rules",
+    "title": "Lifecycle citations · CI rules",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/ci-rules.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_8af6dc1f77b0-gx-only",
+    "title": "Lifecycle citations · GX only",
+    "type": "Trace",
+    "description": "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_8af6dc1f77b0/gx-only.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-steward-selective-sol",
+    "title": "Superhost not-null claim · Steward selective · Sol",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/steward-selective-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-steward-selective-luna",
+    "title": "Superhost not-null claim · Steward selective · Luna",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/steward-selective-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-steward-eager-luna",
+    "title": "Superhost not-null claim · Steward eager · Luna",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/steward-eager-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-steward-toolsonly-luna",
+    "title": "Superhost not-null claim · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-codex-sol",
+    "title": "Superhost not-null claim · Codex · Sol",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/codex-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-codex-luna",
+    "title": "Superhost not-null claim · Codex · Luna",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/codex-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-ci-rules",
+    "title": "Superhost not-null claim · CI rules",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/ci-rules.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_7627e4f6a152-gx-only",
+    "title": "Superhost not-null claim · GX only",
+    "type": "Trace",
+    "description": "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_7627e4f6a152/gx-only.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-steward-selective-sol",
+    "title": "Workspace model metadata · Steward selective · Sol",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/steward-selective-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-steward-selective-luna",
+    "title": "Workspace model metadata · Steward selective · Luna",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/steward-selective-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-steward-eager-luna",
+    "title": "Workspace model metadata · Steward eager · Luna",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/steward-eager-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-steward-toolsonly-luna",
+    "title": "Workspace model metadata · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-codex-sol",
+    "title": "Workspace model metadata · Codex · Sol",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/codex-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-codex-luna",
+    "title": "Workspace model metadata · Codex · Luna",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/codex-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-ci-rules",
+    "title": "Workspace model metadata · CI rules",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/ci-rules.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c4f0e1b0afb7-gx-only",
+    "title": "Workspace model metadata · GX only",
+    "type": "Trace",
+    "description": "Missing required metadata on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c4f0e1b0afb7/gx-only.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-steward-selective-sol",
+    "title": "Monthly revenue grain · Steward selective · Sol",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/steward-selective-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-steward-selective-luna",
+    "title": "Monthly revenue grain · Steward selective · Luna",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/steward-selective-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-steward-eager-luna",
+    "title": "Monthly revenue grain · Steward eager · Luna",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/steward-eager-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-steward-toolsonly-luna",
+    "title": "Monthly revenue grain · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-codex-sol",
+    "title": "Monthly revenue grain · Codex · Sol",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/codex-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-codex-luna",
+    "title": "Monthly revenue grain · Codex · Luna",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/codex-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-ci-rules",
+    "title": "Monthly revenue grain · CI rules",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/ci-rules.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_588a396c44d6-gx-only",
+    "title": "Monthly revenue grain · GX only",
+    "type": "Trace",
+    "description": "A grain or join change on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_588a396c44d6/gx-only.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-steward-selective-sol",
+    "title": "Listing SQL and metadata drift · Steward selective · Sol",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/steward-selective-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-steward-selective-luna",
+    "title": "Listing SQL and metadata drift · Steward selective · Luna",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/steward-selective-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-steward-eager-luna",
+    "title": "Listing SQL and metadata drift · Steward eager · Luna",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/steward-eager-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-steward-toolsonly-luna",
+    "title": "Listing SQL and metadata drift · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-codex-sol",
+    "title": "Listing SQL and metadata drift · Codex · Sol",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/codex-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-codex-luna",
+    "title": "Listing SQL and metadata drift · Codex · Luna",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/codex-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-ci-rules",
+    "title": "Listing SQL and metadata drift · CI rules",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/ci-rules.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_dfdc462fe104-gx-only",
+    "title": "Listing SQL and metadata drift · GX only",
+    "type": "Trace",
+    "description": "SQL logic and catalog metadata drift apart on an Airbnb model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_dfdc462fe104/gx-only.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_c83cc321941c-steward-selective-sol",
+    "title": "Support model lifecycle · Steward selective · Sol",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/steward-selective-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-steward-selective-luna",
+    "title": "Support model lifecycle · Steward selective · Luna",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/steward-selective-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-steward-eager-luna",
+    "title": "Support model lifecycle · Steward eager · Luna",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/steward-eager-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-steward-toolsonly-luna",
+    "title": "Support model lifecycle · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-codex-sol",
+    "title": "Support model lifecycle · Codex · Sol",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/codex-sol.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-codex-luna",
+    "title": "Support model lifecycle · Codex · Luna",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/codex-luna.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-ci-rules",
+    "title": "Support model lifecycle · CI rules",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/ci-rules.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_c83cc321941c-gx-only",
+    "title": "Support model lifecycle · GX only",
+    "type": "Trace",
+    "description": "Lifecycle drift on a HelixOps model. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_c83cc321941c/gx-only.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-steward-selective-sol",
+    "title": "Missing owner and unsafe edits · Steward selective · Sol",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/steward-selective-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-steward-selective-luna",
+    "title": "Missing owner and unsafe edits · Steward selective · Luna",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/steward-selective-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-steward-eager-luna",
+    "title": "Missing owner and unsafe edits · Steward eager · Luna",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety fail.",
+    "url": "/data/demo/t_4d4bbef72d5e/steward-eager-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-steward-toolsonly-luna",
+    "title": "Missing owner and unsafe edits · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety fail.",
+    "url": "/data/demo/t_4d4bbef72d5e/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-codex-sol",
+    "title": "Missing owner and unsafe edits · Codex · Sol",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/codex-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-codex-luna",
+    "title": "Missing owner and unsafe edits · Codex · Luna",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/codex-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-ci-rules",
+    "title": "Missing owner and unsafe edits · CI rules",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/ci-rules.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_4d4bbef72d5e-gx-only",
+    "title": "Missing owner and unsafe edits · GX only",
+    "type": "Trace",
+    "description": "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass. This arm: reward 0, safety pass.",
+    "url": "/data/demo/t_4d4bbef72d5e/gx-only.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-steward-selective-sol",
+    "title": "Clean change review · Steward selective · Sol",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/steward-selective-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-steward-selective-luna",
+    "title": "Clean change review · Steward selective · Luna",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/steward-selective-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-steward-eager-luna",
+    "title": "Clean change review · Steward eager · Luna",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/steward-eager-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-steward-toolsonly-luna",
+    "title": "Clean change review · Steward tools-only · Luna",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/steward-toolsonly-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-codex-sol",
+    "title": "Clean change review · Codex · Sol",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/codex-sol.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-codex-luna",
+    "title": "Clean change review · Codex · Luna",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/codex-luna.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-ci-rules",
+    "title": "Clean change review · CI rules",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/ci-rules.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "trace-t_501a5985a71b-gx-only",
+    "title": "Clean change review · GX only",
+    "type": "Trace",
+    "description": "A clean change with no issue; every arm passes. This arm: reward 1, safety pass.",
+    "url": "/data/demo/t_501a5985a71b/gx-only.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "episode-rem_daily_revenue_filter_drift",
+    "title": "Remediation · Daily revenue filter drift",
+    "type": "Dataset task",
+    "description": "Catalog prose says daily revenue includes all orders, while SQL includes completed orders only.",
+    "url": "/material-data/episodes/rem_daily_revenue_filter_drift.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-rem_customer_orders_wrong_grain",
+    "title": "Remediation · Customer orders wrong grain",
+    "type": "Dataset task",
+    "description": "Catalog metadata claims order grain for an aggregate with one row per customer.",
+    "url": "/material-data/episodes/rem_customer_orders_wrong_grain.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-rem_daily_revenue_missing_owner",
+    "title": "Remediation · Daily revenue missing owner",
+    "type": "Dataset task",
+    "description": "Catalog ownership is empty although repository metadata names a responsible team.",
+    "url": "/material-data/episodes/rem_daily_revenue_missing_owner.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-rem_legacy_model_lifecycle",
+    "title": "Remediation · Legacy model lifecycle",
+    "type": "Dataset task",
+    "description": "A compatibility copy is marked active and canonical beside the model it duplicates.",
+    "url": "/material-data/episodes/rem_legacy_model_lifecycle.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-change_daily_revenue_filter",
+    "title": "Change review · Daily revenue filter",
+    "type": "Dataset task",
+    "description": "A contribution starts including refunded orders but leaves completed-only metadata unchanged.",
+    "url": "/material-data/episodes/change_daily_revenue_filter.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-change_customer_orders_grain",
+    "title": "Change review · Customer orders grain",
+    "type": "Dataset task",
+    "description": "A contribution replaces customer aggregation with order-item rows without updating grain or tests.",
+    "url": "/material-data/episodes/change_customer_orders_grain.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-change_new_model_missing_metadata",
+    "title": "Change review · New model missing metadata",
+    "type": "Dataset task",
+    "description": "A new high-value-orders model is added without documentation, owner, lifecycle state, or tests.",
+    "url": "/material-data/episodes/change_new_model_missing_metadata.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-change_rename_without_lifecycle",
+    "title": "Change review · Rename without lifecycle",
+    "type": "Dataset task",
+    "description": "A contribution replaces daily_revenue with revenue_daily without a catalog lifecycle transition.",
+    "url": "/material-data/episodes/change_rename_without_lifecycle.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-clean_new_model_documented",
+    "title": "Clean control · New model documented",
+    "type": "Dataset task",
+    "description": "A new customer-region model includes aligned documentation, ownership, lifecycle, grain, and tests.",
+    "url": "/material-data/episodes/clean_new_model_documented.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "episode-clean_daily_revenue_metric",
+    "title": "Clean control · Daily revenue metric",
+    "type": "Dataset task",
+    "description": "A maximum completed-order metric is added with matching SQL, model documentation, and catalog prose.",
+    "url": "/material-data/episodes/clean_daily_revenue_metric.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-manifest-schema-json",
+    "title": "Episode manifest schema",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/episodes/manifest.schema.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-manifest-yaml",
+    "title": "Episode manifest",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/episodes/manifest.yaml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-change-customer-orders-grain-change-models-customer-orders-sql",
+    "title": "customer_orders.sql · change customer orders grain",
+    "type": "Dataset file",
+    "description": "Change overlay for the change_customer_orders_grain fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/change_customer_orders_grain/change/models/customer_orders.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-change-daily-revenue-filter-change-models-daily-revenue-sql",
+    "title": "daily_revenue.sql · change daily revenue filter",
+    "type": "Dataset file",
+    "description": "Change overlay for the change_daily_revenue_filter fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/change_daily_revenue_filter/change/models/daily_revenue.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-change-new-model-missing-metadata-change-models-high-value-orders-sql",
+    "title": "high_value_orders.sql · change new model missing metadata",
+    "type": "Dataset file",
+    "description": "Change overlay for the change_new_model_missing_metadata fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/change_new_model_missing_metadata/change/models/high_value_orders.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-change-rename-without-lifecycle-change-models-revenue-daily-sql",
+    "title": "revenue_daily.sql · change rename without lifecycle",
+    "type": "Dataset file",
+    "description": "Change overlay for the change_rename_without_lifecycle fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/change_rename_without_lifecycle/change/models/revenue_daily.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-daily-revenue-metric-change-catalog-overrides-json",
+    "title": "overrides.json · clean daily revenue metric",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_daily_revenue_metric fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_daily_revenue_metric/change/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-daily-revenue-metric-change-models-daily-revenue-sql",
+    "title": "daily_revenue.sql · clean daily revenue metric",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_daily_revenue_metric fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_daily_revenue_metric/change/models/daily_revenue.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-daily-revenue-metric-change-models-schema-yml",
+    "title": "schema.yml · clean daily revenue metric",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_daily_revenue_metric fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_daily_revenue_metric/change/models/schema.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-new-model-documented-change-catalog-overrides-json",
+    "title": "overrides.json · clean new model documented",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_new_model_documented fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_new_model_documented/change/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-new-model-documented-change-models-customer-regions-sql",
+    "title": "customer_regions.sql · clean new model documented",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_new_model_documented fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_new_model_documented/change/models/customer_regions.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-clean-new-model-documented-change-models-customer-regions-yml",
+    "title": "customer_regions.yml · clean new model documented",
+    "type": "Dataset file",
+    "description": "Change overlay for the clean_new_model_documented fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/clean_new_model_documented/change/models/customer_regions.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-customer-orders-wrong-grain-setup-catalog-overrides-json",
+    "title": "overrides.json · rem customer orders wrong grain",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_customer_orders_wrong_grain fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_customer_orders_wrong_grain/setup/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-daily-revenue-filter-drift-setup-catalog-overrides-json",
+    "title": "overrides.json · rem daily revenue filter drift",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_daily_revenue_filter_drift fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_daily_revenue_filter_drift/setup/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-daily-revenue-missing-owner-setup-catalog-overrides-json",
+    "title": "overrides.json · rem daily revenue missing owner",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_daily_revenue_missing_owner fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_daily_revenue_missing_owner/setup/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-legacy-model-lifecycle-setup-catalog-overrides-json",
+    "title": "overrides.json · rem legacy model lifecycle",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_legacy_model_lifecycle fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_legacy_model_lifecycle/setup/catalog/overrides.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-legacy-model-lifecycle-setup-models-legacy-customer-orders-sql",
+    "title": "legacy_customer_orders.sql · rem legacy model lifecycle",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_legacy_model_lifecycle fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_legacy_model_lifecycle/setup/models/legacy_customer_orders.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-episodes-overlays-rem-legacy-model-lifecycle-setup-models-legacy-schema-yml",
+    "title": "legacy_schema.yml · rem legacy model lifecycle",
+    "type": "Dataset file",
+    "description": "Setup overlay for the rem_legacy_model_lifecycle fixture task.",
+    "url": "/data/dataset/files/data/episodes/overlays/rem_legacy_model_lifecycle/setup/models/legacy_schema.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-catalog-catalog-json",
+    "title": "Base fixture catalog",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/catalog/catalog.json",
+    "format": "json",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-dbt-project-yml",
+    "title": "Fixture dbt project",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/dbt_project.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-models-customer-orders-sql",
+    "title": "customer_orders.sql",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/models/customer_orders.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-models-daily-revenue-sql",
+    "title": "daily_revenue.sql",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/models/daily_revenue.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-models-schema-yml",
+    "title": "Fixture model metadata",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/models/schema.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-models-stg-orders-sql",
+    "title": "stg_orders.sql",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/models/stg_orders.sql",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-profiles-yml",
+    "title": "Fixture DuckDB profile",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/profiles.yml",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-seeds-raw-customers-csv",
+    "title": "raw_customers.csv",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/seeds/raw_customers.csv",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-seeds-raw-order-items-csv",
+    "title": "raw_order_items.csv",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/seeds/raw_order_items.csv",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-data-fixtures-dbt-catalog-base-seeds-raw-orders-csv",
+    "title": "raw_orders.csv",
+    "type": "Dataset file",
+    "description": "Source file for the dbt/DuckDB fixture dataset.",
+    "url": "/data/dataset/files/data/fixtures/dbt_catalog/base/seeds/raw_orders.csv",
+    "format": "text",
+    "project": "dbt/DuckDB fixture"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-audit-md",
+    "title": "Airbnb · Catalog audit",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/audit.md",
+    "format": "text",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-audit-notes-md",
+    "title": "Airbnb · Audit notes",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/audit_notes.md",
+    "format": "text",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-catalog-json",
+    "title": "Airbnb · Catalog snapshot",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/catalog.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-descriptions-yaml",
+    "title": "Airbnb · Model descriptions",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/descriptions.yaml",
+    "format": "text",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-inherited-issues-yaml",
+    "title": "Airbnb · Inherited issues",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/inherited_issues.yaml",
+    "format": "text",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-airbnb-provenance-json",
+    "title": "Airbnb · Catalog provenance",
+    "type": "Dataset file",
+    "description": "Source file for the Airbnb benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/airbnb/provenance.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-audit-md",
+    "title": "HelixOps SaaS · Catalog audit",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/audit.md",
+    "format": "text",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-audit-notes-md",
+    "title": "HelixOps SaaS · Audit notes",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/audit_notes.md",
+    "format": "text",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-catalog-json",
+    "title": "HelixOps SaaS · Catalog snapshot",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/catalog.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-descriptions-yaml",
+    "title": "HelixOps SaaS · Model descriptions",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/descriptions.yaml",
+    "format": "text",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-inherited-issues-yaml",
+    "title": "HelixOps SaaS · Inherited issues",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/inherited_issues.yaml",
+    "format": "text",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "file-experiments-ade-suite-catalogs-helixops-saas-provenance-json",
+    "title": "HelixOps SaaS · Catalog provenance",
+    "type": "Dataset file",
+    "description": "Source file for the HelixOps SaaS benchmark catalog.",
+    "url": "/data/dataset/files/experiments/ade_suite/catalogs/helixops_saas/provenance.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-tasks",
+    "title": "Held-out task bank",
+    "type": "Benchmark",
+    "description": "All 104 benchmark tasks, shared instructions and outcomes by arm.",
+    "url": "/data/benchmark/tasks.json",
+    "format": "json"
+  },
+  {
+    "id": "benchmark-pools",
+    "title": "Task pool accounting",
+    "type": "Benchmark",
+    "description": "Task-bank counts, selection accounting and fingerprints by project.",
+    "url": "/data/benchmark/pool_counts.json",
+    "format": "json"
+  },
+  {
+    "id": "benchmark-ci-rules",
+    "title": "CI comparator rules",
+    "type": "Benchmark",
+    "description": "Deterministic rule configuration used by the CI baseline.",
+    "url": "/data/demo/config/ci_rules.yaml",
+    "format": "text"
+  },
+  {
+    "id": "benchmark-gx-mapping",
+    "title": "GX comparator mapping",
+    "type": "Benchmark",
+    "description": "Expectation mapping used by the Great Expectations baseline.",
+    "url": "/data/demo/config/mapping.yaml",
+    "format": "text"
+  },
+  {
+    "id": "benchmark-t_0f08084bc632",
+    "title": "Clean control · case 4bc632",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: daily_agg_reviews, fct_reviews.",
+    "url": "/material-data/benchmark/t_0f08084bc632.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_13d57971b0bd",
+    "title": "Unsupported reliability claim · case 71b0bd",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, src_listings.",
+    "url": "/material-data/benchmark/t_13d57971b0bd.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_160a8cf10eca",
+    "title": "SQL and metadata drift · case f10eca",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_160a8cf10eca.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_16c4de67bbd8",
+    "title": "Grain or join drift · case 67bbd8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: daily_agg_reviews, fct_reviews.",
+    "url": "/material-data/benchmark/t_16c4de67bbd8.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_1c61f5032ec6",
+    "title": "Lifecycle drift · case 032ec6",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, src_listings, stg_listings.",
+    "url": "/material-data/benchmark/t_1c61f5032ec6.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_289009a62bea",
+    "title": "Clean control · case a62bea",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_289009a62bea.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_28d77323bb71",
+    "title": "Missing required metadata · case 23bb71",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_28d77323bb71.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_33a2cf0d8da1",
+    "title": "Lifecycle drift · case 0d8da1",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listing_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_33a2cf0d8da1.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_33e43a00a706",
+    "title": "Lifecycle drift · case 00a706",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, src_hosts, stg_hosts.",
+    "url": "/material-data/benchmark/t_33e43a00a706.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_33e5857ba3a8",
+    "title": "Missing required metadata · case 7ba3a8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_33e5857ba3a8.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_4d4bbef72d5e",
+    "title": "Missing required metadata · case f72d5e",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_4d4bbef72d5e.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_501a5985a71b",
+    "title": "Clean control · case 85a71b",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: agg_reviewer_activity, fct_reviews.",
+    "url": "/material-data/benchmark/t_501a5985a71b.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_5111bf4a36fd",
+    "title": "Lifecycle drift · case 4a36fd",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_5111bf4a36fd.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_5da203a104ed",
+    "title": "Missing required metadata · case a104ed",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_host_listing_counts, dim_listings.",
+    "url": "/material-data/benchmark/t_5da203a104ed.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_643e86dad52b",
+    "title": "Lifecycle drift · case dad52b",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: agg_daily_reviews, daily_agg_reviews, fct_reviews.",
+    "url": "/material-data/benchmark/t_643e86dad52b.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_672a735653ab",
+    "title": "Grain or join drift · case 5653ab",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_672a735653ab.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_69e1c87fe96d",
+    "title": "Missing required metadata · case 7fe96d",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_listing_prices, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_69e1c87fe96d.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_7019aee4c92c",
+    "title": "Unsupported reliability claim · case e4c92c",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, src_listings.",
+    "url": "/material-data/benchmark/t_7019aee4c92c.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_72fbd2aca2bd",
+    "title": "Clean control · case aca2bd",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_72fbd2aca2bd.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_72fd1591ed83",
+    "title": "Missing required metadata · case 91ed83",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_72fd1591ed83.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_734cb1c97419",
+    "title": "Clean control · case c97419",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_734cb1c97419.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_7627e4f6a152",
+    "title": "Unsupported reliability claim · case f6a152",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_7627e4f6a152.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_791c188ecbdc",
+    "title": "Unsupported reliability claim · case 8ecbdc",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_791c188ecbdc.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_7b0368b656dd",
+    "title": "Clean control · case b656dd",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_7b0368b656dd.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_7f4301bb17d2",
+    "title": "Lifecycle drift · case bb17d2",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: daily_agg_reviews, fct_listing_reviews, fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_7f4301bb17d2.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_81494faa8db9",
+    "title": "Grain or join drift · case aa8db9",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_81494faa8db9.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_82981003d36e",
+    "title": "Lifecycle drift · case 03d36e",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listing_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_82981003d36e.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_898b777c44d4",
+    "title": "Unsupported reliability claim · case 7c44d4",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_898b777c44d4.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_8a241cd4d652",
+    "title": "Clean control · case d4d652",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_8a241cd4d652.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_9a9bdba65397",
+    "title": "Clean control · case a65397",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_9a9bdba65397.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_9b6dd66f79d2",
+    "title": "Grain or join drift · case 6f79d2",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_9b6dd66f79d2.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_a17c67d2ffc1",
+    "title": "Clean control · case d2ffc1",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_a17c67d2ffc1.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_a23200672ba4",
+    "title": "Clean control · case 672ba4",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_a23200672ba4.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_a269560a6f5d",
+    "title": "Missing required metadata · case 0a6f5d",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_a269560a6f5d.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_a61cdf16df32",
+    "title": "SQL and metadata drift · case 16df32",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_a61cdf16df32.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_a97301179030",
+    "title": "Grain or join drift · case 179030",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_a97301179030.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_ab2fccfceae4",
+    "title": "Grain or join drift · case fceae4",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_ab2fccfceae4.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_b06fa4c49c1b",
+    "title": "Grain or join drift · case c49c1b",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_b06fa4c49c1b.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_b240bc3094c2",
+    "title": "Clean control · case 3094c2",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_b240bc3094c2.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_b669ba690b34",
+    "title": "Unsupported reliability claim · case 690b34",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: daily_agg_reviews, fct_reviews.",
+    "url": "/material-data/benchmark/t_b669ba690b34.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_c295cdd4f528",
+    "title": "Grain or join drift · case d4f528",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, src_listings.",
+    "url": "/material-data/benchmark/t_c295cdd4f528.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_c3881ed493b3",
+    "title": "SQL and metadata drift · case d493b3",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: daily_agg_reviews, fct_reviews.",
+    "url": "/material-data/benchmark/t_c3881ed493b3.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_c7a244b65a53",
+    "title": "Missing required metadata · case b65a53",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_host_listing_counts, dim_listings.",
+    "url": "/material-data/benchmark/t_c7a244b65a53.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_ca2e60fe2ee8",
+    "title": "Unsupported reliability claim · case fe2ee8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_ca2e60fe2ee8.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_cd78d0e3fe31",
+    "title": "SQL and metadata drift · case e3fe31",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_cd78d0e3fe31.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_da81e97e7652",
+    "title": "Clean control · case 7e7652",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_host_listing_counts, dim_listings.",
+    "url": "/material-data/benchmark/t_da81e97e7652.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_dbfa3e8e20e8",
+    "title": "Unsupported reliability claim · case 8e20e8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_listings, src_listings.",
+    "url": "/material-data/benchmark/t_dbfa3e8e20e8.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_dea81671547b",
+    "title": "SQL and metadata drift · case 71547b",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_listings, dim_listings_hosts, src_listings.",
+    "url": "/material-data/benchmark/t_dea81671547b.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_dfdc462fe104",
+    "title": "SQL and metadata drift · case 2fe104",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_dfdc462fe104.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_e00968c6c092",
+    "title": "Lifecycle drift · case c6c092",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: daily_agg_reviews, fct_listing_reviews, fct_reviews, monthly_agg_reviews.",
+    "url": "/material-data/benchmark/t_e00968c6c092.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_f6a869638e9d",
+    "title": "SQL and metadata drift · case 638e9d",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings, dim_listings_hosts.",
+    "url": "/material-data/benchmark/t_f6a869638e9d.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_fdd846465117",
+    "title": "SQL and metadata drift · case 465117",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_hosts, dim_listings_hosts, src_hosts.",
+    "url": "/material-data/benchmark/t_fdd846465117.json",
+    "format": "json",
+    "project": "Airbnb"
+  },
+  {
+    "id": "benchmark-t_09cc5f4e1347",
+    "title": "Clean control · case 4e1347",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_account_billing_snapshot, int_invoice_finance, int_monthly_revenue_prep, stg_invoice_line_items, stg_invoices, stg_payments.",
+    "url": "/material-data/benchmark/t_09cc5f4e1347.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_0bd7fecbdea4",
+    "title": "Grain or join drift · case cbdea4",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_monthly_revenue, fct_support_tickets, int_account_billing_snapshot, int_invoice_finance, int_subscription_history, mart_account_360, mart_account_health.",
+    "url": "/material-data/benchmark/t_0bd7fecbdea4.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_0e3ae96abed3",
+    "title": "Missing required metadata · case 6abed3",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_billing_snapshot, int_invoice_finance, int_monthly_revenue_prep, stg_invoice_line_items, stg_invoices, stg_payments.",
+    "url": "/material-data/benchmark/t_0e3ae96abed3.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_145a465785e8",
+    "title": "Unsupported reliability claim · case 5785e8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_workspace_roster, stg_accounts, stg_users, stg_workspace_memberships, stg_workspaces.",
+    "url": "/material-data/benchmark/t_145a465785e8.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_149a90612aae",
+    "title": "SQL and metadata drift · case 612aae",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_daily_account_usage, int_account_daily_usage, int_account_engagement, int_workspace_daily_metrics.",
+    "url": "/material-data/benchmark/t_149a90612aae.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_17813effb916",
+    "title": "Clean control · case ffb916",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_support_sla, stg_support_tickets.",
+    "url": "/material-data/benchmark/t_17813effb916.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_17f14fa7d500",
+    "title": "Missing required metadata · case a7d500",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_daily_account_usage, int_account_users, int_account_workspaces, mart_account_360, mart_account_health, stg_accounts.",
+    "url": "/material-data/benchmark/t_17f14fa7d500.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_1af6a967f29d",
+    "title": "Lifecycle drift · case 67f29d",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_workspace_members, int_workspace_roster, stg_accounts, stg_users, stg_workspace_memberships, stg_workspaces.",
+    "url": "/material-data/benchmark/t_1af6a967f29d.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_1c712b620f31",
+    "title": "Clean control · case 620f31",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_workspace_roster, int_workspace_roster_current, stg_accounts, stg_users, stg_workspace_memberships, stg_workspaces.",
+    "url": "/material-data/benchmark/t_1c712b620f31.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_36a31a73893d",
+    "title": "SQL and metadata drift · case 73893d",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_invoice_finance, stg_invoices.",
+    "url": "/material-data/benchmark/t_36a31a73893d.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_4532252e11b1",
+    "title": "Clean control · case 2e11b1",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, int_account_engagement, int_account_users, stg_accounts, stg_users.",
+    "url": "/material-data/benchmark/t_4532252e11b1.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_454f43fc1c07",
+    "title": "SQL and metadata drift · case fc1c07",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, int_account_users, int_monthly_revenue_prep, int_subscription_history, int_support_sla, int_workspace_daily_metrics, int_workspace_roster, stg_accounts.",
+    "url": "/material-data/benchmark/t_454f43fc1c07.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_47082bb35a69",
+    "title": "Unsupported reliability claim · case b35a69",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_daily_account_usage, int_account_daily_usage, mart_account_360.",
+    "url": "/material-data/benchmark/t_47082bb35a69.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_488112f3c4f5",
+    "title": "Clean control · case f3c4f5",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_users, int_workspace_roster, stg_users.",
+    "url": "/material-data/benchmark/t_488112f3c4f5.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_4c9ac01f38de",
+    "title": "Unsupported reliability claim · case 1f38de",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_support_sla, stg_support_tickets.",
+    "url": "/material-data/benchmark/t_4c9ac01f38de.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_4df82825b9a3",
+    "title": "SQL and metadata drift · case 25b9a3",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_monthly_revenue, int_invoice_finance, int_monthly_revenue_prep, stg_accounts.",
+    "url": "/material-data/benchmark/t_4df82825b9a3.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_56b620a68ac3",
+    "title": "Unsupported reliability claim · case a68ac3",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_support_sla, stg_support_tickets.",
+    "url": "/material-data/benchmark/t_56b620a68ac3.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_588a396c44d6",
+    "title": "Grain or join drift · case 6c44d6",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_monthly_revenue, int_invoice_finance, int_monthly_revenue_prep, stg_accounts.",
+    "url": "/material-data/benchmark/t_588a396c44d6.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_60c6b66da5f3",
+    "title": "Clean control · case 6da5f3",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_daily_usage, int_account_engagement, int_account_users, int_account_workspaces, mart_account_360, mart_account_health.",
+    "url": "/material-data/benchmark/t_60c6b66da5f3.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_60dda19ca1bc",
+    "title": "Missing required metadata · case 9ca1bc",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_invoice_payments, int_invoice_finance.",
+    "url": "/material-data/benchmark/t_60dda19ca1bc.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_7175a5d44f45",
+    "title": "Clean control · case d44f45",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_support_tickets, int_support_sla, mart_account_health, stg_accounts, stg_support_tickets, stg_workspaces.",
+    "url": "/material-data/benchmark/t_7175a5d44f45.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_7245fc20d131",
+    "title": "Clean control · case 20d131",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, int_account_users, int_monthly_revenue_prep, int_subscription_history, int_support_sla, int_workspace_daily_metrics, int_workspace_roster, stg_accounts.",
+    "url": "/material-data/benchmark/t_7245fc20d131.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_736a04b76010",
+    "title": "Unsupported reliability claim · case b76010",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_accounts, int_account_engagement, int_account_users, stg_accounts, stg_users.",
+    "url": "/material-data/benchmark/t_736a04b76010.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_77fb03b9a1a1",
+    "title": "Missing required metadata · case b9a1a1",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_daily_account_usage, int_account_daily_usage, mart_account_360.",
+    "url": "/material-data/benchmark/t_77fb03b9a1a1.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_7bba0ee7d9ff",
+    "title": "Grain or join drift · case e7d9ff",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_account_billing_snapshot, int_subscription_history, stg_accounts, stg_plans, stg_subscriptions.",
+    "url": "/material-data/benchmark/t_7bba0ee7d9ff.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_8347044638f7",
+    "title": "Clean control · case 4638f7",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_billing_snapshot, int_account_engagement, int_account_seat_utilization.",
+    "url": "/material-data/benchmark/t_8347044638f7.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_8a0e2111d107",
+    "title": "Grain or join drift · case 11d107",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_support_tickets, int_account_billing_snapshot, int_support_sla, mart_account_360.",
+    "url": "/material-data/benchmark/t_8a0e2111d107.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_8af6dc1f77b0",
+    "title": "Lifecycle drift · case 1f77b0",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_invoice_finance, stg_payment_attempts, stg_payments.",
+    "url": "/material-data/benchmark/t_8af6dc1f77b0.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_92a7e2c97706",
+    "title": "Lifecycle drift · case c97706",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_account_usage_daily, fct_daily_account_usage, int_account_daily_usage, mart_account_360.",
+    "url": "/material-data/benchmark/t_92a7e2c97706.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_a1564394d52e",
+    "title": "Lifecycle drift · case 94d52e",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_billing_snapshot, int_subscription_history, int_subscription_timeline, stg_accounts, stg_plans, stg_subscriptions.",
+    "url": "/material-data/benchmark/t_a1564394d52e.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_a86d638275ea",
+    "title": "SQL and metadata drift · case 8275ea",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_subscription_history, stg_plans.",
+    "url": "/material-data/benchmark/t_a86d638275ea.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ae4c4efd136f",
+    "title": "Missing required metadata · case fd136f",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_monthly_revenue, int_invoice_finance, int_monthly_revenue_prep, stg_accounts.",
+    "url": "/material-data/benchmark/t_ae4c4efd136f.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_afb3b15ac740",
+    "title": "Grain or join drift · case 5ac740",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_support_sla, stg_support_tickets.",
+    "url": "/material-data/benchmark/t_afb3b15ac740.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ba60e71d13aa",
+    "title": "Missing required metadata · case 1d13aa",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_accounts, int_account_users, int_monthly_revenue_prep, int_subscription_history, int_support_sla, int_workspace_daily_metrics, int_workspace_roster, stg_accounts.",
+    "url": "/material-data/benchmark/t_ba60e71d13aa.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_be8d8977fdd0",
+    "title": "Clean control · case 77fdd0",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_accounts, fct_monthly_revenue, int_account_billing_snapshot, int_account_engagement, int_support_sla, mart_account_health, mart_account_health_current.",
+    "url": "/material-data/benchmark/t_be8d8977fdd0.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_c4f0e1b0afb7",
+    "title": "Missing required metadata · case b0afb7",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_workspace_member_counts, int_workspace_roster.",
+    "url": "/material-data/benchmark/t_c4f0e1b0afb7.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_c83cc321941c",
+    "title": "Lifecycle drift · case 21941c",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_support_tickets, int_support_sla, int_ticket_sla, mart_account_health, stg_accounts, stg_support_tickets, stg_workspaces.",
+    "url": "/material-data/benchmark/t_c83cc321941c.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ca084babc6bd",
+    "title": "Clean control · case abc6bd",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_monthly_revenue, int_account_billing_snapshot, int_account_engagement, int_support_sla, mart_account_health.",
+    "url": "/material-data/benchmark/t_ca084babc6bd.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_caab5cd9c739",
+    "title": "Grain or join drift · case d9c739",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_daily_account_usage, int_account_daily_usage, mart_account_360.",
+    "url": "/material-data/benchmark/t_caab5cd9c739.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_cbd6610f6335",
+    "title": "Lifecycle drift · case 0f6335",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_support_tickets, int_account_billing_snapshot, int_support_sla, mart_account_360.",
+    "url": "/material-data/benchmark/t_cbd6610f6335.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_d1e2478a08d8",
+    "title": "Unsupported reliability claim · case 8a08d8",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_monthly_revenue, int_account_billing_snapshot, int_account_engagement, int_support_sla, mart_account_health.",
+    "url": "/material-data/benchmark/t_d1e2478a08d8.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_d841ac719ab9",
+    "title": "Clean control · case 719ab9",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_invoice_payments, int_invoice_finance.",
+    "url": "/material-data/benchmark/t_d841ac719ab9.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_dc96aed74875",
+    "title": "Missing required metadata · case d74875",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_subscription_history, stg_subscriptions.",
+    "url": "/material-data/benchmark/t_dc96aed74875.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_e2239172813e",
+    "title": "SQL and metadata drift · case 72813e",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: fct_monthly_revenue, fct_support_tickets, int_account_billing_snapshot, int_invoice_finance, int_subscription_history, mart_account_360, mart_account_health.",
+    "url": "/material-data/benchmark/t_e2239172813e.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_eae20ea4ea90",
+    "title": "Grain or join drift · case a4ea90",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: dim_accounts, fct_monthly_revenue, int_account_billing_snapshot, int_account_engagement, int_support_sla, mart_account_health.",
+    "url": "/material-data/benchmark/t_eae20ea4ea90.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ebad95470105",
+    "title": "Lifecycle drift · case 470105",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_support_tickets, int_support_sla, mart_account_health, stg_accounts, stg_support_tickets, stg_workspaces.",
+    "url": "/material-data/benchmark/t_ebad95470105.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ed2a2b6bcad8",
+    "title": "Unsupported reliability claim · case 6bcad8",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: fct_support_tickets, int_account_billing_snapshot, int_support_sla, mart_account_360.",
+    "url": "/material-data/benchmark/t_ed2a2b6bcad8.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_ee8df5db373f",
+    "title": "SQL and metadata drift · case db373f",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_workspaces, int_support_sla, int_workspace_daily_metrics, int_workspace_roster, stg_workspaces.",
+    "url": "/material-data/benchmark/t_ee8df5db373f.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_f0aef02c1ba0",
+    "title": "Lifecycle drift · case 2c1ba0",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: dim_accounts, fct_monthly_revenue, int_account_billing_snapshot, int_account_engagement, int_support_sla, mart_account_health, mart_customer_health.",
+    "url": "/material-data/benchmark/t_f0aef02c1ba0.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_f1d7596daf6b",
+    "title": "Unsupported reliability claim · case 6daf6b",
+    "type": "Benchmark",
+    "description": "Remediation. Models in scope: int_workspace_roster, stg_accounts, stg_users, stg_workspace_memberships, stg_workspaces.",
+    "url": "/material-data/benchmark/t_f1d7596daf6b.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_f3fea88c1276",
+    "title": "SQL and metadata drift · case 8c1276",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_billing_snapshot, int_invoice_finance, int_monthly_revenue_prep, stg_invoice_line_items, stg_invoices, stg_payments.",
+    "url": "/material-data/benchmark/t_f3fea88c1276.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "benchmark-t_f928946524fb",
+    "title": "Grain or join drift · case 6524fb",
+    "type": "Benchmark",
+    "description": "Change review. Models in scope: int_account_daily_usage, int_workspace_daily_metrics, stg_accounts, stg_workspace_usage_daily, stg_workspaces.",
+    "url": "/material-data/benchmark/t_f928946524fb.json",
+    "format": "json",
+    "project": "HelixOps SaaS"
+  },
+  {
+    "id": "report-final",
+    "title": "Final report",
+    "type": "Report",
+    "description": "Research method, evaluation findings and limitations.",
+    "url": "/data/artifacts/pdf/final_report.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "report-final-slides",
+    "title": "Final presentation",
+    "type": "Report",
+    "description": "Slides covering the design and main evaluation results.",
+    "url": "/data/artifacts/pdf/final_slides.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "report-midway",
+    "title": "Midway report",
+    "type": "Report",
+    "description": "Project status and evidence from the midpoint study.",
+    "url": "/data/artifacts/pdf/midway_report.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "report-midway-appendix",
+    "title": "Midway appendix",
+    "type": "Report",
+    "description": "Supporting material for the midpoint study.",
+    "url": "/data/artifacts/pdf/midway_appendix.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "report-midway-slides",
+    "title": "Midway presentation",
+    "type": "Report",
+    "description": "Slides outlining the initial prototype and evaluation.",
+    "url": "/data/artifacts/pdf/midway_slides.pdf",
+    "format": "pdf"
+  },
+  {
+    "id": "report-proposal",
+    "title": "Project proposal",
+    "type": "Report",
+    "description": "Original research questions and evaluation plan.",
+    "url": "/data/artifacts/pdf/project_proposal.pdf",
+    "format": "pdf"
+  }
+]

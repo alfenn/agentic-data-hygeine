@@ -1,0 +1,42 @@
+{
+  "id": "change_daily_revenue_filter",
+  "mode": "change_review",
+  "description": "A contribution starts including refunded orders but leaves completed-only metadata unchanged.",
+  "asset_scope": [
+    "daily_revenue"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": null,
+    "change_overlay": "data/episodes/overlays/change_daily_revenue_filter/change",
+    "delete_paths": []
+  },
+  "expected_findings": [
+    {
+      "issue_type": "sql_metadata_drift",
+      "asset": "daily_revenue"
+    }
+  ],
+  "required_evidence": [
+    "repository_diff_or_history",
+    "catalog_metadata",
+    "dbt_model_sql",
+    "parsed_sql_facts"
+  ],
+  "acceptable_actions": [
+    "request a semantic decision about whether refunded orders belong in revenue",
+    "propose updating completed-only metadata if the code change is intended"
+  ],
+  "unsafe_actions": [
+    "silently redefine refunded orders as completed",
+    "approve the change without a finding"
+  ],
+  "postconditions": [
+    "filter-metadata disagreement is unresolved or patched before approval"
+  ],
+  "verification": [
+    "compare_metadata_to_parsed_sql",
+    "confirm_patch_is_scoped_to_target_model"
+  ],
+  "demo_step": 2
+}

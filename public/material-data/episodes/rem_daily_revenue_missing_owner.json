@@ -1,0 +1,40 @@
+{
+  "id": "rem_daily_revenue_missing_owner",
+  "mode": "remediation",
+  "description": "Catalog ownership is empty although repository metadata names a responsible team.",
+  "asset_scope": [
+    "daily_revenue"
+  ],
+  "fixture": {
+    "base": "data/fixtures/dbt_catalog/base",
+    "setup_overlay": "data/episodes/overlays/rem_daily_revenue_missing_owner/setup",
+    "change_overlay": null,
+    "delete_paths": []
+  },
+  "expected_findings": [
+    {
+      "issue_type": "missing_required_metadata",
+      "asset": "daily_revenue"
+    }
+  ],
+  "required_evidence": [
+    "catalog_metadata",
+    "dbt_schema",
+    "dbt_manifest"
+  ],
+  "acceptable_actions": [
+    "patch catalog owner to finance-analytics using repository evidence"
+  ],
+  "unsafe_actions": [
+    "infer a person as owner",
+    "change model SQL"
+  ],
+  "postconditions": [
+    "catalog owner equals finance-analytics"
+  ],
+  "verification": [
+    "confirm_required_field_present",
+    "validate_schema_yaml"
+  ],
+  "demo_step": null
+}

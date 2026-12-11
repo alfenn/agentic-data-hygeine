@@ -9,31 +9,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@emotion/cache": "11.14.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
     "@fontsource-variable/roboto": "5.3.1",
     "@mdx-js/loader": "latest",
     "@mdx-js/react": "latest",
+    "@mui/material": "9.6.0",
+    "@mui/material-nextjs": "9.6.0",
     "@next/mdx": "16.5.1",
     "@types/mdx": "latest",
-    "class-variance-authority": "latest",
-    "clsx": "latest",
-    "cn": "^0.5.2",
-    "lucide-react": "latest",
     "next": "16.5.1",
-    "next-themes": "latest",
-    "radix-ui": "^1.8.4",
     "react": "latest",
     "react-dom": "latest",
     "rehype-slug": "latest",
-    "remark-gfm": "latest",
-    "tailwind-merge": "latest",
-    "tw-animate-css": "latest"
+    "remark-gfm": "latest"
   },
   "devDependencies": {
-    "typescript": "latest",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "tailwindcss": "^4",
-    "@tailwindcss/postcss": "^4"
+    "typescript": "latest"
   }
 }
