@@ -1,0 +1,74 @@
+body {
+  font-family: "EB Garamond", serif;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 13rem;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 0 0 0.4rem 0;
+}
+
+main {
+  margin-left: 13rem;
+  padding: 1.5rem 2rem 4rem 2rem;
+  max-width: 52rem;
+}
+
+main.wide {
+  max-width: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.2rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+td.num, th.num {
+  text-align: right;
+}
+
+img, iframe, video {
+  max-width: 100%;
+}
+
+pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: static;
+    width: auto;
+  }
+  main {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
