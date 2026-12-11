@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeProvider, useTheme } from "next-themes";
-import { ChartNoAxesColumn, Database, FolderOpen, House, ListChecks, Moon, PlaySquare, Sun } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent,
   SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
@@ -14,12 +13,12 @@ import {
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const pages = [
-  { path: "/", name: "Overview", icon: House },
-  { path: "/artifacts", name: "Artifacts", icon: FolderOpen },
-  { path: "/demo", name: "Interactive demo", icon: PlaySquare },
-  { path: "/results", name: "Experiment results", icon: ChartNoAxesColumn },
-  { path: "/benchmark", name: "Benchmark", icon: ListChecks },
-  { path: "/dataset", name: "Dataset", icon: Database },
+  { path: "/", name: "Overview" },
+  { path: "/artifacts", name: "Artifacts" },
+  { path: "/demo", name: "Interactive demo" },
+  { path: "/results", name: "Experiment results" },
+  { path: "/benchmark", name: "Benchmark" },
+  { path: "/dataset", name: "Dataset" },
 ];
 
 function Navigation() {
@@ -69,10 +68,10 @@ function Navigation() {
           <SidebarGroupLabel>Project</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {pages.map(({ path: href, name, icon: Icon }) => (
+              {pages.map(({ path: href, name }) => (
                 <SidebarMenuItem key={href}>
                   <SidebarMenuButton asChild isActive={path === href}>
-                    <Link href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpenMobile(false)}><Icon /><span>{name}</span></Link>
+                    <Link href={href} aria-current={path === href ? "page" : undefined} onClick={() => setOpenMobile(false)}><span>{name}</span></Link>
                   </SidebarMenuButton>
                   {path === href && sections.length > 0 && (
                     <SidebarMenuSub>
@@ -101,7 +100,7 @@ function Navigation() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-              <Moon className="dark:hidden" /><Sun className="hidden dark:block" /><span>Toggle theme</span>
+              <span>Toggle theme</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -117,7 +116,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <SidebarProvider>
           <Navigation />
           <SidebarInset id="site-content" className="min-w-0 gap-5 px-5 pt-4 pb-16 sm:px-8 md:px-10 md:pt-10 lg:px-14">
-            <SidebarTrigger className="md:hidden" />
+            <SidebarTrigger className="w-fit md:hidden" />
             <div className="page-content mx-auto w-full max-w-6xl">{children}</div>
           </SidebarInset>
         </SidebarProvider>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Maximize2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
@@ -63,7 +62,7 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
         <DialogTrigger asChild>
           <button type="button" aria-label={`Enlarge: ${alt}`} className="group relative grid w-full cursor-zoom-in place-items-center p-3 focus-visible:outline-2 focus-visible:outline-ring">
             <img src={src} alt={alt} loading="lazy" className="m-0 max-h-80 max-w-full rounded-sm bg-white object-contain" />
-            <span className="absolute right-4 bottom-4 rounded-md border bg-background p-2 text-foreground opacity-70 group-hover:opacity-100"><Maximize2 aria-hidden="true" className="size-4" /></span>
+            <span aria-hidden="true" className="mt-2 text-xs text-muted-foreground group-hover:underline">Enlarge</span>
           </button>
         </DialogTrigger>
         <DialogContent className="gap-0 p-4 sm:max-w-[min(92vw,76rem)]" data-lightbox="">
