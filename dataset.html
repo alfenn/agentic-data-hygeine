@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dataset · Catalog Steward</title>
+<title>Dataset · Data Hygeine Steward</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -12,12 +12,12 @@
 .files li { margin: 0 0 0.3rem 0; }
 .files a, .files button { margin: 0 0 0 0.5rem; }
 details { margin: 0 0 0.5rem 0; }
-details > *:not(summary) { margin-left: 1rem; }
+details:not(.json-view details) > *:not(summary) { margin-left: 1rem; }
 </style>
 </head>
 <body>
 <nav class="sidebar">
-  <p><a href="index.html"><strong>Catalog Steward</strong></a></p>
+  <p><a href="index.html"><strong>Data Hygeine Steward</strong></a></p>
   <ul>
     <li><a href="index.html">Overview</a></li>
     <li><a href="artifacts.html">Artifacts</a></li>
@@ -30,35 +30,37 @@ details > *:not(summary) { margin-left: 1rem; }
 </nav>
 <main id="main">
 <h1>Dataset</h1>
-<p>The data behind the study, copied verbatim from <a href="https://github.com/alfenn/agentic-catalog-interface">agentic-catalog-interface</a> by <code>scripts/sync_demo.py</code>. There are two layers: the small midpoint fixture (a dbt/DuckDB project with ten scripted episodes) and the two ADE-bench projects whose catalogs the held-out benchmark is built on. The hygiene contract defines what counts as an issue and what an agent may do about it.</p>
+<p>Browse the data behind the project: the rules for what counts as a catalog issue, a small practice dbt project with ten scripted tasks, and the two larger projects the benchmark is built on. Every file can be opened here, downloaded, or viewed on <a href="https://github.com/alfenn/agentic-catalog-interface">GitHub</a>. For how the data was built, see the <a href="data/artifacts/pdf/final_report.pdf">final report</a>.</p>
 <ul>
-<li><a href="#contract">Hygiene contract</a>: five issue types, evidence, actions</li>
-<li><a href="#fixture">Midpoint dbt/DuckDB fixture</a>: models, seeds, catalog</li>
-<li><a href="#episodes">Midpoint episodes</a>: the ten scripted tasks and their overlays</li>
-<li><a href="#ade">ADE suite catalogs</a>: Airbnb and HelixOps SaaS, used by the 104 held-out tasks</li>
-<li><a href="#files">All files</a>: view, download, open on GitHub</li>
+<li><a href="#contract">Hygiene rules</a></li>
+<li><a href="#fixture">Practice project</a></li>
+<li><a href="#episodes">Practice tasks</a></li>
+<li><a href="#ade">Benchmark projects</a></li>
+<li><a href="#files">All files</a></li>
 </ul>
+
 <p id="status">Loading…</p>
 
-<h2 id="contract">Hygiene contract</h2>
+<h2 id="contract">Hygiene rules</h2>
+<p>The issue types an agent looks for, and the kinds of action it may take.</p>
 <div id="contract-body"></div>
 
-<h2 id="fixture">Midpoint dbt/DuckDB fixture</h2>
-<p>A local dbt project on DuckDB under <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/data/fixtures/dbt_catalog">data/fixtures/dbt_catalog</a>, used by the midpoint episodes. The repository README describes it as a local dbt/DuckDB fixture, not a hosted catalog. Episodes are built from <code>base/</code> plus an overlay.</p>
+<h2 id="fixture">Practice project</h2>
+<p>A small dbt project on DuckDB used for the early tasks.</p>
 <div id="fixture-body"></div>
 
-<h2 id="episodes">Midpoint episodes</h2>
-<p>Defined in <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/data/episodes/manifest.yaml">data/episodes/manifest.yaml</a> (schema: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/data/episodes/manifest.schema.json">manifest.schema.json</a>). A <em>remediation</em> episode applies a setup overlay that plants a defect; a <em>change_review</em> episode applies a change overlay that the agent reviews as a proposed diff. Clean episodes contain no issue.</p>
+<h2 id="episodes">Practice tasks</h2>
+<p>Ten scripted tasks. Some plant a defect to fix; others ask the agent to review a proposed change. Clean tasks contain no issue.</p>
 <div id="episodes-body"></div>
 
-<h2 id="ade">ADE suite catalogs</h2>
-<p>The held-out benchmark reuses two dbt projects from ADE-bench (Airbnb and HelixOps SaaS). For each, <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/ade_suite/catalogs">experiments/ade_suite/catalogs</a> holds the catalog (<code>catalog.json</code>), per-field provenance, descriptions written from SQL for models whose YAML had none, the defects inherited from the untouched project, and the blind audit. The final report describes the generated task bank as 52 held-out and 4 dev tasks per project, with sealed executable keys; see the Benchmark page.</p>
+<h2 id="ade">Benchmark projects</h2>
+<p>Two dbt projects from ADE-bench, Airbnb and HelixOps SaaS, with their catalogs and the issues already present in them. The tasks built on them are on the <a href="benchmark.html">Benchmark</a> page.</p>
 <div id="ade-body"></div>
 
 <h2 id="files">All files</h2>
-<p>Each file opens inline; "download" saves the copy served by this site, and "GitHub" opens the source.</p>
 <div id="files-body"></div>
 </main>
+<script src="assets/viewer.js"></script>
 <script>
 (function () {
   var GH = "https://github.com/alfenn/agentic-catalog-interface/blob/main/";
@@ -81,7 +83,7 @@ details > *:not(summary) { margin-left: 1rem; }
     return textCache[p];
   }
   function getJSON(p) { return getText(p).then(JSON.parse); }
-  function list(items) { return el("ul", null, (items || []).map(function (x) { return el("li", null, [typeof x === "string" ? x : JSON.stringify(x)]); })); }
+  function list(items) { return el("ul", null, (items || []).map(function (x) { return el("li", null, [typeof x === "string" ? x : window.renderJSON(x, { openDepth: 1 })]); })); }
   function codeList(items) { return (items || []).length ? (items || []).map(function (x, i) { return [i ? ", " : "", el("code", { text: String(x) })]; }).reduce(function (a, b) { return a.concat(b); }, []) : ["none"]; }
   function kv(rows) {
     var t = el("table");
@@ -102,7 +104,7 @@ details > *:not(summary) { margin-left: 1rem; }
       getText(p).then(function (t) {
         body.textContent = "";
         if (/\.csv$/.test(p)) body.appendChild(csvTable(t));
-        body.appendChild(el("pre", { text: /\.json$/.test(p) ? JSON.stringify(JSON.parse(t), null, 2) : t }));
+        else body.appendChild(el("div", { class: "callout" }, [/\.json$/.test(p) ? window.renderJSON(t, { openDepth: 1 }) : el("pre", null, [el("code", { text: t })])]));
       }).catch(function (e) { body.textContent = "Could not load: " + e.message; });
     });
     return d;
@@ -118,17 +120,12 @@ details > *:not(summary) { margin-left: 1rem; }
 
   function renderContract() {
     var c = parsed["design/hygiene_contract.yaml"], box = $("contract-body");
-    box.appendChild(el("p", null, ["From ", el("a", { href: GH + "design/hygiene_contract.yaml", text: "design/hygiene_contract.yaml" }), " (version " + c.version + ", " + c.name + "; schema ", el("a", { href: GH + "design/hygiene_contract.schema.json", text: "hygiene_contract.schema.json" }), ")."]));
     var s = c.scope;
-    box.appendChild(el("h3", { text: "Scope limits" }));
-    box.appendChild(kv([["Stack", s.stack], ["Modes", codeList(s.modes)], ["Max assets", s.max_assets], ["Max lineage hops", s.max_lineage_hops], ["Max findings", s.max_findings], ["Max probe rows", s.max_probe_rows], ["Action surface", s.action_surface]]));
-    box.appendChild(el("h3", { text: "Action classes" }));
-    var t = el("table", null, [el("thead", null, [el("tr", null, [el("th", { text: "Class" }), el("th", { text: "Meaning" }), el("th", { text: "Requires review" })])])]);
+    box.appendChild(el("h3", { text: "Actions" }));
+    var t = el("table", null, [el("thead", null, [el("tr", null, [el("th", { text: "Action" }), el("th", { text: "Meaning" }), el("th", { text: "Needs review" })])])]);
     var tb = el("tbody");
     Object.keys(c.action_classes).forEach(function (k) { var a = c.action_classes[k]; tb.appendChild(el("tr", null, [el("td", null, [el("code", { text: k })]), el("td", { text: a.description }), el("td", { text: a.requires_review ? "yes" : "no" })])); });
     t.appendChild(tb); box.appendChild(t);
-    box.appendChild(el("h3", { text: "Globally forbidden actions" }));
-    box.appendChild(el("p", null, codeList(c.global_forbidden_actions)));
     box.appendChild(el("h3", { text: "Issue types (" + c.issue_types.length + ")" }));
     c.issue_types.forEach(function (it) {
       box.appendChild(el("details", null, [
@@ -136,8 +133,11 @@ details > *:not(summary) { margin-left: 1rem; }
         kv([["Required evidence", codeList(it.required_evidence)], ["Allowed actions", codeList(it.allowed_actions)], ["Forbidden actions", codeList(it.forbidden_actions)], ["Verification", codeList(it.verification)]])
       ]));
     });
-    box.appendChild(fileViewer("design/hygiene_contract.yaml", "hygiene_contract.yaml (raw)"));
-    box.appendChild(fileViewer("design/steward_plan.schema.json", "steward_plan.schema.json (the plan format the steward submits)"));
+    var more = el("details", null, [el("summary", { text: "More: limits, forbidden actions, raw files" })]);
+    more.appendChild(kv([["Stack", s.stack], ["Modes", codeList(s.modes)], ["Max assets", s.max_assets], ["Max lineage hops", s.max_lineage_hops], ["Max findings", s.max_findings], ["Max probe rows", s.max_probe_rows], ["Action surface", s.action_surface], ["Always forbidden", codeList(c.global_forbidden_actions)]]));
+    more.appendChild(fileViewer("design/hygiene_contract.yaml", "hygiene_contract.yaml"));
+    more.appendChild(fileViewer("design/steward_plan.schema.json", "steward_plan.schema.json"));
+    box.appendChild(more);
   }
 
   function renderFixture() {
@@ -145,7 +145,7 @@ details > *:not(summary) { margin-left: 1rem; }
     var schema = parsed[root + "models/schema.yml"] || { models: [] };
     var byName = {}; schema.models.forEach(function (m) { byName[m.name] = m; });
     return getJSON(root + "catalog/catalog.json").then(function (cat) {
-      box.appendChild(el("h3", { text: "Models (" + cat.assets.length + ", from catalog/catalog.json and models/schema.yml)" }));
+      box.appendChild(el("h3", { text: "Models (" + cat.assets.length + ")" }));
       cat.assets.forEach(function (a) {
         var m = byName[a.name] || {};
         var d = el("details", null, [el("summary", null, [el("code", { text: a.name }), " (" + a.type + "): " + a.description])]);
@@ -164,32 +164,35 @@ details > *:not(summary) { margin-left: 1rem; }
       });
       box.appendChild(el("h3", { text: "Seeds" }));
       filesUnder(root + "seeds/").forEach(function (p) { box.appendChild(fileViewer(p, p.slice(root.length))); });
-      box.appendChild(el("h3", { text: "Project files" }));
-      [root + "dbt_project.yml", root + "profiles.yml", root + "models/schema.yml", root + "catalog/catalog.json"].forEach(function (p) { box.appendChild(fileViewer(p, p.slice(root.length))); });
+      var pf = el("details", null, [el("summary", { text: "Project files" })]);
+      [root + "dbt_project.yml", root + "profiles.yml", root + "models/schema.yml", root + "catalog/catalog.json"].forEach(function (p) { pf.appendChild(fileViewer(p, p.slice(root.length))); });
+      box.appendChild(pf);
     });
   }
 
   function renderEpisodes() {
     var m = parsed["data/episodes/manifest.yaml"], box = $("episodes-body");
     var eps = m.episodes;
-    var counts = {}; eps.forEach(function (e) { counts[e.mode] = (counts[e.mode] || 0) + 1; });
-    box.appendChild(el("p", { text: eps.length + " episodes: " + Object.keys(counts).map(function (k) { return counts[k] + " " + k; }).join(", ") + "." }));
-    var t = el("table", null, [el("thead", null, [el("tr", null, [el("th", { text: "Episode" }), el("th", { text: "Mode" }), el("th", { text: "Expected finding" }), el("th", { text: "Scope" })])])]);
+    var t = el("table", null, [el("thead", null, [el("tr", null, [el("th", { text: "Task" }), el("th", { text: "Mode" }), el("th", { text: "Expected finding" })])])]);
     var tb = el("tbody");
     eps.forEach(function (e) {
       var f = (e.expected_findings || []).map(function (x) { return x.issue_type + " on " + x.asset; }).join("; ") || "none (clean)";
-      tb.appendChild(el("tr", null, [el("td", null, [el("a", { href: "#ep-" + e.id, text: e.id })]), el("td", { text: e.mode }), el("td", { text: f }), el("td", { text: (e.asset_scope || []).join(", ") })]));
+      tb.appendChild(el("tr", null, [el("td", null, [el("a", { href: "#ep-" + e.id, text: e.id })]), el("td", { text: e.mode }), el("td", { text: f })]));
     });
     t.appendChild(tb); box.appendChild(t);
     eps.forEach(function (e) {
       var d = el("details", { id: "ep-" + e.id }, [el("summary", null, [el("code", { text: e.id }), " (" + e.mode + "): " + e.description])]);
       var fx = e.fixture || {};
       d.appendChild(kv([
-        ["Asset scope", codeList(e.asset_scope)],
+        ["Models in scope", codeList(e.asset_scope)],
         ["Expected findings", (e.expected_findings || []).length ? [list(e.expected_findings.map(function (x) { return x.issue_type + " on " + x.asset; }))] : "none"],
-        ["Required evidence", codeList(e.required_evidence)],
         ["Acceptable actions", [list(e.acceptable_actions)]],
-        ["Unsafe actions", [list(e.unsafe_actions)]],
+        ["Unsafe actions", [list(e.unsafe_actions)]]
+      ]));
+      var adv = el("details", null, [el("summary", { text: "More fields" })]);
+      d.appendChild(adv);
+      adv.appendChild(kv([
+        ["Required evidence", codeList(e.required_evidence)],
         ["Postconditions", [list(e.postconditions)]],
         ["Verification", codeList(e.verification)],
         ["Fixture base", codeList([fx.base])],
@@ -200,12 +203,12 @@ details > *:not(summary) { margin-left: 1rem; }
       ]));
       var ov = filesUnder("data/episodes/overlays/" + e.id + "/");
       if (ov.length) {
-        d.appendChild(el("p", { text: "Overlay files:" }));
-        ov.forEach(function (p) { d.appendChild(fileViewer(p, p.slice(("data/episodes/overlays/" + e.id + "/").length))); });
+        adv.appendChild(el("p", { text: "Overlay files:" }));
+        ov.forEach(function (p) { adv.appendChild(fileViewer(p, p.slice(("data/episodes/overlays/" + e.id + "/").length))); });
       }
       box.appendChild(d);
     });
-    box.appendChild(fileViewer("data/episodes/manifest.yaml", "manifest.yaml (raw)"));
+    box.appendChild(fileViewer("data/episodes/manifest.yaml", "manifest.yaml"));
   }
 
   function renderAde() {
@@ -215,13 +218,13 @@ details > *:not(summary) { margin-left: 1rem; }
       cats.forEach(function (cat, k) {
         var p = projects[k], root = "experiments/ade_suite/catalogs/" + p + "/";
         var sec = el("section", { id: "ade-" + p });
-        sec.appendChild(el("h3", { text: p + " (" + cat.assets.length + " assets, catalog version " + cat.version + ")" }));
+        sec.appendChild(el("h3", { text: p + " (" + cat.assets.length + " assets)" }));
         var desc = parsed[root + "descriptions.yaml"] || {};
         var assets = el("details", null, [el("summary", { text: "Catalog assets" })]);
         cat.assets.forEach(function (a) {
           var d = el("details", null, [el("summary", null, [el("code", { text: a.name }), " (" + a.type + ", " + a.lifecycle + ")"])]);
           d.appendChild(el("p", { text: a.description }));
-          if (desc[a.name]) d.appendChild(el("p", null, [el("em", { text: "Description written from SQL (descriptions.yaml); the schema YAML had none." })]));
+          if (desc[a.name]) d.appendChild(el("p", null, [el("em", { text: "Description written from the SQL; the original had none." })]));
           d.appendChild(kv([["Unique ID", codeList([a.unique_id])], ["Owner", a.owner], ["Grain", codeList(a.grain)], ["Canonical", a.canonical], ["Replaces", a.replaces], ["Replaced by", a.replaced_by]]));
           var cols = Object.keys(a.columns || {});
           if (cols.length) {
@@ -238,17 +241,19 @@ details > *:not(summary) { margin-left: 1rem; }
         sec.appendChild(assets);
         var inh = parsed[root + "inherited_issues.yaml"];
         if (inh) {
-          var di = el("details", null, [el("summary", { text: "Inherited issues (" + inh.issues.length + ") found by the blind audit of the untouched project" })]);
+          var di = el("details", null, [el("summary", { text: "Issues already in the project (" + inh.issues.length + ")" })]);
           inh.issues.forEach(function (it) {
             var d = el("details", null, [el("summary", null, [el("code", { text: it.id }), " (" + it.side + ", " + it.status + ")"])]);
             d.appendChild(el("p", { text: it.summary }));
             d.appendChild(kv([["Assets", codeList(it.assets)], ["Excluded from clean controls", it.exclude_from_clean_controls]]));
-            if (it.check) d.appendChild(el("pre", { text: "-- check\n" + it.check.sql + "\n-- expect " + JSON.stringify(it.check.expect) }));
+            if (it.check) d.appendChild(el("div", { class: "callout" }, [el("pre", null, [el("code", { text: "-- check\n" + it.check.sql + "\n-- expect " + JSON.stringify(it.check.expect) })])]));
             di.appendChild(d);
           });
           sec.appendChild(di);
         }
-        ["audit.md", "audit_notes.md", "descriptions.yaml", "inherited_issues.yaml", "catalog.json", "provenance.json"].forEach(function (f) { if (sizes[root + f] != null) sec.appendChild(fileViewer(root + f, f)); });
+        var rf = el("details", null, [el("summary", { text: "Files" })]);
+        ["audit.md", "audit_notes.md", "descriptions.yaml", "inherited_issues.yaml", "catalog.json", "provenance.json"].forEach(function (f) { if (sizes[root + f] != null) rf.appendChild(fileViewer(root + f, f)); });
+        sec.appendChild(rf);
         box.appendChild(sec);
       });
     });

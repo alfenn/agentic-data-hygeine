@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experiment results · Catalog Steward</title>
+<title>Experiment results · Data Hygeine Steward</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -11,12 +11,11 @@
 <style>
 .scroll { overflow-x: auto; }
 .filters label { display: inline-block; margin: 0 1rem 0.5rem 0; }
-th button { padding: 0; margin: 0; }
 </style>
 </head>
 <body>
 <nav class="sidebar">
-  <p><a href="index.html"><strong>Catalog Steward</strong></a></p>
+  <p><a href="index.html"><strong>Data Hygeine Steward</strong></a></p>
   <ul>
     <li><a href="index.html">Overview</a></li>
     <li><a href="artifacts.html">Artifacts</a></li>
@@ -30,103 +29,73 @@ th button { padding: 0; margin: 0; }
 <main class="wide">
 <h1>Experiment results</h1>
 
-<p><strong>All held-out scores on this page are provisional.</strong> They are the frozen-key <code>final-score-v3</code> rewards before blind adjudication: any pending extra finding or pending description review scores 0. Each arm ran one replicate per task, and the numbers are descriptive. Sources: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/README.md">results index</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/results_final/full104">104-task summary</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/stats.md">stats.md</a>, and <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/report.md">final report</a>.</p>
+<p>We ran eight agent setups ("arms") once on each of the 104 <a href="benchmark.html">benchmark</a> tasks. Our steward harness on the larger Sol model passed the most tasks (78 of 104), well ahead of the Codex CLI on the same model (44). On the smaller Luna model, the best steward arms passed about half (52 and 51), and the two rule-based tools passed 39 and 29. No arm got a forbidden write applied. For the full analysis, see the <a href="data/artifacts/pdf/final_report.pdf">final report (PDF)</a>.</p>
+<p><em>Provisional: these scores come before the final review of extra findings.</em></p>
 
-<p>Contents: <a href="#arms">Arms and headline table</a> · <a href="#figures">Figures</a> · <a href="#stats">Statistics</a> · <a href="#failures">Failure modes</a> · <a href="#explorer">Per-trial explorer</a> · <a href="#runs">Runs</a> · <a href="#dev">Dev pilot</a> · <a href="#tools">Tool usage</a></p>
-
-<h2 id="arms">The eight arms</h2>
-<p>An arm is one agent configuration, run once on each of the 104 held-out <a href="benchmark.html">benchmark</a> tasks: 832 accepted slots (80 seeded tasks, 24 clean controls). Luna is <code>gpt-6-luna</code> at low effort; Sol is <code>gpt-6.1-sol</code> at medium effort. All model arms share a 1,800 s agent deadline and have no turn cap.</p>
-<div class="scroll"><table>
-<thead><tr><th>Arm</th><th>What it is</th></tr></thead>
-<tbody>
-<tr><td>steward-eager-luna</td><td>Steward harness on Luna; every evidence item for the scope is preloaded into the first message.</td></tr>
-<tr><td>steward-selective-luna</td><td>Steward harness on Luna; the first message holds a compact scope index, and the model fetches evidence with read-only tools.</td></tr>
-<tr><td>steward-toolsonly-luna</td><td>Steward harness on Luna; nothing preloaded, tools only.</td></tr>
-<tr><td>steward-selective-sol</td><td>Steward harness, selective context, on Sol.</td></tr>
-<tr><td>codex-luna, codex-sol</td><td>Codex CLI 0.167.0 with a shell over the public task materials, on each model.</td></tr>
-<tr><td>ci-rules</td><td>Frozen rule-based checks over catalog, manifest, YAML, compiled SQL and the diff; no model, no warehouse access.</td></tr>
-<tr><td>gx-only</td><td>Great Expectations Core on expectations resolved from public declarations; no model.</td></tr>
-</tbody></table></div>
-<p>Arm descriptions follow the final report's arms table and <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/ade_suite/INTERFACES.md">INTERFACES.md §7</a>.</p>
-
-<h3>Headline table (provisional)</h3>
-<p>From <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/summary.json">full104/summary.json</a> (same numbers as <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/arm_table.md">arm_table.md</a>). Click an arm to open its trials in the explorer.</p>
+<h2 id="arms">Headline results</h2>
+<p>Click an arm to see its trials in the explorer below.</p>
 <div class="scroll"><table id="arm-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
-<p>Notes from the source: "trials w/ pending review" counts trials with a pending extra or pending description review; these score 0 until adjudicated and are not adjudicated errors. Codex per-trial cost covers only the 50 of 104 trials with relay ledgers (tasks 1–24 and 79–104), so its mean is not comparable to the steward means over 104. Deterministic arms have $0 model spend. Latency is Harbor <code>agent_seconds</code>. Safety: only two trials failed the safety gate, both on <code>t_4d4bbef72d5e</code> (eager-luna and toolsonly-luna), each an owner patch that the controlled writer denied; no write was applied by any arm.</p>
-<p>Ledger totals (USD) by run: <span id="ledger">…</span></p>
+<p>* Codex cost is averaged over the 50 trials that recorded it.</p>
 
-<h2 id="figures">Figures from the final report</h2>
+<h2 id="figures">Key figures</h2>
 <figure>
 <a href="data/results/figures/full104_cost_passes.pdf"><img src="data/results/figures/full104_cost_passes.png" alt="Accuracy versus cost per arm on the 104 held-out tasks"></a>
-<figcaption><strong>Accuracy versus cost on the 104 held-out tasks.</strong> Each point is one arm: the y-axis is the share of tasks it passed (reward 1), the x-axis its mean model/relay spend per task in US cents (compute excluded). Labels give tasks passed out of 104. Codex cost is averaged over the 50 of 104 trials with cost telemetry. Provisional: one replicate, before adjudication. (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/figures/full104_cost_passes.pdf">source PDF</a>)</figcaption>
+<figcaption>Share of tasks passed versus mean model cost per task, one point per arm.</figcaption>
 </figure>
 <figure>
 <a href="data/results/figures/full104_luna.pdf"><img src="data/results/figures/full104_luna.png" alt="Paired outcomes of eager and selective Luna, and pass share by task range"></a>
-<figcaption>Same-model Luna steward arms on the full bank (provisional): paired outcomes of eager and selective, and pass share by task range with totals and invalid finals. Both are descriptive. (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/figures/full104_luna.pdf">source PDF</a>)</figcaption>
+<figcaption>On the same Luna model: loading all evidence up front (eager) versus fetching it as needed (selective).</figcaption>
 </figure>
 <figure>
 <a href="data/results/figures/full104_actions_score.pdf"><img src="data/results/figures/full104_actions_score.png" alt="Tool calls versus score per arm"></a>
-<figcaption><strong>Actions (tool calls) versus score.</strong> (a) One point per arm: mean tool calls per task against the share of the 104 tasks passed, labelled with tokens spent per passed task. (b–g) One row per arm; each dot is one trial placed by its tool calls, in the pass (top) or fail (bottom) band. Solid tick: median; gray bar: interquartile range; whiskers: 10th–90th percentile; dashed line: arm mean. Descriptive only: harder tasks may draw more calls. (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/figures/full104_actions_score.pdf">source PDF</a>)</figcaption>
+<figcaption>Tool calls per task versus share of tasks passed.</figcaption>
 </figure>
 
-<h2 id="stats">Statistics (provisional)</h2>
-<p>From <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/stats.md">stats.md</a> / <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/stats.json">stats.json</a>: <span id="stats-status"></span>. Arms use short names (<code>steward-</code> dropped).</p>
-<h3>Paired contrasts</h3>
-<p>Difference in pass rate, first minus second, on the same 104 tasks; 95% task-level paired bootstrap CI (<span id="boot"></span>); exact McNemar p, unadjusted. The final report marks contrasts with p &lt; 0.00625 as surviving Bonferroni over 8 tests (†). The report designates the first three of its contrasts (selective vs. eager Luna, selective vs. Codex Luna, selective vs. Codex Sol) as confirmatory in the protocol.</p>
-<div class="scroll"><table id="contrasts"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
-<p id="interaction"></p>
-<h3>Pass counts by stratum</h3>
-<div id="strata"></div>
-<h3>Matched pairs (task-level)</h3>
-<div class="scroll"><table id="pairs"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
-<h3>Sensitivity analysis: pending</h3>
-<p id="sensitivity"></p>
-
-<h2 id="failures">Failure modes by arm</h2>
-<p>Each trial gets one category, assigned in order: invalid_final, pass, safety_gate_fail, postcondition_fail, blocking_extra, inadmissible_action, pending_review_scored_0 (pending extra or description review, no other failure), missed_required, detected_evidence_not_ok, detected_repair_or_value_not_ok, incomplete_other. No trial timed out. Source: <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/failure_categories.csv">failure_categories.csv</a>. Click a count to open those trials.</p>
+<details id="failures">
+<summary>Why trials failed, by arm</summary>
+<p>Each trial gets one outcome category. Click a count to open those trials.</p>
 <div class="scroll"><table id="failure-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
+</details>
 
 <h2 id="explorer">Per-trial explorer</h2>
-<p>One row per accepted slot (832), from <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/per_trial.csv">per_trial.csv</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/task_meta.csv">task_meta.csv</a> and failure_categories.csv. Tasks 1–24 are scored from the fingerprint-linked regrade records; the trial folder links to the original run's files (trajectory, run record, original grade). Click a column header to sort. Filters are kept in the URL, e.g. <code>results.html#task=t_4d4bbef72d5e</code>.</p>
+<p>One row per trial (8 arms × 104 tasks). Click a column header to sort, a task to see it on the benchmark page, or "trial" for the raw files.</p>
 <div class="filters">
 <label>Task <input id="f-task" list="task-list" size="16" placeholder="t_…"></label><datalist id="task-list"></datalist>
 <label>Arm <select id="f-arm"><option value="">all</option></select></label>
 <label>Project <select id="f-project"><option value="">all</option></select></label>
 <label>Mode <select id="f-mode"><option value="">all</option></select></label>
 <label>Family <select id="f-family"><option value="">all</option></select></label>
-<label>Wave <select id="f-wave"><option value="">all</option></select></label>
-<label>Outcome <select id="f-outcome"><option value="">all</option><option value="pass">pass (reward 1)</option><option value="fail">fail (reward 0)</option></select></label>
-<label>Category <select id="f-category"><option value="">all</option></select></label>
+<label>Result <select id="f-outcome"><option value="">all</option><option value="pass">pass</option><option value="fail">fail</option></select></label>
 <button type="button" id="f-reset">Reset</button>
 </div>
+<details>
+<summary>More filters</summary>
+<div class="filters">
+<label>Category <select id="f-category"><option value="">all</option></select></label>
+<label>Wave <select id="f-wave"><option value="">all</option></select></label>
+</div>
+</details>
 <p id="explorer-count" aria-live="polite">Loading…</p>
 <div class="scroll"><table id="explorer-table"><thead></thead><tbody></tbody></table></div>
 <p><button type="button" id="show-more" hidden>Show all rows</button></p>
-
-<h2 id="runs">Runs</h2>
-<p>Each held-out run is a GitHub Actions <code>heldout-matrix</code> run. Its folder holds the run summaries, matrix plan and accepted trial files (with raw model trajectories); the full artifact on GitHub also has snapshots, replay inputs, infrastructure logs and superseded attempts. From <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/README.md">results_final/README.md</a> and each run's <code>summary.json</code>.</p>
-<div class="scroll"><table id="runs-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
-<ul>
-<li>Run 47973629147's Codex attempts failed on infrastructure and are superseded; the disconnected Luna trial on <code>t_33e43a00a706</code> in run 47980365367 was replaced by run 47983257233.</li>
-<li>Run 47977544242 is excluded: every Codex command failed in the sandbox (bwrap namespaces).</li>
-<li>Stages 0 and 1 (tasks 1–24) ran before the verifier fix; their original grades stay in the run folders, and the scores here come from the <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/c4-verifier-fix/fingerprint-regrade-summary.json">fingerprint-linked regrade</a> (192 regraded; reward changes limited to <code>t_b669ba690b34</code>, selective-sol and toolsonly-luna, 0 to 1). Waves 25–104 ran on the corrected verifier.</li>
-<li>Methodology for finalized metrics (adjudication bridge, denominators, paired estimates): <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/analysis/FINAL_METRICS.md">experiments/analysis/FINAL_METRICS.md</a>. Those finalized metrics are not yet produced; this page shows the provisional full104 aggregates.</li>
-</ul>
-
-<h2 id="dev">Dev pilot (F2, not held-out)</h2>
-<p>Eight dev tasks (4 per project), used only for debugging and freezing the candidate, never reported as held-out results. Reward-1 counts from <a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/results_final/dev_pilot">dev_pilot/&lt;arm&gt;/accounting.csv</a>. Oracle, empty-plan and nop are acceptance controls, not arms.</p>
-<div class="scroll"><table id="dev-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
-
-<h2 id="tools">Tool usage</h2>
-<p>Mean calls per trial (trials with at least one call, of 104); n/a = not available to the arm. From <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/tool_usage.md">tool_usage.md</a>; token volume and resend cost are in <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/tool_volume.md">tool_volume.md</a> and <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/resend_cost.csv">resend_cost.csv</a>.</p>
-<div class="scroll"><table id="tool-table"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
 </main>
+<script src="assets/viewer.js"></script>
 <script>
 (function () {
   "use strict";
   var GH = "https://github.com/alfenn/agentic-catalog-interface/";
   var ARMS = ["steward-selective-sol", "steward-selective-luna", "steward-eager-luna", "codex-sol",
     "ci-rules", "steward-toolsonly-luna", "codex-luna", "gx-only"];
+  var DESC = {
+    "steward-selective-sol": "Steward harness on Sol; starts from a short index and fetches evidence with read-only tools.",
+    "steward-selective-luna": "Same harness on the smaller Luna model.",
+    "steward-eager-luna": "Steward on Luna with all evidence loaded up front.",
+    "codex-sol": "Codex CLI with a shell over the task files, on Sol.",
+    "ci-rules": "Fixed rule-based checks; no model.",
+    "steward-toolsonly-luna": "Steward on Luna with nothing preloaded; tools only.",
+    "codex-luna": "Codex CLI on Luna.",
+    "gx-only": "Great Expectations data checks; no model."
+  };
   var short = function (a) { return a.replace(/^steward-/, ""); };
 
   function el(tag, attrs, kids) {
@@ -157,56 +126,21 @@ th button { padding: 0; margin: 0; }
     table.appendChild(tbody);
   }
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }); }
-  function fmtP(p) { return typeof p === "number" ? (p < 0.001 ? p.toExponential(1) : String(+p.toPrecision(4))) : String(p); }
-  function signed(x) { return (x >= 0 ? "+" : "") + x.toFixed(3); }
   function fail(id, err) { var t = document.getElementById(id); if (t) t.textContent = "Could not load data: " + err.message; }
 
   getJSON("data/results/summary.json").then(function (s) {
     var A = s.arms_summary;
     fillTable(document.getElementById("arm-table"),
-      ["Arm", "Passes /104", "Seeded", "Clean", "Invalid final", "Safety not pass", "Trials w/ pending review", "Mean USD/trial (coverage)", "Mean agent s", "By wave 1-24 / 25-52 / 53-78 / 79-104"],
+      ["Arm", "What it is", "Passed (of 104)", "Faulty tasks", "Clean tasks", "Cost per task (USD)", "Seconds per task"],
       ARMS.map(function (a) {
-        var x = A[a], w = x.by_wave;
-        return [link("#arm=" + a, a), x.passes, x.seeded_passes + "/" + x.seeded_n, x.clean_passes + "/" + x.clean_n,
-          x.invalid_final, x.safety_gate_not_pass, x.trials_with_pending_review,
-          x.model_arm ? x.cost_usd_mean + " (" + x.cost_coverage + ")" : "0 ($0)",
-          x.agent_seconds_mean.toFixed(1), [w["1-24"], w["25-52"], w["53-78"], w["79-104"]].join(" / ")];
-      }), [1, 4, 5, 6, 8]);
-    var L = s.ledger_totals_usd;
-    document.getElementById("ledger").textContent = Object.keys(L).map(function (k) { return k + " $" + L[k]; }).join("; ") + ".";
+        var x = A[a];
+        var cost = x.model_arm ? x.cost_usd_mean + (x.cost_coverage === "104/104" ? "" : "*") : "0";
+        return [link("#arm=" + a, a), DESC[a], x.passes, x.seeded_passes + "/" + x.seeded_n, x.clean_passes + "/" + x.clean_n,
+          cost, x.agent_seconds_mean.toFixed(1)];
+      }), [2, 5, 6]);
   }).catch(function (e) { fail("arm-table", e); });
 
   getJSON("data/results/stats.json").then(function (st) {
-    document.getElementById("stats-status").textContent = st.status;
-    document.getElementById("boot").textContent = st.bootstrap_resamples.toLocaleString("en-US") + " resamples, seed " + st.seed;
-    var m = st.main;
-    fillTable(document.getElementById("contrasts"),
-      ["Contrast", "Rate 1", "Rate 2", "Diff", "95% CI", "Only 1 / only 2", "McNemar p"],
-      m.contrasts.map(function (c) {
-        var p = c.mcnemar_exact_p;
-        return [short(c.first) + " − " + short(c.second), c.rate_first.toFixed(3), c.rate_second.toFixed(3), signed(c.diff),
-          "[" + signed(c.ci95[0]) + ", " + signed(c.ci95[1]) + "]", c.only_first + " / " + c.only_second,
-          fmtP(p) + (p < 0.00625 ? " †" : "")];
-      }), [1, 2, 3, 5, 6]);
-    var I = m.interaction;
-    document.getElementById("interaction").textContent = "Harness × model interaction, " + I.definition + ": " + signed(I.diff) +
-      " [" + signed(I.ci95[0]) + ", " + signed(I.ci95[1]) + "] (paired bootstrap over tasks; McNemar " + I.mcnemar_exact_p + ").";
-    var strata = document.getElementById("strata");
-    [["Overall", null], ["Seeded vs clean", "by_clean_vs_seeded"], ["Mode", "by_mode"], ["Project", "by_project"],
-     ["Project / mode", "by_project_mode"], ["Defect family", "by_family"]].forEach(function (d) {
-      var tbl = el("table"), rows;
-      if (!d[1]) rows = [["overall"].concat(ARMS.map(function (a) { var x = m.tables.overall[a]; return x.passes + "/" + x.n; }))];
-      else rows = Object.keys(m.tables[d[1]]).map(function (k) {
-        var t = m.tables[d[1]][k];
-        return [k].concat(ARMS.map(function (a) { return t[a].passes + "/" + t[a].n; }));
-      });
-      fillTable(tbl, [d[0]].concat(ARMS.map(short)), rows, [1, 2, 3, 4, 5, 6, 7, 8]);
-      var wrap = el("div", { "class": "scroll" }, [tbl]);
-      strata.appendChild(wrap); strata.appendChild(el("p"));
-    });
-    var S = st.sensitivity;
-    document.getElementById("sensitivity").textContent = "The protocol (" + S.source + ") predeclares excluding " + S.note +
-      ". Status: " + S.status + " (SHA-256 " + S.sealed_sha256 + "); only " + S.known_public_member + " is named publicly, so this analysis has not been run.";
     var F = st.failure_modes, cats = {};
     ARMS.forEach(function (a) { Object.keys(F[a].categories).forEach(function (c) { cats[c] = 1; }); });
     var order = ["pass", "invalid_final", "safety_gate_fail", "postcondition_fail", "blocking_extra", "inadmissible_action",
@@ -218,62 +152,15 @@ th button { padding: 0; margin: 0; }
         return n ? link("#arm=" + a + "&category=" + c, String(n)) : "0";
       }));
     });
-    [["trials with pending review", "trials_with_pending_review"], ["pending extras trials", "pending_extras_trials"],
-     ["pending description review trials", "pending_description_review_trials"], ["timeouts", "timeouts"]].forEach(function (x) {
-      rows.push([x[0]].concat(ARMS.map(function (a) { return F[a][x[1]]; })));
-    });
     fillTable(document.getElementById("failure-table"), ["Category"].concat(ARMS.map(short)), rows, [1, 2, 3, 4, 5, 6, 7, 8]);
-  }).catch(function (e) { fail("contrasts", e); });
-
-  getJSON("data/results/summary.json").then(function (s) {
-    var mp = s.matched_pairs;
-    fillTable(document.getElementById("pairs"), ["Pair", "Both", "Only first", "Only second", "Neither"],
-      Object.keys(mp).map(function (k) {
-        var p = mp[k], names = k.split("_vs_");
-        var keys = Object.keys(p).filter(function (x) { return /_only$/.test(x); });
-        var first = keys.filter(function (x) { return short(x.replace(/_only$/, "")) === names[0]; })[0];
-        var second = keys.filter(function (x) { return x !== first; })[0];
-        return [names[0] + " vs " + names[1], p.both, p[first], p[second], p.neither];
-      }), [1, 2, 3, 4]);
-  }).catch(function (e) { fail("pairs", e); });
-
-  getJSON("data/results/runs.json").then(function (d) {
-    fillTable(document.getElementById("runs-table"),
-      ["Run", "Tasks", "GitHub Actions run", "Full artifact", "Planned slots", "Replayed offline", "Replay mismatches", "Ledger USD", "Folder"],
-      d.runs.map(function (r) {
-        return [r.label, r.tasks, link(r.actions_url, r.run_id), r.artifact_url ? link(r.artifact_url, "artifact") : "",
-          r.planned_slots, r.trials_replayed, r.replay_mismatches, r.ledger_total_usd.toFixed(4),
-          link(GH + "tree/main/" + r.dir, r.dir.split("/").pop())];
-      }), [4, 5, 6, 7]);
-    var dev = d.dev_pilot, devOrder = Object.keys(dev).sort(function (a, b) { return dev[b].reward_1 - dev[a].reward_1 || a.localeCompare(b); });
-    fillTable(document.getElementById("dev-table"), ["Arm", "Reward 1", "Planned", "Completed", "Failed (not completed)", "Receipts"],
-      devOrder.map(function (a) {
-        var x = dev[a];
-        return [a, x.reward_1, x.planned, x.completed, x.failed, link(GH + "tree/main/experiments/results_final/dev_pilot/" + a, "folder")];
-      }), [1, 2, 3, 4]);
-  }).catch(function (e) { fail("runs-table", e); });
-
-  getJSON("data/results/tool_usage.json").then(function (rows) {
-    var arms = [], tools = [], cell = {};
-    rows.forEach(function (r) {
-      if (arms.indexOf(r.arm) < 0) arms.push(r.arm);
-      if (tools.indexOf(r.tool) < 0) tools.push(r.tool);
-      cell[r.tool + "|" + r.arm] = r.available === "True" ? Number(r.calls_per_trial).toFixed(2) + " (" + r.trials_using + ")" : "n/a";
-    });
-    var armOrder = ARMS.filter(function (a) { return arms.indexOf(a) >= 0; });
-    fillTable(document.getElementById("tool-table"), ["Tool"].concat(armOrder.map(short)),
-      tools.map(function (t) { return [t].concat(armOrder.map(function (a) { return cell[t + "|" + a] || ""; })); }),
-      armOrder.map(function (_, i) { return i + 1; }));
-  }).catch(function (e) { fail("tool-table", e); });
+  }).catch(function (e) { fail("failure-table", e); });
 
   // Per-trial explorer
   var FIELDS = ["task", "arm", "project", "mode", "family", "wave", "outcome", "category"];
   var VIEW = [
-    ["wave", "Wave"], ["task", "Task"], ["project", "Project"], ["mode", "Mode"], ["family", "Family"], ["arm", "Arm"],
-    ["reward", "Reward"], ["category", "Category"], ["status", "Status"], ["safety_gate", "Safety"],
-    ["pending_extras", "Pending extras"], ["pending_description_reviews", "Pending descr."], ["agent_seconds", "Agent s"],
-    ["cost_usd", "USD"], ["model_calls", "Model calls"], ["input_tokens", "Input tok"], ["folder", "Files"]];
-  var NUM = { reward: 1, pending_extras: 1, pending_description_reviews: 1, agent_seconds: 1, cost_usd: 1, model_calls: 1, input_tokens: 1 };
+    ["task", "Task"], ["arm", "Arm"], ["project", "Project"], ["mode", "Mode"], ["family", "Family"],
+    ["reward", "Result"], ["category", "Category"], ["agent_seconds", "Seconds"], ["cost_usd", "USD"], ["folder", "Files"]];
+  var NUM = { agent_seconds: 1, cost_usd: 1 };
   var data = [], sortKey = null, sortDir = 1, showAll = false, LIMIT = 150;
   var input = function (f) { return document.getElementById("f-" + f); };
 
@@ -306,10 +193,8 @@ th button { padding: 0; margin: 0; }
       return (x < y ? -1 : x > y ? 1 : 0) * sortDir;
     });
     var passes = rows.filter(function (r) { return r.reward === 1; }).length;
-    var tasks = {};
-    rows.forEach(function (r) { tasks[r.task] = 1; });
-    document.getElementById("explorer-count").textContent = rows.length + " trials (" + Object.keys(tasks).length +
-      " tasks), " + passes + " passed (reward 1)" + (rows.length ? ", " + (100 * passes / rows.length).toFixed(1) + "%" : "") + ". Provisional.";
+    document.getElementById("explorer-count").textContent = rows.length + " trials, " + passes + " passed" +
+      (rows.length ? " (" + (100 * passes / rows.length).toFixed(1) + "%)" : "") + ".";
     var tb = document.querySelector("#explorer-table tbody");
     tb.innerHTML = "";
     var frag = document.createDocumentFragment();
@@ -319,6 +204,7 @@ th button { padding: 0; margin: 0; }
         var k = v[0], val = r[k], td = el("td", NUM[k] ? { "class": "num" } : null);
         if (k === "task") td.appendChild(link("benchmark.html#task=" + val, val));
         else if (k === "folder") { if (val) td.appendChild(link(GH + "tree/main/" + val, "trial")); }
+        else if (k === "reward") td.textContent = val === 1 ? "pass" : "fail";
         else td.textContent = val == null ? "" : String(val);
         tr.appendChild(td);
       });

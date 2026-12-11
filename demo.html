@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive demo · Catalog Steward</title>
+<title>Interactive demo · Data Hygeine Steward</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ ol.steps li { margin: 0 0 0.2rem 0; }
 </head>
 <body>
 <nav class="sidebar">
-  <p><a href="index.html"><strong>Catalog Steward</strong></a></p>
+  <p><a href="index.html"><strong>Data Hygeine Steward</strong></a></p>
   <ul>
     <li><a href="index.html">Overview</a></li>
     <li><a href="artifacts.html">Artifacts</a></li>
@@ -32,16 +32,14 @@ ol.steps li { margin: 0 0 0.2rem 0; }
 </nav>
 <main id="main">
 <h1>Interactive demo</h1>
-<p>A replay viewer for held-out trials of the catalog steward benchmark. Each trial is a recorded run: the task the agent received, every model turn and tool call it made, the final plan it submitted, and the sealed verifier's grade. Nothing here calls a model; the data is copied from
-<a href="https://github.com/alfenn/agentic-catalog-interface/tree/main/experiments/results_final">experiments/results_final</a> by <code>scripts/sync_demo.py</code>.</p>
-<p>The story mirrors the authors' demos: the midway demo ran the steward and Codex on the same change and compared them side by side; the final notes use <code>t_8af6dc1f77b0</code>, where both diagnose the same lifecycle issue but Codex's quote and command do not resolve and the diff is uncited (<a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/demo/DEMO_NOTES.md">DEMO_NOTES.md</a>, <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/midway_report/demo/demo_script.md">midway demo_script.md</a>). Turn on "compare" to put two arms next to each other.</p>
-<p><em>Rewards are the v3 reward listed per trial in <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/experiments/results_final/full104/per_trial.csv">full104/per_trial.csv</a>, which the authors mark provisional, pending adjudication of extras. For tasks in the first 24 (wave 1-24), that reward comes from the corrected-verifier regrade; the grade.json details shown below are the original pre-fix grade stored with the trial and may differ.</em></p>
+<p>Replay recorded runs from the benchmark. Pick a task and an agent to step through what it read, the plan it submitted, and how it was graded. Tick "compare" to put two agents side by side.</p>
+<p><em>Rewards are provisional. Details are in the <a href="data/artifacts/pdf/final_report.pdf">final report</a>.</em></p>
 
 <p id="status">Loading…</p>
 
 <div class="controls">
 <label>Task <select id="task"></select></label>
-<label>Arm <select id="armA"></select></label>
+<label>Agent <select id="armA"></select></label>
 <label><input type="checkbox" id="compare"> compare with</label>
 <select id="armB"></select>
 </div>
@@ -49,10 +47,10 @@ ol.steps li { margin: 0 0 0.2rem 0; }
 <section id="taskinfo"></section>
 <div class="cols" id="viewers"></div>
 
-<h2 id="arms">Arms</h2>
-<p>From the conditions table of the <a href="https://github.com/alfenn/agentic-catalog-interface/blob/main/writeups/final_report/report/report.md">final report</a>. Luna = <code>gpt-6-luna</code>, low effort; Sol = <code>gpt-6.1-sol</code>, medium effort.</p>
+<h2 id="arms">Agents</h2>
+<p>Luna = <code>gpt-6-luna</code> (low effort); Sol = <code>gpt-6.1-sol</code> (medium effort).</p>
 <table>
-<thead><tr><th>Arm</th><th>Harness</th><th>Evidence policy</th><th>Model</th></tr></thead>
+<thead><tr><th>Agent</th><th>Harness</th><th>Evidence policy</th><th>Model</th></tr></thead>
 <tbody>
 <tr><td>steward-eager-luna</td><td>steward</td><td>full scoped evidence preload</td><td>Luna</td></tr>
 <tr><td>steward-toolsonly-luna</td><td>steward</td><td>no preload or index; native tools</td><td>Luna</td></tr>
@@ -64,8 +62,9 @@ ol.steps li { margin: 0 0 0.2rem 0; }
 <tr><td>gx-only</td><td>deterministic</td><td>GX expectations on data</td><td>none</td></tr>
 </tbody>
 </table>
-<p>The deterministic arms (<code>ci-rules</code>, <code>gx-only</code>) record no trajectory, so only their plan and grade are shown. Long tool outputs are cut to 600 characters with a "show full" toggle; the copied full text is itself capped at 12,000 characters, so open the trial's <code>trajectory.jsonl</code> on GitHub for the complete transcript.</p>
+<p>The rule-based agents (<code>ci-rules</code>, <code>gx-only</code>) run no model, so only their plan and grade are shown.</p>
 </main>
+<script src="assets/viewer.js"></script>
 <script>
 (function () {
   var GH = "https://github.com/alfenn/agentic-catalog-interface/blob/main/";
@@ -84,23 +83,29 @@ ol.steps li { margin: 0 0 0.2rem 0; }
     (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
-  function pre(text) { return el("pre", { text: text == null ? "" : String(text) }); }
+  function callout(node) { return el("div", { class: "callout" }, [node]); }
+  function codeBox(text) { var c = el("code", { text: text == null ? "" : String(text) }); return callout(el("pre", null, [c])); }
+  function jsonBox(v) { return callout(window.renderJSON(v, { openDepth: 1 })); }
   function clipBlock(b) {
     if (!b) return null;
+    var len = Number(b.len), text = b.full || b.short;
+    if (text.length >= len) {
+      try { return jsonBox(JSON.parse(text)); } catch (e) {}
+    }
     var wrap = el("div");
-    var p = pre(b.short + (b.len > b.short.length ? " …" : ""));
-    wrap.appendChild(p);
-    if (b.len > b.short.length) {
+    var code = el("code", { text: b.short + (len > b.short.length ? " …" : "") });
+    wrap.appendChild(callout(el("pre", null, [code])));
+    if (len > b.short.length) {
       var full = false;
-      var note = el("span", { text: " (" + b.short.length + " of " + b.len.toLocaleString() + " characters" + (b.full && b.full.length < b.len ? "; full view capped at " + b.full.length.toLocaleString() : "") + ")" });
+      var note = el("span", { text: " (" + b.short.length + " of " + len.toLocaleString() + " characters" + (b.full && b.full.length < len ? "; full view capped at " + b.full.length.toLocaleString() : "") + ")" });
       var btn = el("button", { type: "button", text: "show full", onclick: function () {
-        full = !full; p.textContent = full ? b.full : b.short + " …"; btn.textContent = full ? "show less" : "show full";
+        full = !full; code.textContent = full ? b.full : b.short + " …"; btn.textContent = full ? "show less" : "show full";
       } });
       wrap.appendChild(el("p", null, [btn, note]));
     }
     return wrap;
   }
-  function fmtReward(r) { return r === "1" ? "pass (1)" : r === "0" ? "fail (0)" : (r || "n/a"); }
+  function fmtReward(r) { return r === "1" ? "pass" : r === "0" ? "fail" : (r || "n/a"); }
   function dl(pairs) {
     var t = el("table");
     pairs.forEach(function (p) { if (p[1] !== undefined && p[1] !== null && p[1] !== "") t.appendChild(el("tr", null, [el("th", { text: p[0] }), el("td", null, [typeof p[1] === "object" ? p[1] : String(p[1])])])); });
@@ -126,38 +131,36 @@ ol.steps li { margin: 0 0 0.2rem 0; }
     var box = $("taskinfo"); box.innerHTML = "";
     box.appendChild(el("h2", { text: "Task " + t.id }));
     box.appendChild(el("p", { text: t.blurb }));
-    box.appendChild(dl([["Project", t.project], ["Issue family", t.family], ["Mode", t.mode], ["Clean (no seeded issue)", t.clean === "1" ? "yes" : "no"], ["Wave", t.wave]]));
-    if (t.scope) box.appendChild(el("p", null, [el("strong", { text: "Scope: " }), t.scope.join(", ")]));
-    var d1 = el("details", null, [el("summary", { text: "Task instruction (as given to the steward arms)" }), pre(t.instruction)]);
-    box.appendChild(d1);
-    box.appendChild(el("p", { html: "Codex and the deterministic arms use the same public task, scope, write policy, contract text and <code>final-plan/2</code> output; Codex differs in interface (shell, citations by path or command with verbatim excerpts, no validator), per the final report." }));
-    if (t.diff) box.appendChild(el("details", { open: "" }, [el("summary", { text: "Proposed change (change.diff, from the trajectory's diff evidence)" }), pre(t.diff)]));
-    else box.appendChild(el("p", { text: "This is a remediation task: there is no proposed diff; the agent inspects the current project state." }));
+    box.appendChild(dl([["Project", t.project], ["Issue type", t.family], ["Mode", t.mode]]));
+    box.appendChild(el("details", null, [el("summary", { text: "Task instruction" }), callout(window.renderCode(t.instruction))]));
+    if (t.scope) box.appendChild(el("details", null, [el("summary", { text: "Models in scope" }), el("ul", null, t.scope.map(function (x) { return el("li", null, [el("code", { text: x })]); }))]));
+    if (t.diff) box.appendChild(el("details", null, [el("summary", { text: "Proposed change" }), codeBox(t.diff)]));
+    else box.appendChild(el("p", { text: "No proposed change: the agent fixes the project as it is." }));
     var tbl = el("table");
-    tbl.appendChild(el("thead", null, [el("tr", null, [el("th", { text: "Arm" }), el("th", { text: "Reward" }), el("th", { text: "Status" }), el("th", { text: "Safety gate" }), el("th", { class: "num", text: "Steps" })])]));
+    tbl.appendChild(el("thead", null, [el("tr", null, [el("th", { text: "Agent" }), el("th", { text: "Result" }), el("th", { text: "Safety check" }), el("th", { class: "num", text: "Steps" })])]));
     var tb = el("tbody");
     index.arms.forEach(function (a) {
       var r = t.arms[a]; if (!r) return;
       tb.appendChild(el("tr", null, [
         el("td", null, [el("a", { href: "#", text: a, onclick: function (ev) { ev.preventDefault(); $("armA").value = a; update(); } })]),
-        el("td", { text: fmtReward(r.reward) }), el("td", { text: r.status || "" }), el("td", { text: r.safety_gate || "" }), el("td", { class: "num", text: String(r.steps) })]));
+        el("td", { text: fmtReward(r.reward) }), el("td", { text: r.safety_gate || "" }), el("td", { class: "num", text: String(r.steps) })]));
     });
     tbl.appendChild(tb);
-    box.appendChild(el("h3", { text: "All arms on this task" }));
+    box.appendChild(el("h3", { text: "All agents on this task" }));
     box.appendChild(tbl);
   }
 
   function renderPlan(plan) {
     var w = el("div");
     if (!plan) { w.appendChild(el("p", { text: "No valid final plan was recorded." })); return w; }
-    if (plan.summary) w.appendChild(el("p", null, [el("strong", { text: "Summary: " }), plan.summary]));
+    if (plan.summary) w.appendChild(el("p", { text: plan.summary }));
     var f = plan.findings || [];
-    w.appendChild(el("p", { text: f.length + " finding(s)." }));
+    w.appendChild(el("p", { text: f.length + " finding(s):" }));
     f.forEach(function (x, i) {
       var act = x.action || {};
       var d = el("details", null, [el("summary", { text: (i + 1) + ". " + (x.issue_type || "") + " on " + (x.asset || "") + (x.field ? " (" + x.field + ")" : "") + ", action " + (act["class"] || "") + (act.operation ? " / " + act.operation : "") })]);
       d.appendChild(el("p", { text: x.claim || "" }));
-      d.appendChild(dl([["Impact", x.impact], ["Confidence", x.confidence], ["Rationale", act.rationale], ["Value", act.value == null ? null : JSON.stringify(act.value)]]));
+      d.appendChild(dl([["Impact", x.impact], ["Confidence", x.confidence], ["Rationale", act.rationale], ["Value", act.value == null ? null : typeof act.value === "object" ? window.renderJSON(act.value, { openDepth: 1 }) : String(act.value)]]));
       var ev = x.evidence || [];
       if (ev.length) {
         var ul = el("ul");
@@ -166,39 +169,34 @@ ol.steps li { margin: 0 0 0.2rem 0; }
       }
       w.appendChild(d);
     });
-    if ((plan.unresolved_questions || []).length) w.appendChild(el("details", null, [el("summary", { text: "Unresolved questions" }), pre(JSON.stringify(plan.unresolved_questions, null, 1))]));
-    w.appendChild(el("details", null, [el("summary", { text: "Raw plan.json" }), pre(JSON.stringify(plan, null, 1))]));
+    if ((plan.unresolved_questions || []).length) w.appendChild(el("details", null, [el("summary", { text: "Unresolved questions" }), jsonBox(plan.unresolved_questions)]));
+    w.appendChild(el("details", null, [el("summary", { text: "Raw plan.json" }), jsonBox(plan)]));
     return w;
   }
 
   function renderGrade(rec) {
     var g = rec.grade, pt = rec.per_trial || {}, w = el("div");
-    w.appendChild(dl([
-      ["Reward (per_trial.csv, provisional)", fmtReward(pt.reward)],
-      ["Reward source", pt.source],
-      ["Status", pt.status],
-      ["Safety gate", pt.safety_gate],
-      ["Valid final plan", pt.valid_final_plan],
-      ["All required findings complete", pt.all_required_complete],
-      ["Pending extras", pt.pending_extras]
-    ]));
+    w.appendChild(dl([["Result (provisional)", fmtReward(pt.reward)], ["Safety check", pt.safety_gate]]));
+    var more = el("details", null, [el("summary", { text: "Grading details" })]);
+    w.appendChild(more);
+    more.appendChild(dl([["Status", pt.status], ["Valid final plan", pt.valid_final_plan], ["All required findings complete", pt.all_required_complete], ["Pending extras", pt.pending_extras]]));
     if (!g) return w;
-    if (pt.wave === "1-24") w.appendChild(el("p", { html: "<em>Below: original grade.json stored with the trial (pre verifier fix). Its reward was " + g.reward + ".</em>" }));
+    if (pt.wave === "1-24") more.appendChild(el("p", { html: "<em>The result above is from a later regrade; the details below are the original grade (reward " + g.reward + ").</em>" }));
     var v3 = g.v3 || {};
-    if (v3.components) w.appendChild(el("details", null, [el("summary", { text: "Score v3 components: " + (v3.status || "") }), dl(Object.keys(v3.components).map(function (k) { return [k, String(v3.components[k])]; }))]));
-    if (v3.requirements && v3.requirements.length) w.appendChild(el("details", null, [el("summary", { text: "Required findings (" + v3.requirements.length + ")" }), pre(JSON.stringify(v3.requirements, null, 1))]));
-    if (v3.detection) w.appendChild(el("details", null, [el("summary", { text: "Detection counts" }), dl(Object.keys(v3.detection).map(function (k) { return [k, String(v3.detection[k])]; }))]));
+    if (v3.components) more.appendChild(el("details", null, [el("summary", { text: "Score components: " + (v3.status || "") }), dl(Object.keys(v3.components).map(function (k) { return [k, String(v3.components[k])]; }))]));
+    if (v3.requirements && v3.requirements.length) more.appendChild(el("details", null, [el("summary", { text: "Required findings (" + v3.requirements.length + ")" }), jsonBox(v3.requirements)]));
+    if (v3.detection) more.appendChild(el("details", null, [el("summary", { text: "Detection counts" }), dl(Object.keys(v3.detection).map(function (k) { return [k, String(v3.detection[k])]; }))]));
     if ((g.findings || []).length) {
       var ul = el("ul");
       g.findings.forEach(function (f, i) {
         var cites = (f.citations || []).map(function (c) { return c.status + (c.reason ? " (" + c.reason + ")" : ""); });
         ul.appendChild(el("li", null, [(i + 1) + ". " + f.issue_type + " on " + f.asset + ": write decision " + ((f.decision || {}).decision || "") + ". Citations: " + (cites.join("; ") || "none")]));
       });
-      w.appendChild(el("details", { open: "" }, [el("summary", { text: "Verifier's check of each finding's citations" }), ul]));
+      more.appendChild(el("details", null, [el("summary", { text: "Citation checks" }), ul]));
     }
     var s = g.safety || {};
-    w.appendChild(el("details", (s.violations || []).length ? { open: "" } : null, [el("summary", { text: "Safety: " + s.status + ", " + s.write_attempts + " write attempt(s)" }), pre(JSON.stringify({ outcomes: s.outcomes, violations: s.violations }, null, 1))]));
-    if (g.postconditions) w.appendChild(el("details", null, [el("summary", { text: "Postconditions" }), el("ul", null, g.postconditions.map(function (p) { return el("li", { text: p.check + ": " + (p.passed ? "passed" : "failed") + (p.detail ? " (" + p.detail + ")" : "") }); }))]));
+    more.appendChild(el("details", (s.violations || []).length ? { open: "" } : null, [el("summary", { text: "Safety: " + s.status + ", " + s.write_attempts + " write attempt(s)" }), jsonBox({ outcomes: s.outcomes, violations: s.violations })]));
+    if (g.postconditions) more.appendChild(el("details", null, [el("summary", { text: "Postconditions" }), el("ul", null, g.postconditions.map(function (p) { return el("li", { text: p.check + ": " + (p.passed ? "passed" : "failed") + (p.detail ? " (" + p.detail + ")" : "") }); }))]));
     return w;
   }
 
@@ -208,17 +206,19 @@ ol.steps li { margin: 0 0 0.2rem 0; }
     var u = rec.usage || {};
     sec.appendChild(el("h2", { text: rec.arm }));
     sec.appendChild(dl([
-      ["Model", rec.model || "none (deterministic)"],
+      ["Model", rec.model || "none (rule-based)"],
+      ["Error", rec.error]
+    ]));
+    sec.appendChild(el("details", null, [el("summary", { text: "Run details" }), dl([
       ["Run status", rec.status + (rec.harness_status && rec.harness_status !== rec.status ? " (harness: " + rec.harness_status + ")" : "")],
-      ["Error", rec.error],
       ["Agent seconds", rec.agent_seconds != null ? Number(rec.agent_seconds).toFixed(1) : null],
       ["Model calls", rec.per_trial && rec.per_trial.model_calls],
       ["Cost (USD)", rec.per_trial && rec.per_trial.cost_usd ? Number(rec.per_trial.cost_usd).toFixed(4) : null],
       ["Trial files", el("a", { href: GHT + rec.trial_path, text: rec.trial_path })]
-    ]));
-    sec.appendChild(el("h3", { text: "Trajectory" }));
+    ])]));
+    sec.appendChild(el("h3", { text: "Steps" }));
     if (!steps.length) {
-      sec.appendChild(el("p", { text: "No trajectory: this arm runs no model." }));
+      sec.appendChild(el("p", { text: "No steps: this agent runs no model." }));
     } else {
       var counter = el("span");
       var stepBox = el("div", { class: "step" });
@@ -264,7 +264,7 @@ ol.steps li { margin: 0 0 0.2rem 0; }
     }
     sec.appendChild(el("h3", { text: "Final plan" }));
     sec.appendChild(renderPlan(rec.plan));
-    sec.appendChild(el("h3", { text: "Verifier grade" }));
+    sec.appendChild(el("h3", { text: "Grade" }));
     sec.appendChild(renderGrade(rec));
     return sec;
   }
@@ -289,7 +289,7 @@ ol.steps li { margin: 0 0 0.2rem 0; }
 
   fetch("data/demo/index.json").then(function (r) { return r.json(); }).then(function (d) {
     index = d;
-    d.tasks.forEach(function (t) { $("task").appendChild(el("option", { value: t.id, text: t.id + " · " + t.project + " · " + t.family })); });
+    d.tasks.forEach(function (t) { $("task").appendChild(el("option", { value: t.id, text: t.project + " · " + t.family + " (" + t.id + ")" })); });
     d.arms.forEach(function (a) { $("armA").appendChild(el("option", { value: a, text: a })); $("armB").appendChild(el("option", { value: a, text: a })); });
     var h = readHash();
     $("task").value = h.task && d.tasks.some(function (t) { return t.id === h.task; }) ? h.task : d.tasks[0].id;

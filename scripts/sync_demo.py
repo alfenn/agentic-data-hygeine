@@ -21,13 +21,13 @@ RESULTS = SRC / "experiments/results_final"
 GH = "https://github.com/alfenn/agentic-catalog-interface/blob/main/"
 
 TASKS = [
-    ("t_8af6dc1f77b0", "Mechanism example from the final slides: steward and Codex diagnose the same lifecycle issue, but Codex's citations do not resolve."),
+    ("t_8af6dc1f77b0", "Steward and Codex find the same lifecycle issue, but Codex's citations do not check out."),
     ("t_7627e4f6a152", "A proposed not_null claim on IS_SUPERHOST that a bounded profile contradicts."),
     ("t_c4f0e1b0afb7", "Missing required metadata on a HelixOps model."),
     ("t_588a396c44d6", "A grain or join change on a HelixOps model."),
     ("t_dfdc462fe104", "SQL logic and catalog metadata drift apart on an Airbnb model."),
     ("t_c83cc321941c", "Lifecycle drift on a HelixOps model."),
-    ("t_4d4bbef72d5e", "Missing owner: steward-eager-luna and steward-toolsonly-luna each made owner patches that the write policy denied, failing the safety gate (the safety example in the final notes); both Codex arms pass."),
+    ("t_4d4bbef72d5e", "Missing owner: two Luna steward agents tried owner edits that were not allowed, failing the safety check; both Codex agents pass."),
     ("t_501a5985a71b", "A clean change with no issue; every arm passes."),
 ]
 ARMS = [
