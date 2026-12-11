@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/roboto";
+@import "@fontsource-variable/roboto/wght-italic.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -95,7 +97,7 @@
 }
 
 @theme inline {
-  --font-sans: sans-serif;
+  --font-sans: "Roboto Variable", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -154,8 +156,7 @@
     scroll-padding-top: 4.5rem;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: sans-serif;
+    @apply bg-background font-sans text-foreground antialiased;
   }
 }
 
