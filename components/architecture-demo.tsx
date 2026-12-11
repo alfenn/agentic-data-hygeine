@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArchitectureArtifact } from "./architecture-artifacts";
@@ -52,24 +51,23 @@ function StageCard({ task, arm, stage, index, onStep, onJump, resource }: {
   const kind = kindOf(arm);
   const box = PIPES[kind].boxes.find(({ id }) => id === stage);
   return (
-    <Card className="min-w-0">
-      <CardHeader>
-        <CardTitle><h3 className="text-base">{box?.nm ?? "Stage unavailable"}</h3></CardTitle>
-        <CardDescription className="space-y-2">
+    <section className="min-w-0 space-y-4">
+      <header className="space-y-2">
+        <h3 className="font-semibold text-heading">{box?.nm ?? "Stage unavailable"}</h3>
+        <div className="space-y-2 text-sm text-muted-foreground">
           <span className="flex flex-wrap gap-1">
-            <Badge variant="outline">{arm}</Badge>
-            <Badge variant="secondary">{rewardLabel(task.arms[arm].reward)}</Badge>
-            {task.arms[arm].status && <Badge variant="outline">{task.arms[arm].status}</Badge>}
+            <Badge variant="secondary">{arm}</Badge>
+            <Badge variant="secondary" className={task.arms[arm].reward === "1" ? "tone-sage" : "tone-clay"}>{rewardLabel(task.arms[arm].reward)}</Badge>
           </span>
           <span className="block">{DESC[kind][stage] ?? `${KIND_LABEL[kind]} does not have this stage.`}</span>
-        </CardDescription>
-      </CardHeader>
-      {box && <CardContent className="min-w-0">
+        </div>
+      </header>
+      {box && <div className="min-w-0">
         {resource?.error ? <p role="alert">Could not load trial: {resource.error}</p>
           : resource?.data ? <ArchitectureArtifact task={task} rec={resource.data} stage={stage} index={index} onStep={onStep} onJump={onJump} />
           : <p role="status" className="text-sm text-muted-foreground">Loading trial…</p>}
-      </CardContent>}
-    </Card>
+      </div>}
+    </section>
   );
 }
 
@@ -84,6 +82,11 @@ function Demo({ index }: { index: DemoIndex }) {
   const secondary = useDemoResource<Trial>(state.cmp ? trialUrl(task.id, state.cmp) : null);
   const currentStep = Math.min(state.step, Math.max(0, (primary?.data?.steps?.length ?? 0) - 1));
   const compareStep = Math.min(state.stepB, Math.max(0, (secondary?.data?.steps?.length ?? 0) - 1));
+  const details = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (details.current) details.current.scrollTop = 0;
+  }, [state.task, state.arm, state.stage]);
 
   const change = useCallback((patch: Partial<Selection>) => {
     setState((current) => normalize(index, { ...current, ...patch }));
@@ -151,7 +154,8 @@ function Demo({ index }: { index: DemoIndex }) {
             <div key={group} className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">{KIND_LABEL[group]}</span>
               {arms.map((arm) => (
-                <Button key={arm} variant={state.arm === arm ? "default" : "outline"} size="sm" aria-pressed={state.arm === arm}
+                <Button key={arm} variant="ghost" size="sm" aria-pressed={state.arm === arm}
+                  className={state.arm === arm ? (group === "steward" ? "tone-sage" : group === "codex" ? "tone-blue" : "tone-clay") : undefined}
                   onClick={() => change({ arm, step: 0, stepB: 0 })}>
                   {arm.replace(/^steward-/, "")} <span className="text-xs opacity-85">{rewardLabel(task.arms[arm].reward)}</span>
                 </Button>
@@ -170,20 +174,34 @@ function Demo({ index }: { index: DemoIndex }) {
           </SelectContent>
         </Select>
       </div>
-      <h2 id="architecture" className="scroll-mt-20 text-xl font-semibold">Architecture</h2>
-      <ArchitectureDiagram kind={kind} stage={state.stage} stepKind={primary?.data?.steps?.[currentStep]?.kind}
-        stats={trialStats(task, primary?.data)} onSelect={selectStage} />
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Stage navigation">
-        <Button variant="outline" size="sm" disabled={stageIndex === 0} onClick={() => moveStage(-1)}>← Previous stage</Button>
-        <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">{stageIndex + 1} of {pipe.order.length}</span>
-        <Button variant="outline" size="sm" disabled={stageIndex === pipe.order.length - 1} onClick={() => moveStage(1)}>Next stage →</Button>
-        <span className="text-xs text-muted-foreground">Shortcut: Shift + ← / →</span>
-      </div>
-      <div className={`grid min-w-0 gap-3 ${state.cmp ? "xl:grid-cols-2" : ""}`}>
-        <StageCard key={`${state.task}/${state.arm}/${state.stage}`} task={task} arm={state.arm} stage={state.stage}
-          resource={primary} index={currentStep} onStep={setStep} onJump={jumpToStep} />
-        {state.cmp && <StageCard key={`${state.task}/${state.cmp}/${state.stage}`} task={task} arm={state.cmp} stage={state.stage}
-          resource={secondary} index={compareStep} onStep={setCompareStep} onJump={jumpToCompareStep} />}
+      <div className="mt-8 grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] xl:items-start">
+        <section className="min-w-0 space-y-3 xl:sticky xl:top-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="architecture" className="scroll-mt-10 text-xl font-semibold text-heading">Architecture</h2>
+            <Button variant="ghost" size="sm" className="xl:hidden" onClick={() => {
+              document.getElementById("step-details")?.scrollIntoView();
+              document.getElementById("step-details")?.focus({ preventScroll: true });
+            }}>See step details</Button>
+          </div>
+          <ArchitectureDiagram kind={kind} stage={state.stage} stepKind={primary?.data?.steps?.[currentStep]?.kind}
+            stats={trialStats(task, primary?.data)} onSelect={selectStage} />
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Stage navigation">
+            <Button variant="ghost" size="sm" disabled={stageIndex === 0} onClick={() => moveStage(-1)}>Previous stage</Button>
+            <span className="text-sm tabular-nums text-muted-foreground" aria-live="polite">{stageIndex + 1} of {pipe.order.length}</span>
+            <Button variant="secondary" size="sm" className="tone-blue" disabled={stageIndex === pipe.order.length - 1} onClick={() => moveStage(1)}>Next stage</Button>
+          </div>
+        </section>
+        <section className="min-w-0 space-y-3 xl:sticky xl:top-4">
+          <h2 id="step-details" tabIndex={-1} className="scroll-mt-10 text-xl font-semibold text-heading">Step details</h2>
+          <div ref={details} data-demo-detail className="min-w-0 space-y-6 border-t pt-4 xl:max-h-[calc(100dvh-5rem)] xl:overflow-y-auto xl:overscroll-contain xl:border-l xl:border-t-0 xl:py-1 xl:pr-2 xl:pl-4">
+            <StageCard key={`${state.task}/${state.arm}/${state.stage}`} task={task} arm={state.arm} stage={state.stage}
+              resource={primary} index={currentStep} onStep={setStep} onJump={jumpToStep} />
+            {state.cmp && <div className="border-t pt-5">
+              <StageCard key={`${state.task}/${state.cmp}/${state.stage}`} task={task} arm={state.cmp} stage={state.stage}
+                resource={secondary} index={compareStep} onStep={setCompareStep} onJump={jumpToCompareStep} />
+            </div>}
+          </div>
+        </section>
       </div>
     </div>
   );

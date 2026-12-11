@@ -1,6 +1,5 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardFooter } from "@/components/ui/card"
 
 export const metadata = { title: "Overview" }
 
@@ -8,39 +7,25 @@ export const metadata = { title: "Overview" }
 
 <p className="text-muted-foreground">Alex Feng<br />CS329Z: Engineering AI Agents, final project</p>
 
-<div className="mt-4 flex flex-wrap gap-2">
-  <Button asChild size="sm">
+<div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+  <Button asChild size="sm" variant="secondary">
     <a href="/data/artifacts/pdf/final_report.pdf">Paper (PDF)</a>
   </Button>
-  <Button asChild size="sm" variant="outline">
+  <div className="flex flex-wrap gap-x-4 gap-y-2 text-heading [&>a]:underline [&>a]:decoration-sol-cyan/60 [&>a]:underline-offset-4 [&>a:hover]:decoration-current">
     <a href="https://github.com/alfenn/agentic-catalog-interface">Code</a>
-  </Button>
-  <Button asChild size="sm" variant="outline">
     <a href="/data/artifacts/pdf/final_slides.pdf">Slides</a>
-  </Button>
-  <Button asChild size="sm" variant="outline">
     <a href="/demo">Demo</a>
-  </Button>
-  <Button asChild size="sm" variant="outline">
     <a href="#citation">BibTeX</a>
-  </Button>
+  </div>
 </div>
 
 ## TL;DR
 
-<Card>
-<CardContent>
-
 Data catalogs drift out of sync with the data they describe. I built the Data Hygeine Steward, a small agent that fixes this drift by citing evidence for every claim, and compared it with a general coding agent (Codex) on 104 test tasks. The steward passed more tasks than Codex on both models we tried, at lower cost.
 
-</CardContent>
-</Card>
-
-<div id="teaser">
+<div id="teaser" />
 
 ## Headline figure
-
-</div>
 
 <Figure
   src="/data/artifacts/figures/full104_cost_passes.png"
@@ -48,40 +33,25 @@ Data catalogs drift out of sync with the data they describe. I built the Data Hy
   caption="Tasks passed versus cost per task, one point per system. Up and to the left is better."
 />
 
-<div id="method">
+<div id="method" />
 
 ## What we did
-
-</div>
-
-<Card>
-<CardContent>
 
 - Built a catalog for two real dbt projects and a benchmark of 104 hygiene tasks, some with planted problems and some clean.
 - Built the steward: an agent that can only read evidence, must cite it, and can never approve a change under review.
 - Compared it with the Codex CLI and two rule-based checks, using a separate grader that fails any unsafe write.
 - Tested whether giving the agent only the evidence it asks for works as well as giving it everything up front.
 
-</CardContent>
-<CardFooter className="text-sm text-muted-foreground">
-
 Details are in the [paper](/data/artifacts/pdf/final_report.pdf); explore the [benchmark](/benchmark), [dataset](/dataset) and [results](/results).
 
-</CardFooter>
-</Card>
-
-<div id="results">
+<div id="results" />
 
 ## Headline results
 
-</div>
-
-<Card>
-<CardContent className="space-y-4">
-<div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-  <Badge variant="outline">Provisional</Badge>
+<p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+  <Badge variant="secondary" className="tone-clay">Provisional</Badge>
   <span>One run per task, before final review.</span>
-</div>
+</p>
 
 | System | Model | Tasks passed (of 104) |
 | --- | --- | ---: |
@@ -94,14 +64,7 @@ Details are in the [paper](/data/artifacts/pdf/final_report.pdf); explore the [b
 | Codex CLI | GPT-6 Luna | 30 |
 | Great Expectations | none | 29 |
 
-</CardContent>
-<CardFooter className="flex flex-wrap gap-2">
-  <span className="text-sm text-muted-foreground">Full results:</span>
-  <Button asChild size="sm" variant="outline">
-    <a href="/results">Experiment results</a>
-  </Button>
-</CardFooter>
-</Card>
+See the full [experiment results](/results).
 
 ## Citation
 

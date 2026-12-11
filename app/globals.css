@@ -32,7 +32,7 @@
   --card-foreground: var(--sol-base01);
   --popover: var(--sol-base3);
   --popover-foreground: var(--sol-base01);
-  --primary: var(--sol-blue);
+  --primary: #3b6875;
   --primary-foreground: var(--sol-base3);
   --secondary: var(--sol-base2);
   --secondary-foreground: var(--sol-base02);
@@ -64,6 +64,12 @@
   --json-string: var(--sol-cyan);
   --json-number: var(--sol-magenta);
   --json-null: var(--sol-base1);
+  --tone-sage: #e3e9d8;
+  --tone-sage-ink: #3e5544;
+  --tone-blue: #e0e9e9;
+  --tone-blue-ink: #305463;
+  --tone-clay: #eee0d5;
+  --tone-clay-ink: #704e41;
 }
 
 .dark {
@@ -74,8 +80,8 @@
   --card-foreground: var(--sol-base0);
   --popover: var(--sol-base02);
   --popover-foreground: var(--sol-base0);
-  --primary: var(--sol-blue);
-  --primary-foreground: var(--sol-base3);
+  --primary: #91b7bd;
+  --primary-foreground: var(--sol-base03);
   --secondary: var(--sol-base02);
   --secondary-foreground: var(--sol-base1);
   --muted: var(--sol-base02);
@@ -94,6 +100,12 @@
   --sidebar-primary: hsl(224.3 76.3% 48%);
   --sidebar-primary-foreground: hsl(0 0% 100%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --tone-sage: #233f3d;
+  --tone-sage-ink: #c1d2b6;
+  --tone-blue: #23434e;
+  --tone-blue-ink: #bedbdf;
+  --tone-clay: #493c36;
+  --tone-clay-ink: #dbc0ab;
 }
 
 @theme inline {
@@ -163,4 +175,43 @@
 body:has([data-lightbox]) [data-slot="dialog-overlay"] {
   background: rgb(12 17 19 / 75%);
   backdrop-filter: blur(6px);
+}
+
+.page-content:has([data-wide-page]) {
+  max-width: 100rem;
+}
+
+.tone-sage {
+  --tone: var(--tone-sage);
+  --tone-ink: var(--tone-sage-ink);
+}
+
+.tone-blue {
+  --tone: var(--tone-blue);
+  --tone-ink: var(--tone-blue-ink);
+}
+
+.tone-clay {
+  --tone: var(--tone-clay);
+  --tone-ink: var(--tone-clay-ink);
+}
+
+:is(.tone-sage, .tone-blue, .tone-clay) {
+  background-color: var(--tone);
+  color: var(--tone-ink);
+}
+
+button:is(.tone-sage, .tone-blue, .tone-clay):hover {
+  background-color: color-mix(in srgb, var(--tone-ink) 9%, var(--tone));
+  color: var(--tone-ink);
+}
+
+.artifact-data {
+  background: color-mix(in srgb, var(--tone-blue) 66%, var(--background));
+  border-color: color-mix(in srgb, var(--tone-blue-ink) 35%, var(--tone-blue));
+}
+
+.artifact-code {
+  background: color-mix(in srgb, var(--tone-clay) 55%, var(--background));
+  border-color: color-mix(in srgb, var(--tone-clay-ink) 30%, var(--tone-clay));
 }

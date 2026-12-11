@@ -3,6 +3,7 @@ import { CodeBlock, JsonTree } from "@/components/artifact-view";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { rewardLabel, useDemoResource, type Clip, type Step, type Task, type Trial } from "./architecture-data";
@@ -85,29 +86,27 @@ function Trajectory({ steps, index, onStep }: { steps: Step[]; index: number; on
 
   return (
     <div className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center gap-1">
-        <Button size="sm" variant="outline" disabled={index === 0} onClick={() => go(0)}>First</Button>
-        <Button size="sm" variant="outline" disabled={index === 0} onClick={() => go(index - 1)}>Previous</Button>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <Button size="sm" variant="ghost" disabled={index === 0} onClick={() => go(index - 1)}>Previous</Button>
         <Button size="sm" disabled={last === 0} onClick={() => {
           if (playing) setPlaying(false);
           else { if (atEnd) onStep(0); setPlaying(true); }
         }}>{playing ? "Pause" : "Play"}</Button>
-        <Button size="sm" variant="outline" disabled={atEnd} onClick={() => go(index + 1)}>Next</Button>
-        <Button size="sm" variant="outline" disabled={atEnd} onClick={() => go(last)}>Last</Button>
-        <span className="ml-2 text-sm tabular-nums text-muted-foreground" aria-live="polite">Step {index + 1} of {steps.length}</span>
+        <Button size="sm" variant="secondary" disabled={atEnd} onClick={() => go(index + 1)}>Next</Button>
+        <Select value={String(index)} onValueChange={(value) => go(Number(value))}>
+          <SelectTrigger size="sm" aria-label="Jump to step">
+            <SelectValue>{index + 1} of {steps.length}</SelectValue>
+          </SelectTrigger>
+          <SelectContent position="popper" className="max-w-[min(24rem,85vw)]">
+            {steps.map((item, i) => <SelectItem key={i} value={String(i)}>{i + 1}. {item.title}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <span className="sr-only" aria-live="polite">Step {index + 1} of {steps.length}</span>
       </div>
-      <div className="flex flex-wrap gap-1" role="group" aria-label="Trajectory steps">
-        {steps.map((item, i) => (
-          <Button key={i} variant={i === index ? "default" : "outline"} size="sm" aria-current={i === index ? "step" : undefined}
-            aria-label={`Step ${i + 1}: ${item.title}`} title={item.title} onClick={() => go(i)}>
-            {i + 1}
-          </Button>
-        ))}
-      </div>
-      <div key={index} className="min-w-0 space-y-2 rounded-md border p-3">
+      <div key={index} className="min-w-0 space-y-2 border-t pt-3">
         <h4 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
           {index + 1}. {step.title}
-          <Badge variant={["error", "final_rejected"].includes(step.kind) ? "destructive" : "secondary"}>{stepLabels[step.kind] ?? step.kind}</Badge>
+          <Badge variant="secondary" className={["error", "final_rejected", "write"].includes(step.kind) ? "tone-clay" : step.kind === "final" ? "tone-sage" : "tone-blue"}>{stepLabels[step.kind] ?? step.kind}</Badge>
         </h4>
         {step.reason && <Note>Reason given: {step.reason}</Note>}
         {step.kind === "tool" ? (

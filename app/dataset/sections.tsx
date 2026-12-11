@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import { CodeBlock, JsonTree } from "@/components/artifact-view";
 import { DatasetFile, DatasetTaskLinks } from "@/components/dataset-explorer";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import index from "@/public/data/dataset/index.json";
 import practice from "@/public/data/dataset/files/data/fixtures/dbt_catalog/base/catalog/catalog.json";
@@ -17,12 +15,12 @@ const manifest = "data/episodes/manifest.yaml";
 const contractFile = "design/hygiene_contract.yaml";
 const catalogRoot = "experiments/ade_suite/catalogs/";
 
-function Panel({ title, children, id }: { title?: string; children: ReactNode; id?: string }) {
+function DatasetSection({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <Card id={id} className="min-w-0 gap-3 py-4">
-      {title && <CardHeader><CardTitle><h3 className="leading-snug text-heading">{title}</h3></CardTitle></CardHeader>}
-      <CardContent className="min-w-0">{children}</CardContent>
-    </Card>
+    <section id={id} className="min-w-0">
+      <h3 className="mb-2 text-base leading-snug font-semibold text-heading">{title}</h3>
+      {children}
+    </section>
   );
 }
 
@@ -85,13 +83,13 @@ export function HygieneRules() {
   const contract = index.parsed[contractFile];
   const scope = contract.scope;
   return (
-    <div className="space-y-4">
-      <Panel title="Actions">
+    <div className="space-y-7">
+      <DatasetSection title="Actions">
         <DataTable headers={["Action", "Meaning", "Needs review"]} rows={Object.entries(contract.action_classes).map(([action, rule]) => [
           <code>{action}</code>, rule.description, <Badge variant={rule.requires_review ? "secondary" : "outline"}>{rule.requires_review ? "yes" : "no"}</Badge>,
         ])} />
-      </Panel>
-      <Panel title={`Issue types (${contract.issue_types.length})`}>
+      </DatasetSection>
+      <DatasetSection title={`Issue types (${contract.issue_types.length})`}>
         {contract.issue_types.map((issue) => (
           <DatasetDisclosure key={issue.id} label={<><code>{issue.id}</code>: {issue.description}</>}>
             <Fields rows={[
@@ -109,7 +107,7 @@ export function HygieneRules() {
           ]} />
           <div>{file(contractFile)}{file("design/steward_plan.schema.json")}</div>
         </DatasetDisclosure>
-      </Panel>
+      </DatasetSection>
     </div>
   );
 }
@@ -117,8 +115,8 @@ export function HygieneRules() {
 export function PracticeProject() {
   const schema = index.parsed[`${fixture}models/schema.yml`];
   return (
-    <div className="space-y-4">
-      <Panel title={`Models (${practice.assets.length})`}>
+    <div className="space-y-7">
+      <DatasetSection title={`Models (${practice.assets.length})`}>
         {practice.assets.map((asset) => {
           const model = schema.models.find((entry) => entry.name === asset.name);
           return (
@@ -134,13 +132,13 @@ export function PracticeProject() {
             </DatasetDisclosure>
           );
         })}
-      </Panel>
-      <Panel title="Seeds">
+      </DatasetSection>
+      <DatasetSection title="Seeds">
         {filesUnder(`${fixture}seeds/`)}
         <DatasetDisclosure label="Project files">
           <div>{["dbt_project.yml", "profiles.yml", "models/schema.yml", "catalog/catalog.json"].map((name) => file(`${fixture}${name}`, name))}</div>
         </DatasetDisclosure>
-      </Panel>
+      </DatasetSection>
     </div>
   );
 }
@@ -154,14 +152,12 @@ export function PracticeTasks() {
   return (
     <div className="space-y-4">
       <DatasetTaskLinks />
-      <Panel>
-        <DataTable headers={["Task", "Mode", "Expected finding"]} rows={episodes.map((episode) => [
-          <a className="text-primary underline underline-offset-4" href={`#ep-${episode.id}`}>{episode.id}</a>,
-          <Badge variant="secondary">{episode.mode}</Badge>,
-          episode.findings.length ? episode.findings.join("; ") : <span className="text-muted-foreground">none (clean)</span>,
-        ])} />
-      </Panel>
-      <Panel>
+      <DataTable headers={["Task", "Mode", "Expected finding"]} rows={episodes.map((episode) => [
+        <a className="text-primary underline underline-offset-4" href={`#ep-${episode.id}`}>{episode.id}</a>,
+        <Badge variant="secondary">{episode.mode}</Badge>,
+        episode.findings.length ? episode.findings.join("; ") : <span className="text-muted-foreground">none (clean)</span>,
+      ])} />
+      <div>
         {episodes.map((episode) => {
           const { base, setup_overlay, change_overlay, delete_paths } = episode.fixture;
           const overlays = filesUnder(`data/episodes/overlays/${episode.id}/`);
@@ -186,7 +182,7 @@ export function PracticeTasks() {
           );
         })}
         {file(manifest)}
-      </Panel>
+      </div>
     </div>
   );
 }
@@ -206,7 +202,7 @@ function BenchmarkCatalog({ project }: { project: keyof typeof benchmarkCatalogs
   const descriptions = index.parsed[`${root}descriptions.yaml`];
   const inherited = index.parsed[`${root}inherited_issues.yaml`];
   return (
-    <Panel id={`ade-${project}`} title={`${project} (${assets.length} assets)`}>
+    <DatasetSection id={`ade-${project}`} title={`${project} (${assets.length} assets)`}>
       <DatasetDisclosure label="Catalog assets">
         <div>
           {assets.map((asset) => {
@@ -244,13 +240,13 @@ function BenchmarkCatalog({ project }: { project: keyof typeof benchmarkCatalogs
       <DatasetDisclosure label="Files">
         <div>{["audit.md", "audit_notes.md", "descriptions.yaml", "inherited_issues.yaml", "catalog.json", "provenance.json"].map((name) => file(`${root}${name}`))}</div>
       </DatasetDisclosure>
-    </Panel>
+    </DatasetSection>
   );
 }
 
 export function BenchmarkProjects() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-7">
       <BenchmarkCatalog project="airbnb" />
       <BenchmarkCatalog project="helixops_saas" />
     </div>
@@ -266,19 +262,17 @@ export function AllFiles() {
     folders.set(folder, paths);
   }
   return (
-    <Panel>
+    <div>
       {[...folders.keys()].sort().map((folder) => {
         const paths = folders.get(folder) ?? [];
         const encoded = folder.split("/").map(encodeURIComponent).join("/");
         return (
           <DatasetDisclosure key={folder} label={<><code>{folder}/</code> <span className="text-muted-foreground">{paths.length}</span></>}>
-            <Button asChild variant="outline" size="sm">
-              <a href={`https://github.com/alfenn/agentic-catalog-interface/tree/main/${encoded}`}>Folder on GitHub</a>
-            </Button>
+            <a className="inline-block text-sm text-heading underline decoration-sol-cyan/60 underline-offset-4 hover:decoration-current" href={`https://github.com/alfenn/agentic-catalog-interface/tree/main/${encoded}`}>Folder on GitHub</a>
             <div>{paths.map((path) => file(path))}</div>
           </DatasetDisclosure>
         );
       })}
-    </Panel>
+    </div>
   );
 }
